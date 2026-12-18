@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.4 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.5 © Umop3p1sdn</div>
 
             </div>
 
@@ -1927,8 +1927,10 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Lange routes &amp; tussenpunten</h3>
             <p>Deze app werkt met een <strong>gratis routeserver</strong> (BRouter). Die heeft per vraag een tijdslimiet — een heel lange rit in één keer kan daardoor te zwaar worden.</p>
-            <p>Daarom <strong>knipt de app een lange route zelf in stukken</strong> (ongeveer 120 km hemelsbreed per stuk, steeds op een van je punten) en vraagt die stukken één voor één aan; bovenin zie je dan "Route berekenen… stuk 2 van 4". Daarna plakt hij ze weer aan elkaar tot één route met alle afslagen. Een stuk dat al berekend was onthoudt hij: verschuif je één tussenpunt, dan rekent hij alleen dat stuk opnieuw. Tik je snel achter elkaar punten neer, dan stopt hij de oude berekening en rekent alleen de nieuwste. Lukt het niet, dan zegt de melding <strong>welk stuk en waarom</strong> — bijvoorbeeld dat een punt op een afgesloten weg ligt (verplaats het dan een stukje), dat de server te lang nodig heeft, of dat er geen verbinding is.</p>
-            <p>Is één stuk tussen twee van je punten zelf erg lang (meer dan 150 km), dan zet de app er zo nodig onzichtbare tussenpunten in. Wil je zelf bepalen welke kant hij op gaat, <strong>stuur de route met tussenpunten</strong>: tik op de kaart → <strong>Tussen (slim)</strong> — die wordt automatisch op de juiste plek in je route ingevoegd.</p>
+            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
+            <p>Wat al berekend is, onthoudt hij: zet je een punt <strong>achteraan</strong>, dan rekent hij alleen dat nieuwe stukje; zet je er een <strong>tussen</strong> of versleep je er een, dan alleen de twee stukjes eromheen. Een ander profiel of een vermijd-gebied verandert elk stuk — dan rekent hij alles opnieuw.</p>
+            <p><strong>Gele punten:</strong> ligt er een op een onhandige plek (bijvoorbeeld een omweg), <strong>sleep</strong> hem naar een betere weg — alleen de twee stukjes eromheen worden opnieuw berekend. Tik erop voor het punt-menu (Delete haalt hem weg; hij komt niet vanzelf terug zolang dat stuk zo blijft). Verander je een van de twee punten aan de uiteinden van zo'n stuk, dan krijgt dat stuk nieuwe gele punten. Wil je zelf bepalen welke kant hij op gaat, stuur de route met je eigen tussenpunten: tik op de kaart → <strong>Tussen (slim)</strong>.</p>
+            <p>Lukt een stuk niet, dan zegt de melding <strong>welk stuk en waarom</strong> — bijvoorbeeld dat een punt op een afgesloten weg ligt (verplaats het dan een stukje), dat de server te lang nodig heeft, of dat er geen verbinding is. Tik je snel achter elkaar punten neer, dan stopt hij de oude berekening en rekent alleen de nieuwste.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Profielen</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
@@ -1973,7 +1975,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.4 © Umop3p1sdn
+                HO-ME v66.5 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2271,8 +2273,10 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Long routes &amp; via points</h3>
             <p>This app uses a <strong>free routing server</strong> (BRouter). It has a time limit per request — a very long ride in one go can become too heavy.</p>
-            <p>That is why <strong>the app cuts a long route into pieces itself</strong> (about 120 km as the crow flies per piece, always at one of your points) and requests them one by one; at the top you then see "Route berekenen… stuk 2 van 4" (piece 2 of 4). Then it joins them into one route with all turns. A piece that was already calculated is remembered: move one via point and only that piece is recalculated. Tap points quickly one after another and it stops the old calculation and only calculates the newest. If it fails, the message says <strong>which piece and why</strong> — for example that a point lies on a closed road (move it a little), that the server needs too long, or that there is no connection.</p>
-            <p>If one piece between two of your points is itself very long (over 150 km), the app places invisible via points in it if needed. Want to decide yourself which way it goes, <strong>steer the route with via points</strong>: tap the map → <strong>Via (smart)</strong> — it's automatically inserted at the right spot in your route.</p>
+            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. If a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
+            <p>What is already calculated is remembered: add a point <strong>at the end</strong> and it only calculates that new piece; put one <strong>in between</strong> or drag one, and only the two pieces around it. Another profile or an avoid area changes every piece — then it recalculates everything.</p>
+            <p><strong>Yellow points:</strong> if one sits in an awkward place (a detour, for example), <strong>drag</strong> it to a better road — only the two pieces around it are recalculated. Tap it for the point menu (Delete removes it; it doesn't come back by itself as long as that piece stays the same). Change one of the two points at the ends of such a piece and that piece gets new yellow points. Want to decide yourself which way it goes, steer the route with your own via points: tap the map → <strong>Via (smart)</strong>.</p>
+            <p>If a piece fails, the message says <strong>which piece and why</strong> — for example that a point lies on a closed road (move it a little), that the server needs too long, or that there is no connection. Tap points quickly one after another and it stops the old calculation and only calculates the newest.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Profiles</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
@@ -2317,7 +2321,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.4 © Umop3p1sdn
+                HO-ME v66.5 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2978,13 +2982,17 @@ assign initialcost =
         // De antwoorden worden weer tot ÉÉN BRouter-geojson geplakt (lijn, voicehints met verschoven index, lengte,
         // tijd, messages-tabel) → drawRoute/processTurns/GO/veer-tol/dead-end merken niets van het knippen.
         // Een korte route = één groep = exact dezelfde aanvraag als vroeger.
+        // v66.5 (Sjoerd: "bouw in korte stukken, en dan alleen een berekening voor het nieuwe stukje tussen punten"):
+        // geen groepen meer — ELK stuk tussen twee opeenvolgende punten is een eigen aanvraag (zoals BRouter online).
+        // Lange stukken krijgen vooraf gele punten (elke 40 km, ensureAutoVias), dus elke aanvraag is kort. Met het
+        // geheugen: nieuw punt achteraan = 1 aanvraag, punt ertussen/verslepen = 2, punt weg = 1. Tijdens het rekenen
+        // groeit de lijn op de kaart stuk voor stuk mee (tekenBouw).
         // BELEEFD NAAR DE SERVER (geen ban): groepen ná elkaar (nooit tegelijk), 150 ms ertussen, hooguit één
         // nieuwe poging en alleen bij een snelle storing (netwerk/502/503/429) — nooit na onze eigen time-out
         // (dan was het een zware vraag). Achterhaalde berekeningen worden afgebroken. Geslaagde antwoorden worden
         // onthouden (alleen deze sessie): een via verschuiven rekent alleen de groep(en) waar hij in zit opnieuw.
-        const BR_STUK_KM = 120;          // max hemelsbreed per aanvraag (BRouter zelf: >200 km wordt krap)
         const BR_TIMEOUT_MS = 50000;     // eigen time-out per aanvraag
-        const BR_CACHE_MAX = 40;
+        const BR_CACHE_MAX = 120;        // v66.5: per stuk (±50 km) — genoeg voor een lange rit plus wat schuiven
         const brCache = new Map();       // url → antwoordtekst (tekst, zodat niemand een gedeeld object wijzigt)
         let brPlanCtrl = null;           // AbortController van de lopende planner-berekening
 
@@ -3048,28 +3056,14 @@ assign initialcost =
             throw laatste;
         }
 
-        // Knip de punten in groepen van max BR_STUK_KM hemelsbreed: [[begin, eind], ...] (indexen, eind inclusief).
-        // Opeenvolgende groepen delen hun grenspunt. Eén stuk dat zelf al langer is, wordt een eigen groep
-        // (handleLongRoute zet daar zo nodig gele tussenpunten in, zoals altijd).
-        function brouterGroepen(pts) {
-            const groepen = [];
-            let begin = 0, km = 0;
-            for (let i = 1; i < pts.length; i++) {
-                const d = distM4(pts[i - 1].lat, pts[i - 1].lng, pts[i].lat, pts[i].lng) / 1000;
-                if (i - 1 > begin && km + d > BR_STUK_KM) { groepen.push([begin, i - 1]); begin = i - 1; km = 0; }
-                km += d;
-            }
-            groepen.push([begin, pts.length - 1]);
-            return groepen;
-        }
-
         // Richting (graden) van punt a naar punt b ([lng,lat])
         function brKoers(a, b) {
             const y = (b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), x = b[1] - a[1];
             return Math.atan2(y, x) * 180 / Math.PI;
         }
         // Afslag op een KNIPPUNT: BRouter ziet het knippunt als einde/begin en geeft daar zelf geen hint.
-        // We meten de bocht (≈25 m ervoor/erna). Alleen echte afslagen (≥60°) → gewone wegbochten blijven stil.
+        // We meten de bocht (≈25 m ervoor/erna). Alleen echte afslagen (≥45°; v66.4: 60°) → gewone wegbochten blijven stil.
+        // v66.5: elk punt is nu een knippunt (ook lock-via's, die juist op bochten staan) → drempel 45°.
         function brKnipHint(coords, idx) {
             const meet = (stap) => {
                 let j = idx, m = 0;
@@ -3084,7 +3078,7 @@ assign initialcost =
             while (d > 180) d -= 360;
             while (d <= -180) d += 360;
             const a = Math.abs(d), rechts = d > 0;
-            if (a < 60) return null;
+            if (a < 45) return null;
             const cmd = a > 165 ? 10 : a > 130 ? (rechts ? 7 : 4) : (rechts ? 5 : 2);
             return [idx, cmd, 0, 0, Math.round(d)];
         }
@@ -3128,29 +3122,41 @@ assign initialcost =
         // Centrale BRouter-aanroep (GET met standaardprofiel via brouterParams). OR gebruikt weer 'mtb'.
         // NB: het eigen OFFROAD_TRACKER_PROFILE (POST) is geparkeerd — brouter.de wil custom profielen via een
         // twee-staps-upload, niet als losse body. Bewaard voor een PC-sessie (testen op brouter.de zelf).
-        // v66.4: rekent per groep (zie hierboven). opts: { signal, voortgang(k, n) }
+        // v66.5: rekent PER STUK tussen twee opeenvolgende punten. opts: { signal, voortgang(k, n), tussen(geojson) }
         async function brouterFetch(lonlats, opts) {
             opts = opts || {};
             const delen = lonlats.split('|');
-            const pts = delen.map(s => { const [lng, lat] = s.split(',').map(Number); return { lat, lng }; });
             const rest = `&${brouterParams()}${nogosParam()}&alternativeidx=0&format=geojson&turnInstructionMode=2`;
-            const groepen = brouterGroepen(pts);
+            const n = Math.max(1, delen.length - 1);
             const antw = [];
-            for (let k = 0; k < groepen.length; k++) {
-                const [a, b] = groepen[k];
-                const url = `https://brouter.de/brouter?lonlats=${delen.slice(a, b + 1).join('|')}${rest}`;
-                if (groepen.length > 1 && opts.voortgang) opts.voortgang(k + 1, groepen.length);
+            let vorigeVers = false;
+            for (let k = 0; k < n; k++) {
+                const url = `https://brouter.de/brouter?lonlats=${delen.slice(k, k + 2).join('|')}${rest}`;
                 const vers = !brCache.has(url);
+                if (vers && vorigeVers) await new Promise(r => setTimeout(r, 150));   // beleefd: nooit vlak op elkaar
+                if (n > 1 && opts.voortgang) opts.voortgang(k + 1, n);
                 try {
                     antw.push(await brouterGet(url, opts.signal));
                 } catch (e) {
-                    e.groep = k; e.groepen = groepen.length;
-                    if (e.sectie != null) e.punt = a + e.sectie;        // BRouter: 'section N' = stuk N binnen deze groep
+                    e.groep = k; e.groepen = n;
+                    e.punt = k;                                   // stuk k = van punt k naar punt k+1
                     throw e;
                 }
-                if (vers && k < groepen.length - 1) await new Promise(r => setTimeout(r, 150));
+                vorigeVers = vers;
+                // lijn groeit mee op de kaart (alleen als er echt op de server gewacht is)
+                if (vers && n > 1 && k < n - 1 && opts.tussen) { try { opts.tussen(brouterPlak(antw)); } catch (e) {} }
             }
             return brouterPlak(antw);
+        }
+
+        // v66.5: tussenstand tekenen terwijl de rest nog rekent (zelfde lijn/stijl als drawRoute; de echte
+        // drawRoute vervangt hem zodra alles binnen is — afstand, afslagen en GO pas dan)
+        function tekenBouw(geojson) {
+            try {
+                if (routeLine) map.removeLayer(routeLine);
+                routeLine = L.geoJSON(geojson, { pane: 'hmNaviPane',
+                    style: { color: '#00BCD4', weight: trackLineWidth, opacity: 0.9 }, interactive: false }).addTo(map);
+            } catch (e) {}
         }
 
         // Duidelijke melding bij een mislukte route. seq = de punten (start, via's, finish) zoals verstuurd.
@@ -3160,7 +3166,7 @@ assign initialcost =
                 if (j == null || !seq || !seq[j]) return null;
                 if (j === 0) return 'het startpunt';
                 if (j === seq.length - 1) return 'de finish';
-                if (seq[j].kind === 'auto') return 'een automatisch tussenpunt';
+                if (seq[j].kind === 'auto') return 'een geel tussenpunt';
                 let n = 0; for (let i = 1; i <= j; i++) if (seq[i] && seq[i].kind !== 'auto') n++;
                 return 'via ' + n;
             };
@@ -3887,11 +3893,13 @@ assign initialcost =
         // Snap een gekozen zoekpunt naar de dichtstbijzijnde BERIJDBARE weg, zodat de router er
         // altijd heen kan (zoekresultaten liggen soms in een gebouw/park/water zonder weg).
         // Met korte timeout: lukt het niet snel, dan gewoon het originele punt (BRouter snapt zelf ook al).
+        const snapGeheugen = new Map();   // v66.5: url → gesnapt punt (alleen deze sessie)
         async function snapToRoad(lat, lng) {
             try {
                 const d = 0.0009;   // ~100m noord
                 const lonlats = `${lng},${lat}|${lng},${lat + d}`;
                 const url = `https://brouter.de/brouter?lonlats=${lonlats}&${brouterParams()}&alternativeidx=0&format=geojson`;
+                if (snapGeheugen.has(url)) return Object.assign({}, snapGeheugen.get(url));
                 // timeout van 2,5s zodat het zoeken nooit blijft hangen
                 const ctrl = new AbortController();
                 const t = setTimeout(() => ctrl.abort(), 2500);
@@ -3901,7 +3909,10 @@ assign initialcost =
                     const gj = await res.json();
                     const coords = gj.features && gj.features[0] && gj.features[0].geometry.coordinates;
                     if (coords && coords.length) {
-                        return { lat: coords[0][1], lng: coords[0][0] };
+                        const p = { lat: coords[0][1], lng: coords[0][0] };
+                        snapGeheugen.set(url, p);
+                        if (snapGeheugen.size > 300) snapGeheugen.delete(snapGeheugen.keys().next().value);
+                        return Object.assign({}, p);
                     }
                 }
             } catch (e) { /* timeout of fout → gebruik origineel */ }
@@ -4058,15 +4069,15 @@ assign initialcost =
             // Zet jij zelf een via? Dan zijn de gele auto-tussenpunten niet meer geldig (ze stonden op de
             // oude opdeling). Ruim ze op zodat ze niet koppig blijven trekken — maybeRoute plaatst zo nodig
             // verse gele punten die bij je nieuwe route passen. Zo "bewegen" ze mee i.p.v. dominant te zijn.
-            if (kind === 'eigen' && typeof clearAutoVias === 'function') {
-                clearAutoVias();
-                autoViaBusy = false;   // jouw via mag opnieuw een schone poging (zonder geel) starten
-            }
+            // v66.5: NIET meer alle gele punten wissen — ensureAutoVias vernieuwt alleen de gele van het stuk dat
+            // jouw nieuwe via doormidden knipt; de rest (en hun berekende stukken) blijft staan.
             const via = { lat, lng, label, kind };
             // Auto-tussenpunten (geel) zijn ONZICHTBAAR: ze delen de route alleen op zodat lange ritten
             // werken, maar mogen de gewone gebruiker niet verwarren. Geen marker → niet zichtbaar, niet
             // aantikbaar. Ze blijven wel dynamisch (komen/gaan vanzelf). Andere via's krijgen wél een marker.
-            if (kind !== 'auto') {
+            if (kind === 'auto') {
+                via.marker = geelMarker(via);   // v66.5: zichtbaar en versleepbaar
+            } else {
                 const fill = kind === 'omweg' ? '#FF9800' : kind === 'lock' ? '#4CAF50' : '#9C27B0';  // omweg=oranje, lock=groen, eigen=paars
                 via.marker = L.circleMarker([lat, lng], {
                     radius: 14, color: '#fff', weight: 2, fillColor: fill, fillOpacity: 0.85, pane: 'hmPointPane'
@@ -4076,11 +4087,11 @@ assign initialcost =
 
             if (!slim) {
                 viaPoints.push(via);   // achteraan
-                return;
+                return via;
             }
             // slim: insert into the closest leg of start..vias..dest
             const seq = routeSequence();
-            if (seq.length < 2) { viaPoints.push(via); return; }
+            if (seq.length < 2) { viaPoints.push(via); return via; }
             let bestSeg = 0, bestD = Infinity;
             for (let i = 0; i < seq.length - 1; i++) {
                 const d = distToSegmentObj(via, seq[i], seq[i + 1]);
@@ -4092,6 +4103,7 @@ assign initialcost =
             if (startPoint) insertAt = bestSeg;     // start occupies seq[0]
             insertAt = Math.max(0, Math.min(insertAt, viaPoints.length));
             viaPoints.splice(insertAt, 0, via);
+            return via;
         }
 
         // Tik op een bestaand punt → punt-menu (v63.79, wens Sjoerd: "een logische knop delete"). Vervangt de oude
@@ -4177,6 +4189,8 @@ assign initialcost =
                 if (destMarker) map.removeLayer(destMarker);
                 destMarker = null; destPoint = null;
             } else if (kind === 'via' && via) {
+                // v66.5: een geel punt dat jij weghaalt komt niet vanzelf terug (zolang dat stuk zo blijft)
+                if (via.kind === 'auto' && typeof geelStukVan === 'function') { const k = geelStukVan(via); if (k) geelInfo.set(k, { weg: true }); }
                 const i = viaPoints.indexOf(via);
                 if (i !== -1) { if (via.marker) map.removeLayer(via.marker); viaPoints.splice(i, 1); }
             }
@@ -4675,7 +4689,7 @@ assign initialcost =
             showInfo('Omweg zoeken...');
             try {
                 // eigen via's (handmatig) blijven staan en tellen mee als basis
-                const ownVias = viaPoints.filter(v => v.kind !== 'omweg');
+                const ownVias = viaPoints.filter(v => v.kind !== 'omweg' && v.kind !== 'auto');   // v66.5: geel komt vanzelf terug
                 const base = await measureRoute([startPoint, ...ownVias, destPoint]);
                 if (target <= base.km + 5) {
                     showInfo(`Route is al ${base.km.toFixed(1)} km — kies een grotere afstand.`);
@@ -4766,9 +4780,11 @@ assign initialcost =
             }
             const oldStart = { lat: startPoint.lat, lng: startPoint.lng, label: 'Start' };
             const oldDest = { lat: destPoint.lat, lng: destPoint.lng, label: 'Finish' };
-            const revVias = (viaPoints || []).slice().reverse().map((v, i) => ({
-                lat: v.lat, lng: v.lng, label: 'Via ' + (i + 1), kind: v.kind || 'own'
-            }));
+            // v66.5: dezelfde via-objecten omgekeerd (niet kopiëren): hun markers + tik-menu blijven bij het juiste punt
+            // (een kopie liet de oude marker achter — tikken kon dat punt daarna niet meer verwijderen), en gele punten
+            // houden hun stuk (sleutel is richting-onafhankelijk), dus ook versleepte gele blijven staan.
+            const revVias = (viaPoints || []).slice().reverse();
+            revVias.forEach((v, i) => { if (v.kind !== 'auto') v.label = 'Via ' + (i + 1); });
             // wissel start/finish en zet omgekeerde via's
             if (typeof setStart === 'function') setStart(oldDest.lat, oldDest.lng, 'Start', false);
             if (typeof setDest === 'function') setDest(oldStart.lat, oldStart.lng, 'Finish');
@@ -4973,61 +4989,145 @@ assign initialcost =
         // ─── Auto-tussenpunten (geel) bij een te lange route ───
         // Bij een time-out plaatst de app zelf gele tussenpunten op de rechte lijn start→finish,
         // gesnapt naar de weg MET het huidige profiel (Snel→snelweg, Rustig→binnenweg). Zelf te wissen.
-        let autoViaBusy = false;
+        // ─── v66.5 GELE TUSSENPUNTEN VOORAF (Sjoerd: "online: elke keer een stuk van 50 km werkt, lange stukken van
+        // 200 km zijn een probleem — dat hij het opbouwt per 50 km" + "elke 40 km een geel punt is goed") ───
+        // Elk stuk tussen twee van JOUW punten (start, eigen/lock/omweg-via's, finish) dat hemelsbreed langer is dan
+        // AUTO_VIA_KM krijgt VÓÓR het rekenen gele punten op gelijke afstand (gesnapt op de weg). Zo is elke aanvraag
+        // ±40 km hemelsbreed (≈50 km over de weg) — de maat die online bewezen werkt. Vroeger (t/m v66.4) kwamen de
+        // gele punten pas NA een mislukte route, elke 150 km, en waren ze onzichtbaar (handleLongRoute/placeAutoVias,
+        // vervangen door dit).
+        // STABIEL (zodat alleen het nieuwe stukje rekent): bestaande gele punten BLIJVEN staan zolang ze nog bij hun
+        // stuk passen — ze liggen dicht bij de rechte lijn tussen de twee eindpunten (≤ 3 km of ≤ 20% van de lengte) en
+        // ertussen (niet voorbij een eindpunt). Versleepte gele punten passen altijd (jij koos die plek). Daarna worden
+        // alleen GATEN die te lang zijn bijgevuld. Zo geldt:
+        //   - eigen punt ertussen zetten: de gele blijven, alleen de 2 stukjes rond het nieuwe punt zijn nieuw;
+        //   - finish een stukje verschuiven: de gele blijven; finish ver weg: de oude passen niet meer → nieuwe;
+        //   - eigen punt weghalen: de gele van beide kanten blijven (als ze op de nieuwe lijn passen), het gat wordt
+        //     zo nodig met één geel punt gedicht;
+        //   - een geel punt dat jij weghaalt komt niet terug (zolang de twee eindpunten van dat stuk niet veranderen).
+        // Zichtbaar: kleine gele stip, verslepen = dat punt verplaatsen (route rekent alleen de twee stukjes eromheen),
+        // tikken = het gewone punt-menu (Delete/Wijzig).
+        const AUTO_VIA_KM = 40;
+        const geelInfo = new Map();      // stuk-sleutel (twee eindpunten) → { weg: jij haalde hier een geel punt weg }
+        function geelSleutel(a, b) {
+            const p = q => q.lat.toFixed(6) + ',' + q.lng.toFixed(6);
+            const x = p(a), y = p(b);
+            return x < y ? x + '|' + y : y + '|' + x;
+        }
+        // Sleutel van het stuk (tussen twee niet-gele punten) waar dit gele punt nu in staat
+        function geelStukVan(via) {
+            if (!startPoint || !destPoint) return null;
+            const eigen = viaPoints.filter(v => v.kind !== 'auto');
+            const anchors = [startPoint, ...eigen, destPoint];
+            let seg = 0;
+            for (const v of viaPoints) {
+                if (v === via) return geelSleutel(anchors[seg], anchors[seg + 1]);
+                if (v.kind !== 'auto') seg++;
+            }
+            return null;
+        }
+        function geelMarker(via) {
+            const icon = L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 15],
+                html: '<div style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;">' +
+                      '<div style="width:16px;height:16px;border-radius:50%;background:#FFD600;border:2px solid #fff;box-shadow:0 0 3px rgba(0,0,0,0.7);"></div></div>' });
+            const m = L.marker([via.lat, via.lng], { icon, draggable: true, pane: 'hmPointPane', keyboard: false }).addTo(map);
+            m.on('click', (e) => { if (e) L.DomEvent.stopPropagation(e); confirmDelete('via', via); });
+            m.on('dragend', () => {
+                const ll = m.getLatLng();
+                via.lat = ll.lat; via.lng = ll.lng; via.versleept = true;
+                maybeRoute();          // alleen de twee stukjes rond dit punt zijn nieuw — de rest komt uit het geheugen
+            });
+            return m;
+        }
         function clearAutoVias() {
             const before = viaPoints.length;
             viaPoints.filter(v => v.kind === 'auto').forEach(v => { if (v.marker) map.removeLayer(v.marker); });
             viaPoints = viaPoints.filter(v => v.kind !== 'auto');
+            geelInfo.clear();          // v66.5: alles opnieuw bepalen (profiel/modus gewisseld)
             return before !== viaPoints.length;
         }
-        // Plaats gele tussenpunten op de LANGE SEGMENTEN tussen de bestaande punten (start → eigen via's →
-        // finish), niet dwars op de rechte lijn start→finish. Zo respecteren ze jouw eigen via-punten en
-        // trekken ze de route niet terug. Per segment >150 km komen er zoveel gele punten als nodig.
-        async function placeAutoVias() {
-            if (!startPoint || !destPoint) return false;
-            clearAutoVias();   // oude gele weg, schoon beginnen
-            // huidige keten ZONDER auto-punten: start, eigen/lock/omweg via's (in volgorde), finish
-            const anchors = [startPoint, ...viaPoints.filter(v => v.kind !== 'auto'), destPoint];
-            const made = [];   // {lat,lng, afterIdx}  afterIdx = na welk anchor 't punt hoort
+        // Plaats van punt p t.o.v. de lijn a→b (km, vlak benaderd): t = 0 bij a, 1 bij b; d = afstand tot de lijn
+        function geelOpLijn(p, a, b) {
+            const c = Math.cos(a.lat * Math.PI / 180);
+            const bx = (b.lng - a.lng) * 111 * c, by = (b.lat - a.lat) * 111;
+            const px = (p.lng - a.lng) * 111 * c, py = (p.lat - a.lat) * 111;
+            const L2 = bx * bx + by * by || 1e-9;
+            const t = (px * bx + py * by) / L2;
+            return { t, d: Math.hypot(px - t * bx, py - t * by), len: Math.sqrt(L2) };
+        }
+        // Zorgt dat elk lang stuk zijn gele punten heeft. isActueel() = deze berekening is nog de nieuwste.
+        // Geeft het aantal NIEUW geplaatste punten terug (-1 = ingehaald door een nieuwere berekening).
+        async function ensureAutoVias(isActueel) {
+            if (!startPoint || !destPoint) return 0;
+            const eigen = viaPoints.filter(v => v.kind !== 'auto');
+            const anchors = [startPoint, ...eigen, destPoint];
+            // de gele punten per stuk, in de huidige volgorde
+            const oud = anchors.slice(0, -1).map(() => []);
+            let seg = 0;
+            viaPoints.forEach(v => { if (v.kind !== 'auto') seg++; else if (oud[seg]) oud[seg].push(v); });
+            const weg = [], perSeg = [], gemaakt = [], sleutels = [];
             for (let s = 0; s < anchors.length - 1; s++) {
-                const a = anchors[s], b = anchors[s + 1];
-                const segKm = distM4(a.lat, a.lng, b.lat, b.lng) / 1000;
-                if (segKm <= 150) continue;            // dit stuk past → geen geel punt nodig
-                const n = Math.ceil(segKm / 150) - 1;  // aantal knips op dit segment
-                for (let i = 1; i <= n; i++) {
-                    const t = i / (n + 1);
-                    const lat = a.lat + (b.lat - a.lat) * t;
-                    const lng = a.lng + (b.lng - a.lng) * t;
-                    const snapped = await snapToRoad(lat, lng);   // snapt met het huidige profiel
-                    made.push({ ...snapped, afterAnchor: s });
-                }
-            }
-            if (!made.length) return false;
-            // De gele punten in de JUISTE volgorde invoegen. We bouwen viaPoints opnieuw op: de eigen via's
-            // blijven op hun plek, de gele komen op het juiste segment ertussen.
-            const ownVias = viaPoints.filter(v => v.kind !== 'auto');
-            const newVias = [];
-            // anchors = [start, ownVia0, ownVia1, ..., dest]; tussen anchor s en s+1 horen de gele met afterAnchor=s.
-            // ownVia k zit ná anchor-index k (want anchor[0]=start). Dus we lopen de own-via's af en voegen
-            // vóór elke own-via de gele in die op het segment ervóór horen.
-            for (let k = 0; k <= ownVias.length; k++) {
-                // gele punten op segment k (tussen anchor k en k+1) komen hier
-                made.filter(m => m.afterAnchor === k).forEach(m => {
-                    const via = makeViaObject(m.lat, m.lng, 'auto');
-                    newVias.push(via);
+                const a = anchors[s], b = anchors[s + 1], key = geelSleutel(a, b);
+                sleutels.push(key);
+                // 1. bestaande gele die nog passen houden (op volgorde langs het stuk)
+                const passend = [];
+                oud[s].forEach(v => {
+                    const q = geelOpLijn(v, a, b);
+                    const ok = q.t > 0.02 && q.t < 0.98 && (v.versleept || q.d <= Math.max(3, 0.2 * q.len));
+                    if (ok) passend.push({ v, t: q.t }); else weg.push(v);
                 });
-                if (k < ownVias.length) newVias.push(ownVias[k]);
+                passend.sort((x, y) => x.t - y.t);
+                let rij = passend.map(x => x.v);
+                // 2. te lange gaten bijvullen (niet als jij hier een geel punt weghaalde)
+                const info = geelInfo.get(key);
+                if (!(info && info.weg)) {
+                    const pts = [a, ...rij, b], uit = [a];
+                    for (let i = 1; i < pts.length; i++) {
+                        const p = pts[i - 1], q = pts[i];
+                        const d = distM4(p.lat, p.lng, q.lat, q.lng) / 1000;
+                        // een gat naast een (gesnapt) geel punt mag iets ruimer — anders vult een paar honderd meter
+                        // snap-verschuiving een overbodig punt bij
+                        const grens = (p.kind === 'auto' || q.kind === 'auto') ? AUTO_VIA_KM * 1.25 : AUTO_VIA_KM;
+                        if (d > grens) {
+                            const n = Math.ceil(d / AUTO_VIA_KM) - 1;
+                            for (let k = 1; k <= n; k++) {
+                                const t = k / (n + 1);
+                                if (!isActueel || isActueel()) showInfo(`Gele tussenpunten plaatsen… ${gemaakt.length + 1}`);
+                                const sp = await snapToRoad(p.lat + (q.lat - p.lat) * t, p.lng + (q.lng - p.lng) * t);
+                                if (isActueel && !isActueel()) {          // ingehaald: niets achterlaten
+                                    gemaakt.forEach(v => { if (v.marker) { try { map.removeLayer(v.marker); } catch (e) {} } });
+                                    return -1;
+                                }
+                                const v = makeViaObject(sp.lat, sp.lng, 'auto');
+                                v.label = 'Geel';
+                                gemaakt.push(v); uit.push(v);
+                            }
+                        }
+                        uit.push(q);
+                    }
+                    rij = uit.slice(1, -1);
+                }
+                perSeg.push(rij);
             }
-            viaPoints = newVias;
-            return true;
+            // vastleggen (pas nu, in één keer — een ingehaalde berekening laat zo niets half achter)
+            weg.forEach(v => { if (v.marker) { try { map.removeLayer(v.marker); } catch (e) {} } });
+            [...geelInfo.keys()].forEach(k => { if (!sleutels.includes(k)) geelInfo.delete(k); });
+            const nv = [];
+            for (let k = 0; k <= eigen.length; k++) {
+                nv.push(...perSeg[k]);
+                if (k < eigen.length) nv.push(eigen[k]);
+            }
+            viaPoints = nv;
+            return gemaakt.length;
         }
 
-        // Maak een via-object + marker (zonder in viaPoints te stoppen) — gebruikt door placeAutoVias.
+        // Maak een via-object + marker (zonder in viaPoints te stoppen) — gebruikt door ensureAutoVias.
         function makeViaObject(lat, lng, kind) {
             const via = { lat, lng, label: kind, kind };
-            // Auto-tussenpunten (geel) zijn ONZICHTBAAR: ze delen de route alleen op, geen marker → de
-            // gewone gebruiker ziet alleen z'n route. Andere via's krijgen wél een zichtbare marker.
-            if (kind !== 'auto') {
+            // v66.5: gele punten zijn ZICHTBAAR (kleine gele stip, versleepbaar). Andere via's: zoals altijd.
+            if (kind === 'auto') {
+                via.marker = geelMarker(via);
+            } else {
                 const fill = kind === 'omweg' ? '#FF9800' : kind === 'lock' ? '#4CAF50' : '#9C27B0';
                 via.marker = L.circleMarker([lat, lng], {
                     radius: 14, color: '#fff', weight: 2, fillColor: fill, fillOpacity: 0.85, pane: 'hmPointPane'
@@ -5037,60 +5137,31 @@ assign initialcost =
             return via;
         }
 
-        // ─── Route via BRouter (free public server) ───
-        // Bepaalt bij een mislukte route of het de lengte is; zo ja, plaatst gele auto-tussenpunten
-        // en herberekent. Geeft true als 't een lange-route-geval was (zodat de beller stopt).
-        async function handleLongRoute(seq) {
-            if (autoViaBusy) return false;   // al bezig → geen lus
-            // Kijk of er een SEGMENT tussen twee opeenvolgende punten te lang is (>150 km hemelsbreed).
-            // Zo ja → daar moeten gele tussenpunten komen. (Eigen via's tellen als anchors, niet als "te weinig".)
-            const anchors = [startPoint, ...viaPoints.filter(v => v.kind !== 'auto'), destPoint].filter(Boolean);
-            if (anchors.length < 2) return false;
-            let maxSeg = 0;
-            for (let s = 0; s < anchors.length - 1; s++) {
-                const d = distM4(anchors[s].lat, anchors[s].lng, anchors[s+1].lat, anchors[s+1].lng) / 1000;
-                if (d > maxSeg) maxSeg = d;
-            }
-            if (maxSeg <= 150) return false;   // alle stukken passen → niet de lengte; gewone melding
-            autoViaBusy = true;
-            showInfo(`Route te lang (${Math.round(maxSeg)} km op een stuk) — tussenpunt(en) plaatsen...`);
-            // v66.4 LUS-FIX: autoViaBusy blijft AAN tot de herberekening klaar is. Vroeger ging hij vóór het
-            // opnieuw rekenen al uit → mislukte dat ook, dan wéér gele punten + rekenen, eindeloos (gemeten:
-            // 3.558 aanvragen in 10 s op een nep-server = ban-gevaar). Nu: één poging per actie, daarna de melding.
-            try {
-                const placed = await placeAutoVias();
-                if (placed) {
-                    await maybeRoute();   // opnieuw, nu met de gele tussenpunten
-                    // tongetjes door een geel punt? corrigeer ze (via op H+20m/2km, gele ertussen weg)
-                    if (typeof fixDeadEndsByUturn === 'function' && fixDeadEndsByUturn()) {
-                        await maybeRoute();
-                    }
-                    return true;
-                }
-                return false;
-            } finally {
-                autoViaBusy = false;
-            }
-        }
-
         let routeGen = 0;   // volgnummer: voorkomt dat een trage oude route-keten een nieuwe overschrijft
         async function maybeRoute() {
-            const seq = routeSequence();
+            let seq = routeSequence();
             if (seq.length < 2) return;   // need at least start + dest
             const myGen = ++routeGen;     // deze aanroep claimt het nieuwste nummer
             // v66.4: een nog lopende (achterhaalde) berekening afbreken — scheelt de server werk en jou wachten
             if (brPlanCtrl) { try { brPlanCtrl.abort(); } catch (e) {} }
             const planCtrl = brPlanCtrl = new AbortController();
             showInfo('Route berekenen...');
+            let nieuwGeel = 0;
             try {
+                // v66.5: lange stukken eerst opknippen met gele punten (elke ±40 km), dan pas rekenen
+                if (startPoint && destPoint) {
+                    nieuwGeel = await ensureAutoVias(() => myGen === routeGen);
+                    if (myGen !== routeGen) return;
+                    seq = routeSequence();
+                }
                 // all points in order: start|via|via|...|dest  as lon,lat
                 const lonlats = seq.map(p => `${p.lng},${p.lat}`).join('|');
                 const data = await brouterFetch(lonlats, { signal: planCtrl.signal,
-                    voortgang: (k, n) => { if (myGen === routeGen) showInfo(`Route berekenen… stuk ${k} van ${n}`); } });
+                    voortgang: (k, n) => { if (myGen === routeGen) showInfo(`Route berekenen… stuk ${k} van ${n}`); },
+                    tussen: (g) => { if (myGen === routeGen) tekenBouw(g); } });
                 if (myGen !== routeGen) return;   // er is intussen een nieuwere route gestart → stop
                 // Geen route teruggekomen? Onderscheid: lege route (echt geblokkeerd) vs zones aanwezig.
                 if (!data || !data.features || !data.features.length) {
-                    if (await handleLongRoute(seq)) return;   // auto-tussenpunt geprobeerd → klaar
                     if (nogoZones.length) {
                         showInfo('Geen route — een vermijd-zone blokkeert de enige weg. Maak \'m kleiner of verplaats \'m.');
                     } else {
@@ -5101,6 +5172,12 @@ assign initialcost =
                 if (myGen !== routeGen) return;   // nogmaals checken vlak voor tekenen
                 drawRoute(data);
                 const turns = processTurns(data);   // echte afslagen op de kaart
+                // v66.5: zojuist gele punten gezet? Tongetje (heen-en-terug) door zo'n punt → corrigeren en één keer
+                // opnieuw (zoals vroeger na de gele punten). De herberekening zet geen nieuwe gele → geen lus.
+                if (nieuwGeel > 0 && typeof fixDeadEndsByUturn === 'function' && fixDeadEndsByUturn()) {
+                    await maybeRoute();
+                    return;
+                }
                 // (afslag-aantal niet meer in de infoBar tonen — op verzoek weggehaald)
                 // Veerpont vermijden: als de schakelaar UIT staat en de route een pont pakt,
                 // zet automatisch een nogo op de pont en herbereken (nee = nee, gegarandeerd eromheen).
@@ -5113,7 +5190,6 @@ assign initialcost =
             } catch (e) {
                 if (myGen !== routeGen || (e && e.soort === 'afgebroken')) return;   // oude keten → niet ingrijpen
                 console.error('route failed', e);
-                if (await handleLongRoute(seq)) return;   // auto-tussenpunt geprobeerd → klaar
                 showInfo(routeFoutTekst(e, seq));         // v66.4: zegt welk stuk/punt en waarom
             }
         }
@@ -7521,7 +7597,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "66.4";
+        const APP_VERSION = "66.5";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -11229,7 +11305,7 @@ assign initialcost =
                     setDest(p.lat, p.lng, p.label || 'Finish');
                 } else {
                     // kind: 'own' (HO-ME) → 'eigen' (planner), 'omweg' blijft 'omweg'
-                    const k = (p.kind === 'omweg') ? 'omweg' : 'eigen';
+                    const k = (p.kind === 'omweg') ? 'omweg' : (p.kind === 'auto') ? 'auto' : 'eigen';   // v66.5: geel blijft geel
                     addVia(p.lat, p.lng, p.label || ('Via ' + i), false, k);   // false = behoud volgorde
                 }
             });
@@ -15269,7 +15345,7 @@ assign initialcost =
             vp.forEach((v, i) => pts.push({
                 lat: v.lat, lng: v.lng,
                 name: v.label || ('Via ' + (i + 1)),
-                kind: (v.kind === 'omweg') ? 'omweg' : 'own'
+                kind: (v.kind === 'omweg') ? 'omweg' : (v.kind === 'auto') ? 'auto' : 'own'   // v66.5: geel blijft geel
             }));
             pts.push({ lat: dp.lat, lng: dp.lng, name: dp.label || 'Finish', kind: 'finish' });
 
