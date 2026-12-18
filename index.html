@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.3 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.4 © Umop3p1sdn</div>
 
             </div>
 
@@ -1926,8 +1926,9 @@
             </ul>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Lange routes &amp; tussenpunten</h3>
-            <p>Deze app werkt met een <strong>gratis routeserver</strong> (BRouter). Die rekent een route tussen twee punten en heeft daarvoor een tijdslimiet — heel lange ritten in één keer kunnen daardoor te zwaar worden.</p>
-            <p>De truc: <strong>plaats tussenpunten</strong>. De server rekent dan tussen elk vast punt apart, wat veel makkelijker (en sneller) gaat. Bij een lange rit zet de app zo nodig zelf onzichtbare tussenpunten neer, maar je krijgt het beste resultaat als je <strong>zelf</strong> de route stuurt: zet ongeveer <strong>elke 150 km een tussenpunt</strong>. Tik op de kaart → <strong>Tussen (slim)</strong> — die wordt automatisch op de juiste plek in je route ingevoegd.</p>
+            <p>Deze app werkt met een <strong>gratis routeserver</strong> (BRouter). Die heeft per vraag een tijdslimiet — een heel lange rit in één keer kan daardoor te zwaar worden.</p>
+            <p>Daarom <strong>knipt de app een lange route zelf in stukken</strong> (ongeveer 120 km hemelsbreed per stuk, steeds op een van je punten) en vraagt die stukken één voor één aan; bovenin zie je dan "Route berekenen… stuk 2 van 4". Daarna plakt hij ze weer aan elkaar tot één route met alle afslagen. Een stuk dat al berekend was onthoudt hij: verschuif je één tussenpunt, dan rekent hij alleen dat stuk opnieuw. Tik je snel achter elkaar punten neer, dan stopt hij de oude berekening en rekent alleen de nieuwste. Lukt het niet, dan zegt de melding <strong>welk stuk en waarom</strong> — bijvoorbeeld dat een punt op een afgesloten weg ligt (verplaats het dan een stukje), dat de server te lang nodig heeft, of dat er geen verbinding is.</p>
+            <p>Is één stuk tussen twee van je punten zelf erg lang (meer dan 150 km), dan zet de app er zo nodig onzichtbare tussenpunten in. Wil je zelf bepalen welke kant hij op gaat, <strong>stuur de route met tussenpunten</strong>: tik op de kaart → <strong>Tussen (slim)</strong> — die wordt automatisch op de juiste plek in je route ingevoegd.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Profielen</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
@@ -1972,7 +1973,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.3 © Umop3p1sdn
+                HO-ME v66.4 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2269,8 +2270,9 @@
             </ul>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Long routes &amp; via points</h3>
-            <p>This app uses a <strong>free routing server</strong> (BRouter). It calculates a route between two points and has a time limit for that — very long rides in one go can become too heavy.</p>
-            <p>The trick: <strong>place via points</strong>. The server then calculates between each fixed point separately, which is much easier (and faster). For a long ride the app places invisible via points itself if needed, but you get the best result by steering the route <strong>yourself</strong>: place a via point roughly <strong>every 150 km</strong>. Tap the map → <strong>Via (smart)</strong> — it's automatically inserted at the right spot in your route.</p>
+            <p>This app uses a <strong>free routing server</strong> (BRouter). It has a time limit per request — a very long ride in one go can become too heavy.</p>
+            <p>That is why <strong>the app cuts a long route into pieces itself</strong> (about 120 km as the crow flies per piece, always at one of your points) and requests them one by one; at the top you then see "Route berekenen… stuk 2 van 4" (piece 2 of 4). Then it joins them into one route with all turns. A piece that was already calculated is remembered: move one via point and only that piece is recalculated. Tap points quickly one after another and it stops the old calculation and only calculates the newest. If it fails, the message says <strong>which piece and why</strong> — for example that a point lies on a closed road (move it a little), that the server needs too long, or that there is no connection.</p>
+            <p>If one piece between two of your points is itself very long (over 150 km), the app places invisible via points in it if needed. Want to decide yourself which way it goes, <strong>steer the route with via points</strong>: tap the map → <strong>Via (smart)</strong> — it's automatically inserted at the right spot in your route.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Profiles</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
@@ -2315,7 +2317,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.3 © Umop3p1sdn
+                HO-ME v66.4 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2967,13 +2969,213 @@ assign initialcost =
   0
 `;
 
+        // ─── v66.4 ROUTE PER STUK (melding Sjoerd: "te lange stukken plannen kan niet, ook niet met eigen via's") ───
+        // OORZAAK (code-analyse): de hele route ging in ÉÉN aanvraag naar brouter.de. Lange routes lopen dan tegen de
+        // rekentijd-grens van de publieke server aan; extra via's maken die ene aanvraag alleen maar groter. Het
+        // foutantwoord (gewone tekst) werd als JSON gelezen → altijd dezelfde vage melding.
+        // NU: de punten worden in GROEPEN van max BR_STUK_KM hemelsbreed opgeknipt (opeenvolgende groepen delen hun
+        // grenspunt), elke groep is een eigen korte aanvraag mét hetzelfde profiel, dezelfde opties en vermijd-zones.
+        // De antwoorden worden weer tot ÉÉN BRouter-geojson geplakt (lijn, voicehints met verschoven index, lengte,
+        // tijd, messages-tabel) → drawRoute/processTurns/GO/veer-tol/dead-end merken niets van het knippen.
+        // Een korte route = één groep = exact dezelfde aanvraag als vroeger.
+        // BELEEFD NAAR DE SERVER (geen ban): groepen ná elkaar (nooit tegelijk), 150 ms ertussen, hooguit één
+        // nieuwe poging en alleen bij een snelle storing (netwerk/502/503/429) — nooit na onze eigen time-out
+        // (dan was het een zware vraag). Achterhaalde berekeningen worden afgebroken. Geslaagde antwoorden worden
+        // onthouden (alleen deze sessie): een via verschuiven rekent alleen de groep(en) waar hij in zit opnieuw.
+        const BR_STUK_KM = 120;          // max hemelsbreed per aanvraag (BRouter zelf: >200 km wordt krap)
+        const BR_TIMEOUT_MS = 50000;     // eigen time-out per aanvraag
+        const BR_CACHE_MAX = 40;
+        const brCache = new Map();       // url → antwoordtekst (tekst, zodat niemand een gedeeld object wijzigt)
+        let brPlanCtrl = null;           // AbortController van de lopende planner-berekening
+
+        function brFout(soort, tekst, extra) { const e = new Error(tekst || soort); e.soort = soort; return Object.assign(e, extra || {}); }
+
+        // Eén BRouter-aanvraag: HTTP-status + inhoud controleren, time-out, hooguit één nieuwe poging.
+        // Gooit een fout met .soort: afgebroken | timeout | netwerk | server | eiland | geenweg | leeg
+        async function brouterGet(url, signal) {
+            if (brCache.has(url)) { const t = brCache.get(url); brCache.delete(url); brCache.set(url, t); return JSON.parse(t); }
+            let laatste = null;
+            for (let poging = 0; poging < 2; poging++) {
+                if (signal && signal.aborted) throw brFout('afgebroken');
+                laatste = null;
+                const ctrl = new AbortController();
+                let eigenTimeout = false;
+                const klok = setTimeout(() => { eigenTimeout = true; ctrl.abort(); }, BR_TIMEOUT_MS);
+                const stop = () => ctrl.abort();
+                if (signal) signal.addEventListener('abort', stop);
+                let status = 0, tekst = '';
+                try {
+                    const res = await fetch(url, { signal: ctrl.signal });
+                    status = res.status;
+                    tekst = await res.text();
+                } catch (e) {
+                    if (signal && signal.aborted) throw brFout('afgebroken');
+                    laatste = eigenTimeout ? brFout('timeout', 'geen antwoord binnen ' + (BR_TIMEOUT_MS / 1000) + ' s')
+                                           : brFout('netwerk', String(e && e.message || e));
+                } finally {
+                    clearTimeout(klok);
+                    if (signal) signal.removeEventListener('abort', stop);
+                }
+                if (!laatste) {
+                    const isJson = /^\s*\{/.test(tekst);
+                    if (status >= 200 && status < 300 && isJson) {
+                        let data = null;
+                        try { data = JSON.parse(tekst); } catch (e) {}
+                        const f = data && data.features && data.features[0];
+                        const c = f && f.geometry && f.geometry.coordinates;
+                        if (!c || c.length < 2) throw brFout('leeg', 'leeg antwoord');
+                        brCache.set(url, tekst);
+                        while (brCache.size > BR_CACHE_MAX) brCache.delete(brCache.keys().next().value);
+                        return data;
+                    }
+                    // BRouter geeft bij een fout gewone tekst terug — die vertelt WAT er mis is
+                    const msg = String(tekst || '').trim().slice(0, 300);
+                    const sectie = (msg.match(/section\s+(\d+)/i) || [])[1];
+                    const extra = { status, sectie: sectie != null ? +sectie : null };
+                    if (/island/i.test(msg)) throw brFout('eiland', msg, extra);
+                    if (/not mapped|no route|not found|no track/i.test(msg)) throw brFout('geenweg', msg, extra);
+                    laatste = brFout('server', msg || ('HTTP ' + status), extra);
+                    // trage/zware vraag (watchdog/time-out van de server) → niet nog eens dezelfde zware vraag sturen
+                    if (/watchdog|timeout|time-out|killed/i.test(msg)) laatste.soort = 'timeout';
+                }
+                const snelOpnieuw = laatste.soort === 'netwerk' || (laatste.soort === 'server' && [0, 429, 502, 503, 504].includes(laatste.status || 0));
+                if (poging === 0 && snelOpnieuw) {
+                    await new Promise(r => setTimeout(r, laatste.status === 429 ? 4000 : 2000));
+                    continue;
+                }
+                break;
+            }
+            throw laatste;
+        }
+
+        // Knip de punten in groepen van max BR_STUK_KM hemelsbreed: [[begin, eind], ...] (indexen, eind inclusief).
+        // Opeenvolgende groepen delen hun grenspunt. Eén stuk dat zelf al langer is, wordt een eigen groep
+        // (handleLongRoute zet daar zo nodig gele tussenpunten in, zoals altijd).
+        function brouterGroepen(pts) {
+            const groepen = [];
+            let begin = 0, km = 0;
+            for (let i = 1; i < pts.length; i++) {
+                const d = distM4(pts[i - 1].lat, pts[i - 1].lng, pts[i].lat, pts[i].lng) / 1000;
+                if (i - 1 > begin && km + d > BR_STUK_KM) { groepen.push([begin, i - 1]); begin = i - 1; km = 0; }
+                km += d;
+            }
+            groepen.push([begin, pts.length - 1]);
+            return groepen;
+        }
+
+        // Richting (graden) van punt a naar punt b ([lng,lat])
+        function brKoers(a, b) {
+            const y = (b[0] - a[0]) * Math.cos(a[1] * Math.PI / 180), x = b[1] - a[1];
+            return Math.atan2(y, x) * 180 / Math.PI;
+        }
+        // Afslag op een KNIPPUNT: BRouter ziet het knippunt als einde/begin en geeft daar zelf geen hint.
+        // We meten de bocht (≈25 m ervoor/erna). Alleen echte afslagen (≥60°) → gewone wegbochten blijven stil.
+        function brKnipHint(coords, idx) {
+            const meet = (stap) => {
+                let j = idx, m = 0;
+                while (j + stap >= 0 && j + stap < coords.length && m < 25) {
+                    m += distM4(coords[j][1], coords[j][0], coords[j + stap][1], coords[j + stap][0]); j += stap;
+                }
+                return j;
+            };
+            const v = meet(-1), n = meet(1);
+            if (v === idx || n === idx) return null;
+            let d = brKoers(coords[idx], coords[n]) - brKoers(coords[v], coords[idx]);
+            while (d > 180) d -= 360;
+            while (d <= -180) d += 360;
+            const a = Math.abs(d), rechts = d > 0;
+            if (a < 60) return null;
+            const cmd = a > 165 ? 10 : a > 130 ? (rechts ? 7 : 4) : (rechts ? 5 : 2);
+            return [idx, cmd, 0, 0, Math.round(d)];
+        }
+
+        // Plak de groep-antwoorden tot één BRouter-geojson (zelfde vorm als één enkel antwoord).
+        function brouterPlak(delen) {
+            if (delen.length === 1) return delen[0];
+            const coords = [], hints = [];
+            let msgs = null, len = 0, tijd = 0;
+            const som = {};
+            const SOM = ['filtered ascend', 'plain-ascend', 'total-energy', 'cost'];
+            delen.forEach((d, k) => {
+                const f = d.features[0], p = f.properties || {}, c = f.geometry.coordinates;
+                const basis = k === 0 ? 0 : coords.length - 1;     // c[0] = laatste punt van het vorige deel
+                for (let i = (k === 0 ? 0 : 1); i < c.length; i++) coords.push(c[i]);
+                if (k > 0) {
+                    const al = hints.some(h => h[0] === basis) || (p.voicehints || []).some(h => h[0] === 0);
+                    const h = al ? null : brKnipHint(coords, basis);
+                    if (h) hints.push(h);
+                }
+                (p.voicehints || []).forEach(h => hints.push([h[0] + basis].concat(h.slice(1))));
+                len += parseFloat(p['track-length']) || 0;
+                tijd += parseFloat(p['total-time']) || 0;
+                SOM.forEach(s => { if (p[s] != null) som[s] = (som[s] || 0) + (parseFloat(p[s]) || 0); });
+                if (Array.isArray(p.messages) && p.messages.length) {
+                    if (!msgs) msgs = p.messages.slice();
+                    else msgs = msgs.concat(p.messages.slice(1));
+                }
+            });
+            const props = Object.assign({}, delen[0].features[0].properties);
+            props['track-length'] = String(Math.round(len));
+            props['total-time'] = String(Math.round(tijd));
+            Object.keys(som).forEach(s => { props[s] = String(Math.round(som[s])); });
+            props.voicehints = hints;
+            if (msgs) props.messages = msgs;
+            props.stukken = delen.length;                            // info: in hoeveel aanvragen berekend
+            return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: props,
+                geometry: { type: 'LineString', coordinates: coords } }] };
+        }
+
         // Centrale BRouter-aanroep (GET met standaardprofiel via brouterParams). OR gebruikt weer 'mtb'.
         // NB: het eigen OFFROAD_TRACKER_PROFILE (POST) is geparkeerd — brouter.de wil custom profielen via een
         // twee-staps-upload, niet als losse body. Bewaard voor een PC-sessie (testen op brouter.de zelf).
-        async function brouterFetch(lonlats) {
-            const url = `https://brouter.de/brouter?lonlats=${lonlats}&${brouterParams()}${nogosParam()}&alternativeidx=0&format=geojson&turnInstructionMode=2`;
-            const res = await fetch(url);
-            return await res.json();
+        // v66.4: rekent per groep (zie hierboven). opts: { signal, voortgang(k, n) }
+        async function brouterFetch(lonlats, opts) {
+            opts = opts || {};
+            const delen = lonlats.split('|');
+            const pts = delen.map(s => { const [lng, lat] = s.split(',').map(Number); return { lat, lng }; });
+            const rest = `&${brouterParams()}${nogosParam()}&alternativeidx=0&format=geojson&turnInstructionMode=2`;
+            const groepen = brouterGroepen(pts);
+            const antw = [];
+            for (let k = 0; k < groepen.length; k++) {
+                const [a, b] = groepen[k];
+                const url = `https://brouter.de/brouter?lonlats=${delen.slice(a, b + 1).join('|')}${rest}`;
+                if (groepen.length > 1 && opts.voortgang) opts.voortgang(k + 1, groepen.length);
+                const vers = !brCache.has(url);
+                try {
+                    antw.push(await brouterGet(url, opts.signal));
+                } catch (e) {
+                    e.groep = k; e.groepen = groepen.length;
+                    if (e.sectie != null) e.punt = a + e.sectie;        // BRouter: 'section N' = stuk N binnen deze groep
+                    throw e;
+                }
+                if (vers && k < groepen.length - 1) await new Promise(r => setTimeout(r, 150));
+            }
+            return brouterPlak(antw);
+        }
+
+        // Duidelijke melding bij een mislukte route. seq = de punten (start, via's, finish) zoals verstuurd.
+        function routeFoutTekst(e, seq) {
+            const soort = e && e.soort;
+            const naam = (j) => {
+                if (j == null || !seq || !seq[j]) return null;
+                if (j === 0) return 'het startpunt';
+                if (j === seq.length - 1) return 'de finish';
+                if (seq[j].kind === 'auto') return 'een automatisch tussenpunt';
+                let n = 0; for (let i = 1; i <= j; i++) if (seq[i] && seq[i].kind !== 'auto') n++;
+                return 'via ' + n;
+            };
+            const stuk = (e && e.groepen > 1) ? ` (stuk ${e.groep + 1} van ${e.groepen})` : '';
+            if (soort === 'eiland' || soort === 'geenweg' || soort === 'leeg') {
+                if (typeof nogoZones !== 'undefined' && nogoZones.length) {
+                    return 'Geen route — een vermijd-zone blokkeert de enige weg. Maak \'m kleiner of verplaats \'m.';
+                }
+                const p = (e.punt != null) ? naam(soort === 'eiland' ? e.punt + 1 : e.punt) : null;
+                if (soort === 'eiland') return `Geen route${stuk}: ${p || 'een punt'} ligt op een los stuk weg (afgesloten/privé). Verplaats dat punt naar een doorgaande weg.`;
+                return `Geen route gevonden${stuk}. Ligt ${p || 'een punt'} wel op of vlak bij een weg? Verplaats het punt een stukje.`;
+            }
+            if (soort === 'timeout') return `De routeserver doet er te lang over${stuk}. Zet een via-punt halverwege dat stuk of probeer zo nog eens.`;
+            if (soort === 'server') return `De routeserver geeft een storing${stuk}. Probeer het zo nog eens.`;
+            return `Geen verbinding met de routeserver${stuk}. Controleer je internet en probeer het zo nog eens.`;
         }
 
         let avoidFerry = false;     // menu-schakelaar: veerboten/pontjes vermijden
@@ -4852,17 +5054,23 @@ assign initialcost =
             if (maxSeg <= 150) return false;   // alle stukken passen → niet de lengte; gewone melding
             autoViaBusy = true;
             showInfo(`Route te lang (${Math.round(maxSeg)} km op een stuk) — tussenpunt(en) plaatsen...`);
-            const placed = await placeAutoVias();
-            autoViaBusy = false;
-            if (placed) {
-                await maybeRoute();   // opnieuw, nu met de gele tussenpunten
-                // tongetjes door een geel punt? corrigeer ze (via op H+20m/2km, gele ertussen weg)
-                if (typeof fixDeadEndsByUturn === 'function' && fixDeadEndsByUturn()) {
-                    await maybeRoute();
+            // v66.4 LUS-FIX: autoViaBusy blijft AAN tot de herberekening klaar is. Vroeger ging hij vóór het
+            // opnieuw rekenen al uit → mislukte dat ook, dan wéér gele punten + rekenen, eindeloos (gemeten:
+            // 3.558 aanvragen in 10 s op een nep-server = ban-gevaar). Nu: één poging per actie, daarna de melding.
+            try {
+                const placed = await placeAutoVias();
+                if (placed) {
+                    await maybeRoute();   // opnieuw, nu met de gele tussenpunten
+                    // tongetjes door een geel punt? corrigeer ze (via op H+20m/2km, gele ertussen weg)
+                    if (typeof fixDeadEndsByUturn === 'function' && fixDeadEndsByUturn()) {
+                        await maybeRoute();
+                    }
+                    return true;
                 }
-                return true;
+                return false;
+            } finally {
+                autoViaBusy = false;
             }
-            return false;
         }
 
         let routeGen = 0;   // volgnummer: voorkomt dat een trage oude route-keten een nieuwe overschrijft
@@ -4870,11 +5078,15 @@ assign initialcost =
             const seq = routeSequence();
             if (seq.length < 2) return;   // need at least start + dest
             const myGen = ++routeGen;     // deze aanroep claimt het nieuwste nummer
+            // v66.4: een nog lopende (achterhaalde) berekening afbreken — scheelt de server werk en jou wachten
+            if (brPlanCtrl) { try { brPlanCtrl.abort(); } catch (e) {} }
+            const planCtrl = brPlanCtrl = new AbortController();
             showInfo('Route berekenen...');
             try {
                 // all points in order: start|via|via|...|dest  as lon,lat
                 const lonlats = seq.map(p => `${p.lng},${p.lat}`).join('|');
-                const data = await brouterFetch(lonlats);
+                const data = await brouterFetch(lonlats, { signal: planCtrl.signal,
+                    voortgang: (k, n) => { if (myGen === routeGen) showInfo(`Route berekenen… stuk ${k} van ${n}`); } });
                 if (myGen !== routeGen) return;   // er is intussen een nieuwere route gestart → stop
                 // Geen route teruggekomen? Onderscheid: lege route (echt geblokkeerd) vs zones aanwezig.
                 if (!data || !data.features || !data.features.length) {
@@ -4899,10 +5111,10 @@ assign initialcost =
                 // v63.64: veerboot of tolweg in deze route (en nog toegestaan)? → vragen
                 if (myGen === routeGen && typeof veerTolVraag === 'function') veerTolVraag(lastRouteGeo);
             } catch (e) {
+                if (myGen !== routeGen || (e && e.soort === 'afgebroken')) return;   // oude keten → niet ingrijpen
                 console.error('route failed', e);
-                if (myGen !== routeGen) return;   // oude keten → niet ingrijpen
                 if (await handleLongRoute(seq)) return;   // auto-tussenpunt geprobeerd → klaar
-                showInfo('Route berekenen lukt nu niet (verbinding of server). Probeer zo nog eens.');
+                showInfo(routeFoutTekst(e, seq));         // v66.4: zegt welk stuk/punt en waarom
             }
         }
 
@@ -7309,7 +7521,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "66.3";
+        const APP_VERSION = "66.4";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -10934,9 +11146,9 @@ assign initialcost =
             // stuk in. De planner (regel ~2287) deed dit al wél — nu allebei dezelfde bron.
             const nogos = (typeof nogosParam === 'function') ? nogosParam() : '';
             const url = `https://brouter.de/brouter?lonlats=${lonlats}&profile=${prof}${nogos}&alternativeidx=0&format=geojson&turnInstructionMode=2`;
-            const res = await fetch(url);
-            if (!res.ok) throw new Error('BRouter ' + res.status);
-            const data = await res.json();
+            // v66.4: via brouterGet — status + inhoud gecontroleerd en een time-out, zodat een hangende aanvraag
+            // de rit-herberekening (rerouteBusy) nooit meer voor altijd blokkeert
+            const data = await brouterGet(url);
             const feat = data.features[0];
             return {
                 coords: feat.geometry.coordinates.map(c => [c[1], c[0]]),
