@@ -174,8 +174,11 @@ def run(*args):
 
 
 def haal(url, pad):
-    """Een bestand ophalen (curl: hervat niet, probeert hooguit 3x met een minuut ertussen - nooit in een lus)."""
-    run('curl', '-fsSL', '--show-error', '--retry', '3', '--retry-delay', '60', '-A', UA, '-o', pad, url)
+    """Een bestand ophalen (curl: hervat niet, probeert hooguit 3x met een minuut ertussen - nooit in een lus).
+    v67.4: --retry-all-errors - GEMETEN: op 4-12 brak de download van Duitsland halverwege af (curl 18) en op 19-12 weigerde
+    Geofabrik de verbinding (curl 7); zulke fouten probeerde curl NIET opnieuw (alleen time-outs/5xx). Nu wel, nog steeds
+    hooguit 3x met een minuut ertussen."""
+    run('curl', '-fsSL', '--show-error', '--retry', '3', '--retry-delay', '60', '--retry-all-errors', '-A', UA, '-o', pad, url)
     log('binnen', os.path.basename(pad), os.path.getsize(pad), 'bytes')
 
 
