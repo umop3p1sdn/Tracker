@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.8 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.9 © Umop3p1sdn</div>
 
             </div>
 
@@ -1949,7 +1949,7 @@
                 <li><strong>Race bike</strong> — een snelle racefiets-route, mijdt onverhard.</li>
                 <li><strong>Walk</strong> — zoekt voetpaden en wandelpaden op, om te voet een route uit te zetten.</li>
             </ul>
-            <p style="background:#e3e7f5; padding:10px 14px; border-radius:8px;">Bij elke mode maak je gewoon een <strong>Start</strong> en <strong>Finish</strong> (en eventueel tussenpunten), en je kunt net als anders een <strong>pin zetten om iets te ontwijken</strong>. Snel/Rustig/Neutraal is alleen zichtbaar bij <strong>Road</strong>. Kies <strong>Road</strong> (of <strong>Wis route</strong>) om terug te gaan naar normaal.</p>
+            <p style="background:#e3e7f5; padding:10px 14px; border-radius:8px;">Bij elke mode maak je gewoon een <strong>Start</strong> en <strong>Finish</strong> (en eventueel tussenpunten) — kies je een finish zonder start, dan is <strong>je huidige plek</strong> vanzelf de start, en je kunt net als anders een <strong>pin zetten om iets te ontwijken</strong>. Snel/Rustig/Neutraal is alleen zichtbaar bij <strong>Road</strong>. Kies <strong>Road</strong> (of <strong>Wis route</strong>) om terug te gaan naar normaal.</p>
             <p><strong>Geluid &amp; pijlen:</strong> de Mode bepaalt alleen hoe de route gerekend wordt — ook bij <strong>Offroad</strong> krijg je met navi stem en pijlen. Wil je alleen het spoor ("touwtje") volgen, laad hem dan zonder navi (paarse lijn): daar zijn geen afslagen, dus ook geen stem. In <strong>Menu → Options</strong> zet je stem en pijlen zelf aan of uit; dat onthoudt de app. De groene <strong>Navigeer ▶</strong> blijft overal de resterende afstand + tijd geven.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Omweg-generator</h3>
@@ -1976,7 +1976,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.8 © Umop3p1sdn
+                HO-ME v66.9 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2296,7 +2296,7 @@
                 <li><strong>Race bike</strong> — a fast road-bike route, avoids unpaved.</li>
                 <li><strong>Walk</strong> — seeks out footpaths and walking trails, to plan a route on foot.</li>
             </ul>
-            <p style="background:#e3e7f5; padding:10px 14px; border-radius:8px;">In every mode you simply set a <strong>Start</strong> and <strong>Finish</strong> (and via points if you like), and as always you can <strong>drop a pin to avoid something</strong>. Snel/Rustig/Neutraal is only visible with <strong>Road</strong>. Choose <strong>Road</strong> (or <strong>Wis route</strong> = clear route) to go back to normal.</p>
+            <p style="background:#e3e7f5; padding:10px 14px; border-radius:8px;">In every mode you simply set a <strong>Start</strong> and <strong>Finish</strong> (and via points if you like) — pick a finish without a start and <strong>your current position</strong> becomes the start automatically, and as always you can <strong>drop a pin to avoid something</strong>. Snel/Rustig/Neutraal is only visible with <strong>Road</strong>. Choose <strong>Road</strong> (or <strong>Wis route</strong> = clear route) to go back to normal.</p>
             <p><strong>Sound &amp; arrows:</strong> the Mode only decides how the route is calculated — with <strong>Offroad</strong> too you get voice and arrows with navi. If you only want to follow the track ("string"), load it without navi (purple line): there are no turns there, so no voice either. In <strong>Menu → Options</strong> you switch voice and arrows on or off yourself; the app remembers that. The green <strong>Navigate ▶</strong> keeps showing the remaining distance + time everywhere.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Detour generator</h3>
@@ -2323,7 +2323,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.8 © Umop3p1sdn
+                HO-ME v66.9 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -3548,7 +3548,7 @@ assign initialcost =
                 return;
             }
             if (kind === 'start') setStart(lat, lng, label, gps);
-            else if (kind === 'dest') setDest(lat, lng, label);
+            else if (kind === 'dest') { startOpMijnPlek(); setDest(lat, lng, label); }   // v66.9
             else if (kind === 'via') addVia(lat, lng, label, true);       // slim
             else if (kind === 'achteraan') addVia(lat, lng, label, false); // achteraan
             else if (kind === 'nogo') {                  // v65.8: eerst de plek (0,1 km), dan de maat — rekenen pas bij Klaar
@@ -7443,9 +7443,23 @@ assign initialcost =
             maybeRoute();
         }
 
+        // v66.9 (Sjoerd: "als ik finish invoer zonder start, dan is start standaard mijn huidige positie"):
+        // nog geen start → je huidige GPS-plek wordt de start (rode pin, net als 📍 → Start). Geen GPS-plek bekend →
+        // melding, je zet de start zelf. Is er al een start, dan blijft die. Een start die je daarna zelf kiest,
+        // vervangt deze gewoon. Alleen bij het zelf kiezen van een finish (tik-menu en POI → finish).
+        function startOpMijnPlek() {
+            if (startPoint) return;
+            if (lastGps && typeof lastGps.lat === 'number') {
+                setStart(lastGps.lat, lastGps.lng, 'Mijn locatie', true);
+            } else if (typeof showBufferToast === 'function') {
+                showBufferToast('Nog geen GPS-plek — zet zelf een start', '#FF9800', 3000);
+            }
+        }
+
         // POI als eindpunt (finish) zetten.
         function poiSetDest(lat, lng, name) {
             closePoiCard();
+            startOpMijnPlek();   // v66.9
             setDest(lat, lng, name);
             clearPOI();
             maybeRoute();
@@ -7645,7 +7659,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "66.8";
+        const APP_VERSION = "66.9";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
