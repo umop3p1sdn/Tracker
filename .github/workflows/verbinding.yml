@@ -1,0 +1,14 @@
+# Tijdelijk (v67.4): welke OSM-bronnen kan een GitHub-runner bereiken? Alleen kopjes opvragen (HEAD), niets downloaden.
+name: Verbindingstest
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          for u in https://download.geofabrik.de/europe/netherlands.poly \
+                   https://download.openstreetmap.fr/extracts/europe/netherlands-latest.osm.pbf \
+                   https://overpass-api.de/api/status \
+                   https://planet.openstreetmap.org/pbf/ ; do
+            echo "== $u"; curl -sS -I -m 20 -A 'HO-ME-verbindingstest/1 (github.com/umop3p1sdn/Tracker)' "$u" 2>&1 | head -5 || true
+          done
