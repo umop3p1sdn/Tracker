@@ -46,6 +46,8 @@ from shapely.geometry import Polygon, box, shape
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
+import snelweg                                  # v67.4: het snelwegnet voor de app (POI/snelweg.py, zelfde map)
+
 GEOFABRIK = 'https://download.geofabrik.de/'
 # v63.96 (Sjoerd: "Maak de lijst met landen maar nog groter - er staat hoeveel data het kost, dus het is een keuze om deze
 # te activeren"): heel Europa behalve Rusland, Wit-Rusland, Oekraine, Moldavie, Georgie en Turkije. Code -> (pad bij
@@ -474,18 +476,20 @@ def main():
     # v63.96: de gefilterde bestanden staan in <werk>/filter met hun stand en de dag van ophalen. Mislukt een run nadat alles
     # binnen is (GEMETEN 19-10: 1 u 49 min downloaden, daarna een fout), dan pakt een nieuwe run DEZELFDE dag ze daar weer op
     # (de workflow bewaart die map dan) - zo halen we niet twee keer hetzelfde bij Geofabrik.
-    datum, poi = {}, []
+    datum, poi, snelwegen = {}, [], []
     filtermap = os.path.join(a.werk, 'filter')
     os.makedirs(filtermap, exist_ok=True)
     vandaag = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     for code, naam in list(landen.items()) + list(hulp.items()):
         klein = os.path.join(filtermap, code + '-poi.osm.pbf')
+        sw = os.path.join(filtermap, code + '-snelweg.osm.pbf')   # v67.4: alleen snelwegen/autowegen (+ op-/afritten)
         stand = os.path.join(filtermap, code + '.stand')
-        if not a.bron and os.path.exists(klein) and os.path.exists(stand):
+        if not a.bron and os.path.exists(klein) and os.path.exists(sw) and os.path.exists(stand):
             d, dag = (open(stand, encoding='utf-8').read().split() + ['', ''])[:2]
             if d and dag == vandaag:
                 datum[code] = d
                 poi.append((code, klein))
+                snelwegen.append(sw)
                 log(code, 'van eerder vandaag (niet opnieuw bij Geofabrik)', d)
                 continue
         groot = bron(naam, '-latest.osm.pbf')
@@ -494,6 +498,9 @@ def main():
         if not datum[code]:                    # geen stand in het bestand: dan de tijd van nu (de app ziet dan toch een nieuwe stand)
             datum[code] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         run('osmium', 'tags-filter', groot, *filter_expressies(), '-o', klein, '-O')
+        # v67.4: uit hetzelfde grote bestand ook de snelwegen halen (geen extra download bij Geofabrik)
+        run('osmium', 'tags-filter', groot, *snelweg.FILTER, '-o', sw, '-O')
+        snelwegen.append(sw)
         if not a.bron:
             os.remove(groot)                   # schijfruimte: Duitsland en Frankrijk zijn elk 4,5 GB
         with open(stand, 'w', encoding='utf-8') as f:
@@ -573,6 +580,11 @@ def main():
 
     # 6: elk vak ook los (v63.97). Stand = de nieuwste van de extracten (de app ziet zo elke maand een nieuwe stand).
     index['vakken'] = schrijf_vakken(a.uit, a.werk, set().union(*land_vakken.values()), rijen, max(datum[c] for c in landen))
+    # 7 (v67.4): het snelwegnet van alle landen samen (een weg over de grens telt één keer) -> POI/snelweg.bin.gz.
+    # De app haalt het bij het opstarten op als 'datum' nieuw is en rekent er bij het profiel Snel de snelste weg mee.
+    sw_info = snelweg.maak(snelwegen, os.path.join(a.uit, 'snelweg.bin.gz'))
+    index['snelweg'] = dict(bestand='snelweg.bin.gz', datum=max(datum[c] for c in landen), **sw_info)
+    log('snelwegnet:', sw_info)
     schrijf_index(a.uit, index)
     log('klaar')
 

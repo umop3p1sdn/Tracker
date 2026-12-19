@@ -15,6 +15,8 @@ tabblad **Service** in de app) 🅿️ parkeren, ⛺ camping/camperplaats, 🏦 
 | `index.json` | de lagen (`lagen`, v64.8); per land: bestandsnaam, naam, datum van de gegevens, grootte (download en uitgepakt), aantal plekken, de vakken; bij `vakken`: welke losse vakken er zijn (zie onder) |
 | `NL.tsv.gz`, `DE.tsv.gz`, `AT.tsv.gz`, … | de plekken per land (tekst met tabs, gzip) — ±40 landen: heel Europa behalve Rusland, Wit-Rusland, Oekraïne, Moldavië, Georgië en Turkije |
 | `v/<rij>/<kolom>.tsv.gz` | dezelfde plekken per vak van 0,5° (bv. `v/104/11.tsv.gz` = Ede, `v/97/4.tsv.gz` = Parijs); per rij een map, omdat GitHub hooguit 3.000 dingen per map aanraadt |
+| `snelweg.bin.gz` | v67.4: het **snelwegnet** van alle landen samen (snelwegen + autowegen met op-/afritten: knopen, wegstukken met lengte/snelheid/richting, vormpunten om de ±2 km). De app haalt het bij het opstarten op (alleen een nieuwe stand) en rekent er bij het profiel **Snel** zelf de snelste weg mee; daar komen de gele punten op. Opbouw: zie `snelweg.py`. In `index.json` bij `snelweg`: datum, knopen, stukken, km en grootte |
+| `snelweg.py` | maakt `snelweg.bin.gz` (wordt door `fabriek.py` aangeroepen; los te testen) |
 | `fabriek.py` | het script dat ze maakt |
 | `opslaan.sh` | opslaan + de oude POI-versies uit de geschiedenis halen |
 

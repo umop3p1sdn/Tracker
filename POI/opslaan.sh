@@ -23,6 +23,7 @@ NIEUWS=1
 if git diff --cached --quiet; then NIEUWS=0; STAND="POI: stand $(git log -1 --format=%cs -- POI/index.json) (opgeruimd)"; fi
 NIEUW=$(mktemp -d)
 cp POI/*.tsv.gz POI/index.json "$NIEUW"/
+if [ -f POI/snelweg.bin.gz ]; then cp POI/snelweg.bin.gz "$NIEUW"/; fi   # v67.4: het snelwegnet
 if [ -d POI/v ]; then cp -r POI/v "$NIEUW"/; fi          # v63.97: de losse vakken (POI/v/<rij>/<kolom>.tsv.gz)
 git reset -q --hard "$OUD"
 URL=$(git remote get-url origin)
@@ -30,7 +31,7 @@ URL=$(git remote get-url origin)
 # 1) opruimen + opslaan (alleen als main niet bewogen heeft)
 # --replace-refs delete-no-add: geen verwijzingen oud→nieuw achterlaten (GEMETEN in de proef: daarmee raakte een latere
 # fetch in de war — "expected 'acknowledgments', received 'packfile'")
-if git filter-repo --force --quiet --replace-refs delete-no-add --invert-paths --path-glob 'POI/*.tsv.gz' --path POI/index.json --path POI/v; then
+if git filter-repo --force --quiet --replace-refs delete-no-add --invert-paths --path-glob 'POI/*.tsv.gz' --path POI/index.json --path POI/v --path POI/snelweg.bin.gz; then
   git remote add origin "$URL" 2>/dev/null || git remote set-url origin "$URL"
   cp -r "$NIEUW"/. POI/
   git add -A POI
@@ -58,7 +59,7 @@ for poging in 1 2 3; do
   # die onderhandeling bij de push mis); zonder onderhandelen haalt hij main gewoon in één keer
   git -c fetch.negotiationAlgorithm=noop fetch -q --no-tags origin "$TAK" && git reset -q --hard FETCH_HEAD || { sleep 20; continue; }
   # v63.97: eerst de oude POI-gegevens weg - een vak dat nu leeg is (of een land dat er niet meer bij is) mag niet blijven
-  rm -rf POI/v; rm -f POI/*.tsv.gz POI/index.json
+  rm -rf POI/v; rm -f POI/*.tsv.gz POI/index.json POI/snelweg.bin.gz
   cp -r "$NIEUW"/. POI/
   git add -A POI
   if git diff --cached --quiet; then gelukt=ja; break; fi
