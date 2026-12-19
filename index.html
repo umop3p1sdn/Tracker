@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.7 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.8 © Umop3p1sdn</div>
 
             </div>
 
@@ -1976,7 +1976,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.7 © Umop3p1sdn
+                HO-ME v66.8 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2323,7 +2323,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.7 © Umop3p1sdn
+                HO-ME v66.8 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -3014,6 +3014,7 @@ assign initialcost =
                 const stop = () => ctrl.abort();
                 if (signal) signal.addEventListener('abort', stop);
                 let status = 0, tekst = '';
+                const t0 = Date.now();   // v66.7b: hoe lang deze poging duurde → e.duur
                 try {
                     const res = await fetch(url, { signal: ctrl.signal });
                     status = res.status;
@@ -3048,6 +3049,7 @@ assign initialcost =
                     // trage/zware vraag (watchdog/time-out van de server) → niet nog eens dezelfde zware vraag sturen
                     if (/watchdog|timeout|time-out|killed/i.test(msg)) laatste.soort = 'timeout';
                 }
+                laatste.duur = Date.now() - t0;
                 const snelOpnieuw = laatste.soort === 'netwerk' || (laatste.soort === 'server' && [0, 429, 502, 503, 504].includes(laatste.status || 0));
                 if (poging === 0 && snelOpnieuw) {
                     await new Promise(r => setTimeout(r, laatste.status === 429 ? 4000 : 2000));
@@ -5215,7 +5217,11 @@ assign initialcost =
                 console.error('route failed', e);
                 // v66.6 Snel: trok de server een heel stuk (tussen twee van jouw punten) niet → alleen dát stuk krijgt
                 // gele punten om de 75 km, en één keer opnieuw. info.zwaar blijft staan → nooit een tweede keer (geen lus).
-                if (snelZonderGeel() && e && (e.soort === 'timeout' || e.soort === 'server') && e.groep != null) {
+                // v66.8 (Sjoerd: "hij gooide al vrij snel de gele punten erin, bij Snel"): alleen terugvallen als de
+                // server echt te lang rekende (time-out/watchdog, of een fout na ≥ 20 s). Een SNELLE fout (storing,
+                // druk, iets anders) is geen "te zwaar" → gewoon de melding mét reden, géén gele punten en niets leren.
+                const echtZwaar = e && (e.soort === 'timeout' || (e.soort === 'server' && (e.duur || 0) >= 20000));
+                if (snelZonderGeel() && echtZwaar && e.groep != null) {
                     const a = seq[e.groep], b = seq[e.groep + 1];
                     if (a && b && a.kind !== 'auto' && b.kind !== 'auto' && distM4(a.lat, a.lng, b.lat, b.lng) / 1000 > AUTO_VIA_SNEL_KM) {
                         const key = geelSleutel(a, b), info = geelInfo.get(key) || {};
@@ -5223,7 +5229,9 @@ assign initialcost =
                             geelInfo.set(key, Object.assign(info, { zwaar: true }));
                             const dKm = distM4(a.lat, a.lng, b.lat, b.lng) / 1000;
                             snelZwaarKm = snelZwaarKm > 0 ? Math.min(snelZwaarKm, dKm) : dKm;   // v66.7: onthouden
-                            showInfo('Dit stuk is te zwaar voor de server in één keer — gele tussenpunten om de 75 km…');
+                            const rd = String(e.message || '').replace(/[<>&]/g, ' ').trim().slice(0, 70);
+                            showInfo('Dit stuk is te zwaar voor de server in één keer — gele tussenpunten om de 75 km…' +
+                                (rd ? ` <span style="opacity:0.7;font-size:0.85em;">[${rd}]</span>` : ''));
                             await maybeRoute();
                             return;
                         }
@@ -7637,7 +7645,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "66.7";
+        const APP_VERSION = "66.8";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
