@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.2 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.3 © Umop3p1sdn</div>
 
             </div>
 
@@ -1976,7 +1976,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.2 © Umop3p1sdn
+                HO-ME v67.3 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2323,7 +2323,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.2 © Umop3p1sdn
+                HO-ME v67.3 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -3005,7 +3005,9 @@ assign initialcost =
         async function brouterGet(url, signal) {
             if (brCache.has(url)) { const t = brCache.get(url); brCache.delete(url); brCache.set(url, t); return JSON.parse(t); }
             let laatste = null;
-            for (let poging = 0; poging < 2; poging++) {
+            // v67.3: hooguit 4 pogingen — maar alleen 'druk' (server weigert meteen) mag 3× opnieuw, met 3/6/10 s
+            // ertussen; een gewone storing 1×; een echte time-out nooit (zie onderaan de lus).
+            for (let poging = 0; poging < 4; poging++) {
                 if (signal && signal.aborted) throw brFout('afgebroken');
                 laatste = null;
                 const ctrl = new AbortController();
@@ -3048,9 +3050,20 @@ assign initialcost =
                     laatste = brFout('server', msg || ('HTTP ' + status), extra);
                     // trage/zware vraag (watchdog/time-out van de server) → niet nog eens dezelfde zware vraag sturen
                     if (/watchdog|timeout|time-out|killed/i.test(msg)) laatste.soort = 'timeout';
+                    // v67.3 (schermfoto Sjoerd: "operation killed by thread-priority-watchdog after 0 seconds", stuk 4
+                    // van 4, ±45 km): de publieke server stopt bij drukte METEEN de vragen met de grootste afstand — dat
+                    // is "druk", niet "te zwaar". Gestopt na < 10 s → soort 'druk': even wachten en opnieuw, géén gele
+                    // punten en niets leren. Pas na ≥ 10 s rekenen telt het als echt te zwaar ('timeout').
+                    const sec = +((msg.match(/after\s+(\d+)\s*sec/i) || [])[1]);
+                    if (/watchdog|killed/i.test(msg) && !isNaN(sec) && sec < 10) laatste.soort = 'druk';
                 }
                 laatste.duur = Date.now() - t0;
                 const snelOpnieuw = laatste.soort === 'netwerk' || (laatste.soort === 'server' && [0, 429, 502, 503, 504].includes(laatste.status || 0));
+                if (laatste.soort === 'druk' && poging < 3) {          // v67.3: server even te druk → rustig opnieuw
+                    await new Promise(r => setTimeout(r, [3000, 6000, 10000][poging]));
+                    if (signal && signal.aborted) throw brFout('afgebroken');
+                    continue;
+                }
                 if (poging === 0 && snelOpnieuw) {
                     await new Promise(r => setTimeout(r, laatste.status === 429 ? 4000 : 2000));
                     continue;
@@ -3188,6 +3201,7 @@ assign initialcost =
             // v66.7: korte reden erbij (wat de server zei, of onze eigen time-out) — voor de foutzoeker
             const reden = String((e && e.message) || '').replace(/[<>&]/g, ' ').trim().slice(0, 70);
             const r = reden ? ` <span style="opacity:0.7;font-size:0.85em;">[${reden}]</span>` : '';
+            if (soort === 'druk') return `De routeserver is nu erg druk${stuk} — hij weigert lange stukken even. Probeer het zo nog eens; wat al berekend is, blijft bewaard.${r}`;
             if (soort === 'timeout') return `De routeserver doet er te lang over${stuk}. Zet een via-punt halverwege dat stuk of probeer zo nog eens.${r}`;
             if (soort === 'server') return `De routeserver geeft een storing${stuk}. Probeer het zo nog eens.${r}`;
             return `Geen verbinding met de routeserver${stuk}. Controleer je internet en probeer het zo nog eens.`;
@@ -7720,7 +7734,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "67.2";
+        const APP_VERSION = "67.3";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
