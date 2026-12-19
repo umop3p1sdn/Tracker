@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v66.9 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.0 © Umop3p1sdn</div>
 
             </div>
 
@@ -1976,7 +1976,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.9 © Umop3p1sdn
+                HO-ME v67.0 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2323,7 +2323,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v66.9 © Umop3p1sdn
+                HO-ME v67.0 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -7659,7 +7659,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "66.9";
+        const APP_VERSION = "67.0";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -10197,8 +10197,20 @@ assign initialcost =
         // een track heeft geen rijtijd). Zonder route of track stond er alleen de klok (staat ook in je statusbalk) met
         // streepjes. Tijdens Screen adjust staat hij er als oefenblok (rem-oefen). Een route met navi gaat vóór een track.
         let remVorige = null, remTrackCache = null;
+        // v67.0 (Sjoerd: "route afstand en tijd graag in beeld houden — die verdwijnt bij het bouwen als de timer afsloot
+        // en het beeld terug zoomt"): GEMETEN — de 8 s-timer sluit Plan → rijscherm; daar staat de brede infoBar (met
+        // Afstand/Tijd) uit (CSS map-only) en het Afstand/Tijd-blok alleen met een route die je RIJDT of een track. Een
+        // geplande route (nog geen ▶) viel ertussen. Nu: geplande route = 'plan' → het blok toont de TOTALE afstand + tijd
+        // van de planning (staat stil, telt niet af). Een route die je rijdt gaat voor; daarna de planning; dan een track.
+        function remPlan() {
+            const g = lastRouteGeo && lastRouteGeo.features && lastRouteGeo.features[0];
+            if (!g || !startPoint || !destPoint) return null;
+            const km = parseFloat(g.properties['track-length']) / 1000, min = Math.round(parseFloat(g.properties['total-time']) / 60);
+            return km > 0 ? { km, min } : null;
+        }
         function remSoort() {
             if (activeRoute && activeRoute.length > 1 && routeTotalKm) return 'route';
+            if (currentMode === 'master' && remPlan()) return 'plan';
             if (typeof offroadRoute !== 'undefined' && offroadRoute && offroadRoute.length > 1) return 'track';
             return null;
         }
@@ -10215,6 +10227,13 @@ assign initialcost =
                 if (nu) nu.textContent = new Date().toTimeString().slice(0, 5);
                 if (soort === 'track' && typeof lastGps === 'object' && lastGps) remTrackAfstand(lastGps.lat, lastGps.lng);
                 if (typeof alignRemPanel === 'function') alignRemPanel();
+            }
+            if (soort === 'plan') {   // v67.0: totalen van de planning (elke seconde gelijk getrokken met de route)
+                const q = remPlan(), km = document.getElementById('remKm');
+                const t = q.km.toFixed(1).replace('.', ',') + ' km';
+                if (km && km.textContent !== t) km.textContent = t;
+                lastRemMin = q.min;
+                setRemTime(q.min);
             }
             return soort;
         }
