@@ -88,7 +88,13 @@ self.addEventListener('activate', (event) => {
 
 // PRE-CACHE MESSAGE HANDLER
 self.addEventListener('message', (event) => {
+  // v67.5: geen tegels meer vooraf ophalen (OpenStreetMap-tegelregels: vooraf ophalen = bulk downloading = blokkade).
+  // Een oudere pagina die nog PRECACHE_TILES stuurt, krijgt meteen "klaar, 0 gedownload" terug.
   if (event.data && event.data.type === 'PRECACHE_TILES') {
+    self.clients.matchAll({ includeUncontrolled: true }).then(cs => cs.forEach(c => c.postMessage({ type: 'PRECACHE_COMPLETE', tilesCount: 0, downloaded: 0 })));
+    return;
+  }
+  if (false && event.data && event.data.type === 'PRECACHE_TILES') {
     const tiles = event.data.tiles;
     console.log(`📦 Pre-caching ${tiles.length} tiles (throttled, skip cached)...`);
 
