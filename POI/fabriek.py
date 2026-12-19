@@ -121,7 +121,8 @@ STRAAT_PARKEREN = {'street_side', 'lane', 'on_street', 'on_kerb', 'half_on_kerb'
 GARAGE_PARKEREN = {'multi-storey', 'underground', 'rooftop'}
 GEEN_TREIN = {'subway', 'light_rail', 'monorail', 'funicular', 'miniature', 'tram'}
 PARKEER_MIN = 50
-VERS_DAGEN = 14        # v64.8: zo jong zijn de lijsten nog "vers" - dan slaat de geplande maandrun over (zie main)
+VERS_DAGEN = 28        # v64.8: zo jong zijn de lijsten nog "vers" - dan slaat de geplande run over (zie main). v67.4: 14 -> 28,
+                      # want de geplande run kijkt nu elke nacht (en probeert na een mislukte run de volgende nacht opnieuw)
 
 
 def getal(w):
@@ -429,8 +430,11 @@ def main():
     if os.environ.get('GITHUB_EVENT_NAME') == 'schedule':
         try:
             with open(os.path.join(a.uit, 'index.json'), encoding='utf-8') as f:
-                gemaakt = json.load(f).get('gemaakt', '')
+                idx = json.load(f)
+            gemaakt = idx.get('gemaakt', '')
             oud = datetime.now(timezone.utc) - datetime.strptime(gemaakt, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+            if 'snelweg' not in idx:
+                oud = None                     # v67.4: het snelwegnet is er nog niet - dan in elk geval maken
         except (OSError, ValueError, TypeError, AttributeError):
             oud = None
         if oud is not None and oud.days < VERS_DAGEN:

@@ -6,7 +6,10 @@ name: POI-fabriek
 
 on:
   schedule:
-    - cron: '23 2 3 * *'        # de 3e van elke maand, 02:23 UTC (Geofabrik ververst dagelijks; 1x per maand is genoeg)
+    # v67.4: ELKE NACHT kijken, maar alleen echt werken als de lijsten ouder zijn dan VERS_DAGEN (28, zie fabriek.py) - dus
+    # nog steeds ±1x per maand. GEMETEN 4-12 en 19-12: Geofabrik weigerde (sommige) GitHub-machines; een mislukte run
+    # probeert het zo de volgende nacht vanzelf opnieuw (één verbindingspoging per nacht, niet meer).
+    - cron: '23 2 * * *'
   workflow_dispatch:
     inputs:
       alleen_opruimen:
