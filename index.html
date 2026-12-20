@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.7 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.8 © Umop3p1sdn</div>
 
             </div>
 
@@ -1924,7 +1924,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Lange routes &amp; tussenpunten</h3>
             <p>Deze app werkt met een <strong>gratis routeserver</strong> (BRouter). Die heeft per vraag een tijdslimiet — een heel lange rit in één keer kan daardoor te zwaar worden.</p>
-            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Bij <strong>Rustig</strong> en <strong>Neutraal</strong>: is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Bij <strong>Snel</strong> vraagt de app de <strong>hele route in één keer</strong> aan <strong>Valhalla</strong> (de routeplanner van FOSSGIS, dezelfde als achter de routeknop van openstreetmap.org) met het <strong>motorprofiel</strong> en voorkeur voor snelwegen. Valhalla vergelijkt echt alle snelwegen en rekent ook 300 of 1000 km in een paar seconden — geen gele punten nodig. Je eigen via's en vermijd-zones gaan gewoon mee; tol/veer vermijden ook. Lukt Valhalla even niet (storing, geen internet), dan rekent BRouter het zoals vroeger: eerst de snelste weg over het snelwegen-kaartje met gele punten om de 50 km, en trekt de server een stuk niet, dan alsnog gele punten op de snelweg. Mislukt een route, dan staat de melding ook <strong>bovenin</strong> — ook in het rijscherm en liggend, waar de balk onderin verborgen is. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
+            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Bij <strong>Rustig</strong> en <strong>Neutraal</strong>: is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Bij <strong>Snel</strong> vraagt de app de <strong>hele route in één keer</strong> aan <strong>Valhalla</strong> (de routeplanner van FOSSGIS, dezelfde als achter de routeknop van openstreetmap.org) met het <strong>motorprofiel</strong> en voorkeur voor snelwegen. Valhalla vergelijkt echt alle snelwegen en rekent ook 300 of 1000 km in een paar seconden — geen gele punten nodig. Je eigen via's en vermijd-zones gaan gewoon mee; tol/veer vermijden ook. <strong>Rustig</strong> gaat net zo, maar met snelwegen (en autowegen) <strong>vermijden</strong> — ook in één keer, zonder gele punten; lukt Valhalla niet, dan rekent BRouter Rustig zoals vroeger met gele punten. Lukt Valhalla even niet (storing, geen internet), dan rekent BRouter het zoals vroeger: eerst de snelste weg over het snelwegen-kaartje met gele punten om de 50 km, en trekt de server een stuk niet, dan alsnog gele punten op de snelweg. Mislukt een route, dan staat de melding ook <strong>bovenin</strong> — ook in het rijscherm en liggend, waar de balk onderin verborgen is. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
             <p>Wat al berekend is, onthoudt hij: zet je een punt <strong>achteraan</strong>, dan rekent hij alleen dat nieuwe stukje; zet je er een <strong>tussen</strong> of versleep je er een, dan alleen de twee stukjes eromheen. Een ander profiel of een vermijd-gebied verandert elk stuk — dan rekent hij alles opnieuw.</p>
             <p><strong>Gele punten:</strong> ligt er een op een onhandige plek (bijvoorbeeld een omweg), <strong>sleep</strong> hem naar een betere weg — alleen de twee stukjes eromheen worden opnieuw berekend. Tik erop voor het punt-menu (Delete haalt hem weg; hij komt niet vanzelf terug zolang dat stuk zo blijft). Verander je een van de twee punten aan de uiteinden van zo'n stuk, dan krijgt dat stuk nieuwe gele punten. Wil je zelf bepalen welke kant hij op gaat, stuur de route met je eigen tussenpunten: tik op de kaart → <strong>Tussen (slim)</strong>.</p>
             <p>Lukt een stuk niet, dan zegt de melding <strong>welk stuk en waarom</strong> — bijvoorbeeld dat een punt op een afgesloten weg ligt (verplaats het dan een stukje), dat de server te lang nodig heeft, of dat er geen verbinding is. Tik je snel achter elkaar punten neer, dan stopt hij de oude berekening en rekent alleen de nieuwste.</p>
@@ -1932,7 +1932,7 @@
             <h3 style="color: #00BCD4; margin-top: 25px;">Profielen</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Snel</strong> — de snelste tijd, over de snelweg (Valhalla, motorprofiel — de hele route in één keer).</li>
-                <li><strong>Rustig</strong> — vermijdt de snelweg actief, lekker binnendoor toeren.</li>
+                <li><strong>Rustig</strong> — vermijdt de snelweg actief, lekker binnendoor toeren (Valhalla, motorprofiel — de hele route in één keer).</li>
                 <li><strong>Neutraal</strong> — geen beperkingen, vaak de kortere weg (maar daardoor soms iets minder snel). Mag snelweg én eronder; jouw tussenpunten sturen de route. Handig om ná een Rustig-route via de snelweg naar huis te bouwen.</li>
             </ul>
 
@@ -1972,7 +1972,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.7 © Umop3p1sdn
+                HO-ME v67.8 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2267,7 +2267,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Long routes &amp; via points</h3>
             <p>This app uses a <strong>free routing server</strong> (BRouter). It has a time limit per request — a very long ride in one go can become too heavy.</p>
-            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. With <strong>Rustig</strong> (quiet) and <strong>Neutraal</strong> (neutral): if a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. With <strong>Snel</strong> (fast) the app asks <strong>Valhalla</strong> (the route planner of FOSSGIS, the same one behind the route button on openstreetmap.org) for the <strong>whole route at once</strong>, with the <strong>motorcycle profile</strong> and a preference for motorways. Valhalla really compares all motorways and calculates even 300 or 1000 km in a few seconds — no yellow points needed. Your own via points and avoid zones go along; avoiding tolls/ferries too. If Valhalla is unavailable for a moment (outage, no internet), BRouter calculates it as before: first the fastest way over the motorway map with yellow points every 50 km, and if the server can't handle a piece, yellow points on the motorway after all. If a route fails, the message also appears <strong>at the top</strong> — also in the ride screen and in landscape, where the bar at the bottom is hidden. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
+            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. With <strong>Rustig</strong> (quiet) and <strong>Neutraal</strong> (neutral): if a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. With <strong>Snel</strong> (fast) the app asks <strong>Valhalla</strong> (the route planner of FOSSGIS, the same one behind the route button on openstreetmap.org) for the <strong>whole route at once</strong>, with the <strong>motorcycle profile</strong> and a preference for motorways. Valhalla really compares all motorways and calculates even 300 or 1000 km in a few seconds — no yellow points needed. Your own via points and avoid zones go along; avoiding tolls/ferries too. <strong>Rustig</strong> (quiet) works the same way, but <strong>avoiding</strong> motorways (and expressways) — also in one go, without yellow points; if Valhalla fails, BRouter calculates Rustig as before with yellow points. If Valhalla is unavailable for a moment (outage, no internet), BRouter calculates it as before: first the fastest way over the motorway map with yellow points every 50 km, and if the server can't handle a piece, yellow points on the motorway after all. If a route fails, the message also appears <strong>at the top</strong> — also in the ride screen and in landscape, where the bar at the bottom is hidden. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
             <p>What is already calculated is remembered: add a point <strong>at the end</strong> and it only calculates that new piece; put one <strong>in between</strong> or drag one, and only the two pieces around it. Another profile or an avoid area changes every piece — then it recalculates everything.</p>
             <p><strong>Yellow points:</strong> if one sits in an awkward place (a detour, for example), <strong>drag</strong> it to a better road — only the two pieces around it are recalculated. Tap it for the point menu (Delete removes it; it doesn't come back by itself as long as that piece stays the same). Change one of the two points at the ends of such a piece and that piece gets new yellow points. Want to decide yourself which way it goes, steer the route with your own via points: tap the map → <strong>Via (smart)</strong>.</p>
             <p>If a piece fails, the message says <strong>which piece and why</strong> — for example that a point lies on a closed road (move it a little), that the server needs too long, or that there is no connection. Tap points quickly one after another and it stops the old calculation and only calculates the newest.</p>
@@ -2275,7 +2275,7 @@
             <h3 style="color: #00BCD4; margin-top: 25px;">Profiles</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Snel</strong> (fast) — the fastest time, via the motorway (Valhalla, motorcycle profile — the whole route at once).</li>
-                <li><strong>Rustig</strong> (calm) — actively avoids the motorway, nice back-road touring.</li>
+                <li><strong>Rustig</strong> (calm) — actively avoids the motorway, nice back-road touring (Valhalla, motorcycle profile — the whole route at once).</li>
                 <li><strong>Neutraal</strong> (neutral) — no restrictions, often the shorter way (but sometimes a bit slower because of it). Motorway and everything below allowed; your via points steer the route. Handy to build a motorway route home after a Rustig route.</li>
             </ul>
 
@@ -2315,7 +2315,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.7 © Umop3p1sdn
+                HO-ME v67.8 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -3188,10 +3188,20 @@ assign initialcost =
             ring.push(ring[0]);
             return ring;
         }
+        // v67.8 (Sjoerd: "snelweg vermijden even zonder de gele punten proberen?"): Rustig ook via Valhalla, met de
+        // snelweg-knop op 0 (= snelwegen/autowegen mijden). Geeft de use_highways-waarde, of null = geen Valhalla
+        // (Neutraal, Offroad/Bike/Walk blijven BRouter).
+        function valhallaSnelweg() {
+            if (typeof planMode !== 'undefined' && planMode !== 'road') return null;
+            if (selectedProfile === 'car-fast') return 1;
+            if (selectedProfile === 'rustig') return 0;
+            return null;
+        }
         function valhallaUrl(seq) {
             const locs = seq.map((p, i) => ({ lat: +p.lat.toFixed(6), lon: +p.lng.toFixed(6),
                 type: (i === 0 || i === seq.length - 1) ? 'break' : 'break_through' }));   // via: stuk-grens, niet keren
-            const mc = { use_highways: 1, use_tolls: avoidToll ? 0 : 0.5, use_ferry: avoidFerry ? 0 : 0.5 };
+            const hw = valhallaSnelweg();
+            const mc = { use_highways: hw == null ? 1 : hw, use_tolls: avoidToll ? 0 : 0.5, use_ferry: avoidFerry ? 0 : 0.5 };
             const req = { locations: locs, costing: 'motorcycle', costing_options: { motorcycle: mc },
                 language: 'nl-NL', units: 'kilometers' };
             const zones = (typeof nogoZones !== 'undefined' ? nogoZones : []).filter(z => z.radius > 0);
@@ -5613,7 +5623,7 @@ assign initialcost =
                 // automatische gaan weg (door jou versleepte/uit een bestand geladen blijven, als gewone via).
                 // Pas NA een gelukte Valhalla-route gaan ze echt weg — lukt hij niet, dan blijft alles zoals het was
                 // (anders haalt elke ronde van de BRouter-terugval zijn eigen gele punten weer weg: lus, getest).
-                if (startPoint && destPoint && snelZonderGeel()) {
+                if (startPoint && destPoint && valhallaSnelweg() !== null) {   // v67.8: Snel én Rustig
                     const weg = viaPoints.filter(v => v.kind === 'auto' && !v.versleept);
                     try {
                         data = await valhallaFetch(seq.filter(q => !weg.includes(q)), planCtrl.signal);
@@ -5626,7 +5636,7 @@ assign initialcost =
                         if (myGen !== routeGen || (e && e.soort === 'afgebroken')) return;
                         console.warn('Valhalla lukt niet → BRouter', e);
                         data = null;
-                        routeMelding('Snelle routeserver lukt nu niet — BRouter probeert het…' +
+                        routeMelding('Routeserver Valhalla lukt nu niet — BRouter probeert het…' +
                             ` <span style="opacity:0.7;font-size:0.85em;">[${String((e && e.message) || '').replace(/[<>&]/g, ' ').slice(0, 70)}]</span>`);
                     }
                     if (myGen !== routeGen) return;
@@ -8128,7 +8138,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "67.7";
+        const APP_VERSION = "67.8";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
