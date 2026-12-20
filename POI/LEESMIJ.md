@@ -87,3 +87,11 @@ zonder plekken — daar is geen bestand van). Kort geschreven per rij: `104:6..1
 **Volgorde bij een nieuwe laag** (v64.8): een app van vóór v64.8 weigert een regel met een laag die hij niet kent. Daarom
 eerst de app bijwerken (die leest `#lagen`, slaat een onbekende laag over en haalt wat een oud bestand niet heeft live), en
 pas daarna de fabriek laten draaien.
+
+## Ruimte vrijmaken (aantekening 20-12-2026)
+Het snelwegnet (`snelweg.bin.gz`) werd bij de eerste run **15,1 MB** (1,1 miljoen knopen, 368.000 km) — groter dan nodig, omdat OpenStreetMap wegen bij elke brug of snelheidswissel knipt. Op verzoek van Sjoerd voorlopig zo gelaten. Moet er ooit ruimte of data bespaard worden:
+1. **Doorloopknopen samenvoegen** in `snelweg.py` (knoop met precies één weg erin en één eruit, zelfde richting en snelheid → één wegstuk). Verwacht 3–5 MB, dezelfde routes.
+2. **Alleen de Master laten downloaden** (in de app, `snelwegStart`) — volgers plannen niet.
+3. Eventueel **per land of regio** in plaats van één bestand voor heel Europa.
+Grens GitHub Pages: 1 GB voor de site (nu ±320 MB). Richting 800 MB → overstappen naar bijvoorbeeld Cloudflare R2 (10 GB gratis, geen downloadkosten).
+
