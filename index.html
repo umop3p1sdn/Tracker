@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.6 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.7 © Umop3p1sdn</div>
 
             </div>
 
@@ -1924,14 +1924,14 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Lange routes &amp; tussenpunten</h3>
             <p>Deze app werkt met een <strong>gratis routeserver</strong> (BRouter). Die heeft per vraag een tijdslimiet — een heel lange rit in één keer kan daardoor te zwaar worden.</p>
-            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Bij <strong>Rustig</strong> en <strong>Neutraal</strong>: is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Bij <strong>Snel</strong> rekent de app eerst <strong>zelf</strong> de snelste weg over alle snelwegen en autowegen van Europa (een kaartje met alleen die wegen, dat hij bij het opstarten één keer per maand ophaalt) en zet om de 50 km een geel punt precies óp die snelweg; daarna rekent BRouter elk stuk. Heeft de telefoon dat kaartje nog niet, dan vraagt hij het hele stuk in één keer — zo blijft hij zo lang mogelijk op dezelfde snelweg. Alleen als de server zo'n stuk niet trekt, krijgt dát stuk alsnog gele punten, om de 50 km — en even lange stukken krijgen ze daarna meteen, zonder opnieuw te wachten. Die gele punten <strong>plakt hij daarna op de snelweg</strong>: na de eerste berekening schuift elk geel punt naar het dichtstbijzijnde snelwegstuk van de route (tot 30 km ver), en rekent hij alleen de stukjes eromheen opnieuw — zo maakt de route geen omweg naar een punt naast de snelweg. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
+            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Bij <strong>Rustig</strong> en <strong>Neutraal</strong>: is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Bij <strong>Snel</strong> vraagt de app de <strong>hele route in één keer</strong> aan <strong>Valhalla</strong> (de routeplanner van FOSSGIS, dezelfde als achter de routeknop van openstreetmap.org) met het <strong>motorprofiel</strong> en voorkeur voor snelwegen. Valhalla vergelijkt echt alle snelwegen en rekent ook 300 of 1000 km in een paar seconden — geen gele punten nodig. Je eigen via's en vermijd-zones gaan gewoon mee; tol/veer vermijden ook. Lukt Valhalla even niet (storing, geen internet), dan rekent BRouter het zoals vroeger: eerst de snelste weg over het snelwegen-kaartje met gele punten om de 50 km, en trekt de server een stuk niet, dan alsnog gele punten op de snelweg. Mislukt een route, dan staat de melding ook <strong>bovenin</strong> — ook in het rijscherm en liggend, waar de balk onderin verborgen is. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
             <p>Wat al berekend is, onthoudt hij: zet je een punt <strong>achteraan</strong>, dan rekent hij alleen dat nieuwe stukje; zet je er een <strong>tussen</strong> of versleep je er een, dan alleen de twee stukjes eromheen. Een ander profiel of een vermijd-gebied verandert elk stuk — dan rekent hij alles opnieuw.</p>
             <p><strong>Gele punten:</strong> ligt er een op een onhandige plek (bijvoorbeeld een omweg), <strong>sleep</strong> hem naar een betere weg — alleen de twee stukjes eromheen worden opnieuw berekend. Tik erop voor het punt-menu (Delete haalt hem weg; hij komt niet vanzelf terug zolang dat stuk zo blijft). Verander je een van de twee punten aan de uiteinden van zo'n stuk, dan krijgt dat stuk nieuwe gele punten. Wil je zelf bepalen welke kant hij op gaat, stuur de route met je eigen tussenpunten: tik op de kaart → <strong>Tussen (slim)</strong>.</p>
             <p>Lukt een stuk niet, dan zegt de melding <strong>welk stuk en waarom</strong> — bijvoorbeeld dat een punt op een afgesloten weg ligt (verplaats het dan een stukje), dat de server te lang nodig heeft, of dat er geen verbinding is. Tik je snel achter elkaar punten neer, dan stopt hij de oude berekening en rekent alleen de nieuwste.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Profielen</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Snel</strong> — de snelste tijd. Pakt de snelweg graag als dat tijd scheelt.</li>
+                <li><strong>Snel</strong> — de snelste tijd, over de snelweg (Valhalla, motorprofiel — de hele route in één keer).</li>
                 <li><strong>Rustig</strong> — vermijdt de snelweg actief, lekker binnendoor toeren.</li>
                 <li><strong>Neutraal</strong> — geen beperkingen, vaak de kortere weg (maar daardoor soms iets minder snel). Mag snelweg én eronder; jouw tussenpunten sturen de route. Handig om ná een Rustig-route via de snelweg naar huis te bouwen.</li>
             </ul>
@@ -1972,7 +1972,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.6 © Umop3p1sdn
+                HO-ME v67.7 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2267,14 +2267,14 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Long routes &amp; via points</h3>
             <p>This app uses a <strong>free routing server</strong> (BRouter). It has a time limit per request — a very long ride in one go can become too heavy.</p>
-            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. With <strong>Rustig</strong> (quiet) and <strong>Neutraal</strong> (neutral): if a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. With <strong>Snel</strong> (fast) the app first works out the fastest way <strong>itself</strong> over all motorways and expressways of Europe (a map with only those roads, fetched once a month at start-up) and puts a yellow point exactly on that motorway every 50 km; then BRouter calculates each piece. If the phone doesn't have that map yet, it requests the whole piece at once — that way it stays on the same motorway as long as possible. Only if the server can't handle such a piece does that piece get yellow points after all, every 50 km — and equally long pieces get them right away after that, without waiting again. It then <strong>sticks those yellow points onto the motorway</strong>: after the first calculation each yellow point moves to the nearest motorway part of the route (up to 30 km away), and only the pieces around it are recalculated — so the route makes no detour to a point next to the motorway. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
+            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. With <strong>Rustig</strong> (quiet) and <strong>Neutraal</strong> (neutral): if a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. With <strong>Snel</strong> (fast) the app asks <strong>Valhalla</strong> (the route planner of FOSSGIS, the same one behind the route button on openstreetmap.org) for the <strong>whole route at once</strong>, with the <strong>motorcycle profile</strong> and a preference for motorways. Valhalla really compares all motorways and calculates even 300 or 1000 km in a few seconds — no yellow points needed. Your own via points and avoid zones go along; avoiding tolls/ferries too. If Valhalla is unavailable for a moment (outage, no internet), BRouter calculates it as before: first the fastest way over the motorway map with yellow points every 50 km, and if the server can't handle a piece, yellow points on the motorway after all. If a route fails, the message also appears <strong>at the top</strong> — also in the ride screen and in landscape, where the bar at the bottom is hidden. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
             <p>What is already calculated is remembered: add a point <strong>at the end</strong> and it only calculates that new piece; put one <strong>in between</strong> or drag one, and only the two pieces around it. Another profile or an avoid area changes every piece — then it recalculates everything.</p>
             <p><strong>Yellow points:</strong> if one sits in an awkward place (a detour, for example), <strong>drag</strong> it to a better road — only the two pieces around it are recalculated. Tap it for the point menu (Delete removes it; it doesn't come back by itself as long as that piece stays the same). Change one of the two points at the ends of such a piece and that piece gets new yellow points. Want to decide yourself which way it goes, steer the route with your own via points: tap the map → <strong>Via (smart)</strong>.</p>
             <p>If a piece fails, the message says <strong>which piece and why</strong> — for example that a point lies on a closed road (move it a little), that the server needs too long, or that there is no connection. Tap points quickly one after another and it stops the old calculation and only calculates the newest.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Profiles</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Snel</strong> (fast) — the fastest time. Happily takes the motorway if it saves time.</li>
+                <li><strong>Snel</strong> (fast) — the fastest time, via the motorway (Valhalla, motorcycle profile — the whole route at once).</li>
                 <li><strong>Rustig</strong> (calm) — actively avoids the motorway, nice back-road touring.</li>
                 <li><strong>Neutraal</strong> (neutral) — no restrictions, often the shorter way (but sometimes a bit slower because of it). Motorway and everything below allowed; your via points steer the route. Handy to build a motorway route home after a Rustig route.</li>
             </ul>
@@ -2315,7 +2315,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.6 © Umop3p1sdn
+                HO-ME v67.7 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -3158,6 +3158,166 @@ assign initialcost =
                 if (vers && n > 1 && k < n - 1 && opts.tussen) { try { opts.tussen(brouterPlak(antw)); } catch (e) {} }
             }
             return brouterPlak(antw);
+        }
+
+        // ─── v67.7 VALHALLA VOOR SNEL (Sjoerd: "ik wil vooral een professionele routeplanner die logisch een snelle
+        // route vindt — nu is het al knap als ik überhaupt een route krijg") ───
+        // OORZAAK: BRouter is een fietsrouteerder; zijn rekentijd groeit kwadratisch met de afstand, dus lange snelle
+        // routes liepen op de publieke server vast (watchdog). Al onze trucs (gele punten, eigen snelwegnet, opnieuw
+        // proberen) waren omwegen daarvoor. Valhalla (FOSSGIS, valhalla1.openstreetmap.de — de router achter de knop
+        // op openstreetmap.org) rekent met een wegen-hiërarchie: 260 of 1000 km in één vraag, alle snelwegen echt
+        // vergeleken. Profiel 'motorcycle', use_highways 1 = snelwegen voorkeur. Vermijd-zones als polygoon.
+        // NETJES NAAR DE SERVER (FOSSGIS-regels: max 1 vraag per seconde, geen zwaar gebruik, browser stuurt zelf een
+        // geldige user-agent + referrer): één vraag per route (BRouter: 4-6), ≥ 1,1 s ertussen, antwoorden onthouden,
+        // na een weigering (429) 2 min niet. Het antwoord wordt vertaald naar precies de BRouter-vorm (lijn, lengte,
+        // tijd, voicehints, stukInfo per stuk, messages met veer/tol) → tekenen, GO, volger, GPX, veer/tol merken niets.
+        // Lukt Valhalla niet → de oude BRouter-weg (gele punten / snelwegnet), dus nooit slechter dan v67.6.
+        const VH_URL = 'https://valhalla1.openstreetmap.de/route';
+        const VH_TIMEOUT_MS = 30000;
+        const vhCache = new Map();       // url → geojson-tekst (BRouter-vorm)
+        let vhLaatste = 0;               // tijdstip van de vorige vraag
+        let vhRustTot = 0;               // na een storing (60 s) of weigering (2 min) even niet vragen → BRouter
+        const vhGeen = new Set();        // vragen waarop Valhalla 'geen weg' zei (deze sessie niet opnieuw)
+        let vhAttributie = false;
+        function vhZoneRing(z) {
+            const ring = [], c = Math.cos(z.lat * Math.PI / 180), r = Math.max(10, z.radius || 0);
+            for (let k = 0; k < 16; k++) {
+                const a = k / 16 * 2 * Math.PI;
+                ring.push([+(z.lng + Math.sin(a) * r / (111320 * c)).toFixed(6), +(z.lat + Math.cos(a) * r / 110540).toFixed(6)]);
+            }
+            ring.push(ring[0]);
+            return ring;
+        }
+        function valhallaUrl(seq) {
+            const locs = seq.map((p, i) => ({ lat: +p.lat.toFixed(6), lon: +p.lng.toFixed(6),
+                type: (i === 0 || i === seq.length - 1) ? 'break' : 'break_through' }));   // via: stuk-grens, niet keren
+            const mc = { use_highways: 1, use_tolls: avoidToll ? 0 : 0.5, use_ferry: avoidFerry ? 0 : 0.5 };
+            const req = { locations: locs, costing: 'motorcycle', costing_options: { motorcycle: mc },
+                language: 'nl-NL', units: 'kilometers' };
+            const zones = (typeof nogoZones !== 'undefined' ? nogoZones : []).filter(z => z.radius > 0);
+            if (zones.length) req.exclude_polygons = zones.map(vhZoneRing);
+            return VH_URL + '?json=' + encodeURIComponent(JSON.stringify(req));
+        }
+        function vhPolyline(s) {                       // polyline6 → [[lng, lat], ...]
+            const uit = [];
+            let i = 0, lat = 0, lng = 0;
+            while (i < s.length) {
+                for (let k = 0; k < 2; k++) {
+                    let r = 0, sh = 0, b;
+                    do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32 && i < s.length);
+                    const d = (r & 1) ? ~(r >> 1) : (r >> 1);
+                    if (k === 0) lat += d; else lng += d;
+                }
+                uit.push([lng / 1e6, lat / 1e6]);
+            }
+            return uit;
+        }
+        // Valhalla-manoeuvre → BRouter-commando (TURN_NAMES). Rechtdoor/samenvoegen/start/eind: geen hint.
+        const VH_CMD = { 9: 6, 10: 5, 11: 7, 12: 11, 13: 10, 14: 4, 15: 2, 16: 3, 17: 1, 18: 9, 19: 8,
+                         20: 18, 21: 17, 23: 9, 24: 8, 26: 13 };
+        // Valhalla-antwoord → BRouter-geojson (zelfde vorm als brouterPlak)
+        function valhallaNaarBrouter(v) {
+            const legs = v && v.trip && v.trip.legs;
+            if (!legs || !legs.length) throw brFout('leeg', 'leeg antwoord');
+            const coords = [], hints = [], stukInfo = [];
+            const msgs = [['Longitude', 'Latitude', 'Elevation', 'Distance', 'CostPerKm', 'ElevCost', 'TurnCost', 'NodeCost',
+                           'InitialCost', 'WayTags', 'NodeTags', 'Time', 'Energy']];
+            let len = 0, tijd = 0;
+            legs.forEach((leg, k) => {
+                const c = vhPolyline(leg.shape || '');
+                if (c.length < 2) throw brFout('leeg', 'leeg stuk ' + (k + 1));
+                const basis = k === 0 ? 0 : coords.length - 1;       // c[0] = laatste punt van het vorige stuk
+                for (let i = (k === 0 ? 0 : 1); i < c.length; i++) coords.push(c[i]);
+                const lenM = Math.round(((leg.summary && leg.summary.length) || 0) * 1000), tS = Math.round((leg.summary && leg.summary.time) || 0);
+                stukInfo.push([basis, lenM, tS]);
+                len += lenM; tijd += tS;
+                (leg.maneuvers || []).forEach(m => {
+                    const cmd = VH_CMD[m.type];
+                    const b = Math.min(c.length - 1, Math.max(0, m.begin_shape_index || 0));
+                    if (cmd && cmd !== 1) hints.push([basis + b, cmd, m.roundabout_exit_count || 0, 0, 0]);
+                    // messages-rij per manoeuvre (midden ervan): veer en tol voor veerTolVraag/checkFerryAndReroute
+                    const e = Math.min(c.length - 1, Math.max(b, m.end_shape_index || b)), mid = Math.round((b + e) / 2);
+                    const tags = [];
+                    if (m.ferry || m.type === 28 || m.travel_type === 'ferry') tags.push('route=ferry');
+                    if (m.toll) tags.push('toll=yes');
+                    msgs.push([String(Math.round(c[mid][0] * 1e6)), String(Math.round(c[mid][1] * 1e6)), '0',
+                               String(Math.round((m.length || 0) * 1000)), '0', '0', '0', '0', '0', tags.join(' '), '', String(Math.round(m.time || 0)), '0']);
+                });
+            });
+            hints.sort((a, b) => a[0] - b[0]);
+            const props = { creator: 'valhalla', name: 'valhalla', 'track-length': String(len), 'total-time': String(tijd),
+                voicehints: hints, messages: msgs, stukken: legs.length, stukInfo, bron: 'valhalla' };
+            return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: props,
+                geometry: { type: 'LineString', coordinates: coords } }] };
+        }
+        // Eén Valhalla-vraag. Gooit brFout met .soort: afgebroken | rust | timeout | netwerk | server | geenweg | leeg
+        async function valhallaFetch(seq, signal) {
+            const url = valhallaUrl(seq);
+            if (vhCache.has(url)) { const t = vhCache.get(url); vhCache.delete(url); vhCache.set(url, t); return JSON.parse(t); }
+            if (vhGeen.has(url)) throw brFout('geenweg', 'Valhalla vond hier al geen weg');      // niet nog eens vragen
+            if (Date.now() < vhRustTot) throw brFout('rust', 'even rust na een storing/weigering');
+            const wacht = vhLaatste + 1100 - Date.now();               // max 1 vraag per seconde
+            if (wacht > 0) await new Promise(r => setTimeout(r, wacht));
+            if (signal && signal.aborted) throw brFout('afgebroken');
+            vhLaatste = Date.now();
+            const ctrl = new AbortController();
+            let eigenTimeout = false;
+            const klok = setTimeout(() => { eigenTimeout = true; ctrl.abort(); }, VH_TIMEOUT_MS);
+            const stop = () => ctrl.abort();
+            if (signal) signal.addEventListener('abort', stop);
+            let status = 0, tekst = '';
+            try {
+                const res = await fetch(url, { signal: ctrl.signal });
+                status = res.status;
+                tekst = await res.text();
+            } catch (e) {
+                if (signal && signal.aborted) throw brFout('afgebroken');
+                vhRustTot = Date.now() + 60000;
+                throw eigenTimeout ? brFout('timeout', 'geen antwoord binnen ' + (VH_TIMEOUT_MS / 1000) + ' s')
+                                   : brFout('netwerk', String(e && e.message || e));
+            } finally {
+                clearTimeout(klok);
+                if (signal) signal.removeEventListener('abort', stop);
+            }
+            let data = null;
+            try { data = JSON.parse(tekst); } catch (e) {}
+            if (status === 429) { vhRustTot = Date.now() + 120000; throw brFout('server', 'Valhalla: te veel vragen (429)', { status }); }
+            if (status < 200 || status >= 300 || !data || !data.trip) {
+                const code = data && data.error_code, msg = String((data && data.error) || tekst || ('HTTP ' + status)).slice(0, 200);
+                if ([171, 442, 443].includes(code)) { vhGeen.add(url); throw brFout('geenweg', msg, { status, code }); }
+                vhRustTot = Date.now() + 60000;
+                throw brFout('server', msg, { status, code });
+            }
+            let geo;
+            try { geo = valhallaNaarBrouter(data); } catch (e) { vhRustTot = Date.now() + 60000; throw e; }
+            vhCache.set(url, JSON.stringify(geo));
+            while (vhCache.size > 50) vhCache.delete(vhCache.keys().next().value);
+            if (!vhAttributie) {
+                vhAttributie = true;
+                try { mapInstance.attributionControl.addAttribution('Route: <a href="https://valhalla.openstreetmap.de" target="_blank" rel="noopener">Valhalla · FOSSGIS</a>'); } catch (e) {}
+            }
+            return geo;
+        }
+
+        // v67.7 (Sjoerd: "er kwam geen route, en ook geen duidelijke melding"): GEMETEN — de melding stond wél in de
+        // brede balk onderin, maar die is in het rijscherm (Plan sluit na 8 s) en liggend verborgen (CSS). Nu: is die
+        // balk niet te zien, dan komt de route-melding (voortgang én fout) ook bovenin, zoals de POI-meldingen.
+        let routeToastTekst = '';
+        function routeMelding(html, fout) {
+            showInfo(html);
+            const bar = document.getElementById('infoBar');
+            if (bar && bar.getClientRects().length) return;            // balk staat in beeld → genoeg
+            if (typeof showBufferToast !== 'function') return;
+            routeToastTekst = String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+            showBufferToast(routeToastTekst, fout ? '#E65100' : '#00838f', fout ? 10000 : 6000);
+            if (typeof poiToastDoorlaten === 'function') poiToastDoorlaten();
+        }
+        function routeMeldingWeg() {                     // route klaar → "berekenen…" bovenin weg (alleen die van ons)
+            if (routeToastTekst && typeof bufferToastEl !== 'undefined' && bufferToastEl && bufferToastEl.textContent === routeToastTekst) {
+                bufferToastEl.remove(); bufferToastEl = null;
+                if (typeof bufferToastHideTimer !== 'undefined' && bufferToastHideTimer) { clearTimeout(bufferToastHideTimer); bufferToastHideTimer = null; }
+            }
+            routeToastTekst = '';
         }
 
         // v66.5: tussenstand tekenen terwijl de rest nog rekent (zelfde lijn/stijl als drawRoute; de echte
@@ -5445,9 +5605,33 @@ assign initialcost =
             // v66.4: een nog lopende (achterhaalde) berekening afbreken — scheelt de server werk en jou wachten
             if (brPlanCtrl) { try { brPlanCtrl.abort(); } catch (e) {} }
             const planCtrl = brPlanCtrl = new AbortController();
-            showInfo('Route berekenen...');
+            routeMelding('Route berekenen...');
             let nieuwGeel = 0;
             try {
+                let data = null;
+                // v67.7: Snel → eerst Valhalla, de hele route in één vraag. Gele punten zijn dan niet nodig: de
+                // automatische gaan weg (door jou versleepte/uit een bestand geladen blijven, als gewone via).
+                // Pas NA een gelukte Valhalla-route gaan ze echt weg — lukt hij niet, dan blijft alles zoals het was
+                // (anders haalt elke ronde van de BRouter-terugval zijn eigen gele punten weer weg: lus, getest).
+                if (startPoint && destPoint && snelZonderGeel()) {
+                    const weg = viaPoints.filter(v => v.kind === 'auto' && !v.versleept);
+                    try {
+                        data = await valhallaFetch(seq.filter(q => !weg.includes(q)), planCtrl.signal);
+                        if (myGen === routeGen && weg.length) {
+                            weg.forEach(v => { if (v.marker) { try { map.removeLayer(v.marker); } catch (e) {} } });
+                            viaPoints = viaPoints.filter(v => !weg.includes(v));
+                            seq = routeSequence();
+                        }
+                    } catch (e) {
+                        if (myGen !== routeGen || (e && e.soort === 'afgebroken')) return;
+                        console.warn('Valhalla lukt niet → BRouter', e);
+                        data = null;
+                        routeMelding('Snelle routeserver lukt nu niet — BRouter probeert het…' +
+                            ` <span style="opacity:0.7;font-size:0.85em;">[${String((e && e.message) || '').replace(/[<>&]/g, ' ').slice(0, 70)}]</span>`);
+                    }
+                    if (myGen !== routeGen) return;
+                }
+                if (!data) {
                 // v66.5: lange stukken eerst opknippen met gele punten (elke ±40 km), dan pas rekenen
                 if (startPoint && destPoint) {
                     nieuwGeel = await ensureAutoVias(() => myGen === routeGen);
@@ -5456,20 +5640,22 @@ assign initialcost =
                 }
                 // all points in order: start|via|via|...|dest  as lon,lat
                 const lonlats = seq.map(p => `${p.lng},${p.lat}`).join('|');
-                const data = await brouterFetch(lonlats, { signal: planCtrl.signal,
-                    voortgang: (k, n) => { if (myGen === routeGen) showInfo(`Route berekenen… stuk ${k} van ${n}`); },
+                data = await brouterFetch(lonlats, { signal: planCtrl.signal,
+                    voortgang: (k, n) => { if (myGen === routeGen) routeMelding(`Route berekenen… stuk ${k} van ${n}`); },
                     tussen: (g) => { if (myGen === routeGen) tekenBouw(g); } });
+                }
                 if (myGen !== routeGen) return;   // er is intussen een nieuwere route gestart → stop
                 // Geen route teruggekomen? Onderscheid: lege route (echt geblokkeerd) vs zones aanwezig.
                 if (!data || !data.features || !data.features.length) {
                     if (nogoZones.length) {
-                        showInfo('Geen route — een vermijd-zone blokkeert de enige weg. Maak \'m kleiner of verplaats \'m.');
+                        routeMelding('Geen route — een vermijd-zone blokkeert de enige weg. Maak \'m kleiner of verplaats \'m.', true);
                     } else {
-                        showInfo('Geen route gevonden voor deze punten. Probeer een ander start- of eindpunt.');
+                        routeMelding('Geen route gevonden voor deze punten. Probeer een ander start- of eindpunt.', true);
                     }
                     return;
                 }
                 if (myGen !== routeGen) return;   // nogmaals checken vlak voor tekenen
+                routeMeldingWeg();
                 drawRoute(data);
                 const turns = processTurns(data);   // echte afslagen op de kaart
                 // v66.5: zojuist gele punten gezet? Tongetje (heen-en-terug) door zo'n punt → corrigeren en één keer
@@ -5482,7 +5668,7 @@ assign initialcost =
                 // schuift naar het dichtstbijzijnde snelwegpunt van de zojuist berekende route; dan één keer opnieuw
                 // (alleen de stukjes rond de verschoven punten zijn nieuw). Elk punt wordt maar één keer bekeken (geplakt).
                 if (snelZonderGeel() && myGen === routeGen && geelNaarSnelweg(data, seq)) {
-                    showInfo('Gele punten op de snelweg gezet — route bijwerken…');
+                    routeMelding('Gele punten op de snelweg gezet — route bijwerken…');
                     await maybeRoute();
                     return;
                 }
@@ -5513,14 +5699,14 @@ assign initialcost =
                             const dKm = distM4(a.lat, a.lng, b.lat, b.lng) / 1000;
                             snelZwaarKm = snelZwaarKm > 0 ? Math.min(snelZwaarKm, dKm) : dKm;   // v66.7: onthouden
                             const rd = String(e.message || '').replace(/[<>&]/g, ' ').trim().slice(0, 70);
-                            showInfo('Dit stuk is te zwaar voor de server in één keer — gele tussenpunten om de 50 km…' +
+                            routeMelding('Dit stuk is te zwaar voor de server in één keer — gele tussenpunten om de 50 km…' +
                                 (rd ? ` <span style="opacity:0.7;font-size:0.85em;">[${rd}]</span>` : ''));
                             await maybeRoute();
                             return;
                         }
                     }
                 }
-                showInfo(routeFoutTekst(e, seq));         // v66.4: zegt welk stuk/punt en waarom
+                routeMelding(routeFoutTekst(e, seq), true);   // v66.4: zegt welk stuk/punt en waarom; v67.7: ook bovenin
             }
         }
 
@@ -7942,7 +8128,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "67.6";
+        const APP_VERSION = "67.7";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -11685,6 +11871,15 @@ assign initialcost =
                 brCache.delete(url); brCache.set(url, JSON.stringify(geo));
             }
             while (brCache.size > BR_CACHE_MAX) brCache.delete(brCache.keys().next().value);
+            // v67.7: Snel vraagt Valhalla de hele route in één keer → het hele opgeslagen spoor ook onder díe vraag
+            try {
+                const lenM = sp.stukken.reduce((s, x) => s + (+x[1] || 0), 0), tS = sp.stukken.reduce((s, x) => s + (+x[2] || 0), 0);
+                const heel = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: sp.coords },
+                    properties: { 'track-length': String(lenM), 'total-time': String(tS), voicehints: sp.hints.map(h => [h[0], h[1], 0, 0]),
+                        stukken: n, stukInfo: sp.stukken.map(x => x.slice()), bron: 'bestand' } }] };
+                const vurl = valhallaUrl(seq);
+                vhCache.delete(vurl); vhCache.set(vurl, JSON.stringify(heel));
+            } catch (e) {}
             return true;
         }
 
