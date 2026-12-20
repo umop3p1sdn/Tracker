@@ -956,7 +956,6 @@
         .mode-choice.active#mcRoad          { background: rgba(10,14,39,0.55); color: #fff; border-color: rgba(0,188,212,0.6); } /* Road = transparant (origineel) */
         .mode-choice.active#mcOffroad       { background: #9C27B0; color: #fff; border-color: #9C27B0; } /* Offroad = paars */
         .mode-choice.active#mcBike          { background: #2196F3; color: #fff; border-color: #2196F3; } /* Bike = blauw */
-        .mode-choice.active#mcRacebike      { background: #FF9800; color: #fff; border-color: #FF9800; } /* Race bike = oranje */
         .mode-choice.active#mcWalk          { background: #4CAF50; color: #fff; border-color: #4CAF50; } /* Walk = groen */
 
         /* Info bar bottom */
@@ -1412,7 +1411,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.9 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v68.0 © Umop3p1sdn</div>
 
             </div>
 
@@ -1790,7 +1789,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">GO-knop &amp; snelheid</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Hide</strong> (onderaan) — verbergt alle knoppen, alleen de kaart blijft over: het <strong>rijscherm</strong>. Als Master start je hier meteen in. Tik je daar op de kaart, dan opent als Master meteen <strong>Plan</strong> (met de lijndikte, zonder Hide); het <strong>rode kruis</strong> of <strong>Play</strong> zet je weer in het rijscherm. Per ongeluk getikt? Raak je 8 tellen niets aan, dan gaat Plan vanzelf dicht (het balkje naast het kruis loopt af). Dat geldt ook als je in Plan iets dichtdoet (POI, Route, Extra, Mode, "Punt toevoegen als") en Plan weer kaal is — tot je weer iets aanraakt. De menu's in Plan — Route, Extra, Mode, POI, "Punt toevoegen als" en het menu bij een punt — gaan na 8 tellen niets vanzelf dicht (het balkje loopt af; elke tik in het menu maakt hem weer vol, typen en een vinger op het scherm houden hem open). Van Route, Extra, Mode en POI staat er altijd maar één open. Een tik die een vraag of pop-up wegtikt, opent geen Plan. Als volger komen bij een tik de knoppen terug.</li>
+                <li><strong>Hide</strong> (onderaan) — verbergt alle knoppen, alleen de kaart blijft over: het <strong>rijscherm</strong>. Als Master start je hier meteen in. Tik je daar op de kaart, dan opent als Master meteen <strong>Plan</strong> (met de lijndikte, zonder Hide); het <strong>rode kruis</strong> of <strong>Play</strong> zet je weer in het rijscherm. Per ongeluk getikt? Raak je 8 tellen niets aan, dan gaat Plan vanzelf dicht (het balkje naast het kruis loopt af). Dat geldt ook als je in Plan iets dichtdoet (POI, Route, Mode, "Punt toevoegen als") en Plan weer kaal is — tot je weer iets aanraakt. De menu's in Plan — Route, Mode, POI, "Punt toevoegen als" en het menu bij een punt — gaan na 8 tellen niets vanzelf dicht (het balkje loopt af; elke tik in het menu maakt hem weer vol, typen en een vinger op het scherm houden hem open). Van Route, Mode en POI staat er altijd maar één open. Een tik die een vraag of pop-up wegtikt, opent geen Plan. Als volger komen bij een tik de knoppen terug.</li>
                 <li><strong>Snelheid (km/u)</strong> — tijdens GO onderaan in beeld (staand scherm).</li>
                 <li><strong>2 Route</strong> — rijd je met een route en raak je ervan af (stop, omweggetje), dan knippert bovenin de knop <strong>2 Route</strong>. Eén tik: de app berekent een route van waar je bent terug naar je route — de rest van je route blijft gewoon staan. Ben je weer op de route, dan verdwijnt de knop vanzelf. Rijd je een rondrit, dan voegt hij in waar je gebleven was — niet bij het eind van de rit, ook al ligt dat vlak bij huis. Direct eronder staat <strong>Reroute</strong> (zelfde uiterlijk): liever een helemaal nieuwe route naar je finish? Tik die twee keer (Zeker?). Jij bepaalt dus zelf wanneer je terug wilt. Dit geldt voor de Master; als volger rijd je achter de Master aan en krijg je deze knop niet.</li>
             </ul>
@@ -1872,7 +1871,7 @@
 
             <p style="margin:10px 0 4px;"><strong>Laden (alleen Master):</strong></p>
             <ul style="margin: 5px 0; padding-left: 20px;">
-                <li><strong>Load route</strong> — voor een nette route. De app berekent er een rijdbare route van met <strong>gesproken navigatie</strong>: vóór elke afslag verschijnt een pijl (klein/blauw als 't nog ver is, groter/oranje/rood als je nadert) en je hoort de afslag ("over 300 meter rechtsaf"). De resterende afstand + tijd tellen af. Na het kiezen van het bestand kies je <strong>hoe</strong> je hem rijdt: <strong>Road, Offroad, Bike, Race bike of Walk</strong> — de app rekent de route met die Mode (en Plan gaat mee). Eén staat al voorgekozen (✓): wat hij in de GPX herkent (bv. TET, enduro, mtb, fiets, wandel in de naam of de soort, of het tempo als de GPX tijden heeft), anders je huidige Mode. Tik een andere Mode om te wisselen; <strong>Continue ▶</strong> laadt. Wijkt de route daarna ergens af van je track — een uitstapje, lusje of keerpunt, of meer dan 40 m ernaast — dan vraagt hij onderin <strong>Zonder navi laden?</strong>: <strong>Zonder navi</strong> laadt je track als paarse lijn (zoals Load route (no navi)), <strong>Met navi laten</strong> houdt de route, of tik een andere Mode en hij rekent opnieuw. Een route die je zelf in Plan maakte en opsloeg, onthoudt zijn Mode al.</li>
+                <li><strong>Load route</strong> — voor een nette route. De app berekent er een rijdbare route van met <strong>gesproken navigatie</strong>: vóór elke afslag verschijnt een pijl (klein/blauw als 't nog ver is, groter/oranje/rood als je nadert) en je hoort de afslag ("over 300 meter rechtsaf"). De resterende afstand + tijd tellen af. Na het kiezen van het bestand kies je <strong>hoe</strong> je hem rijdt: <strong>Road, Offroad, Bike of Walk</strong> — de app rekent de route met die Mode (en Plan gaat mee). Eén staat al voorgekozen (✓): wat hij in de GPX herkent (bv. TET, enduro, mtb, fiets, wandel in de naam of de soort, of het tempo als de GPX tijden heeft), anders je huidige Mode. Tik een andere Mode om te wisselen; <strong>Continue ▶</strong> laadt. Wijkt de route daarna ergens af van je track — een uitstapje, lusje of keerpunt, of meer dan 40 m ernaast — dan vraagt hij onderin <strong>Zonder navi laden?</strong>: <strong>Zonder navi</strong> laadt je track als paarse lijn (zoals Load route (no navi)), <strong>Met navi laten</strong> houdt de route, of tik een andere Mode en hij rekent opnieuw. Een route die je zelf in Plan maakte en opsloeg, onthoudt zijn Mode al.</li>
                 <li><strong>Load route (no navi)</strong> — laadt de GPX als een <strong>kaal spoor</strong> (paarse lijn), precies zoals 't bestand is, zónder navigatie. <strong>Ideaal voor offroad:</strong> je volgt gewoon het "touwtje" op de kaart. Ook <strong>opgeslagen sporen laad je hiermee</strong>.</li>
                 <li>Na het laden staat de route (of de lijn) <strong>4 tellen in beeld</strong> — het balkje bovenin loopt leeg; beweeg je de kaart, dan begint het opnieuw — en daarna gaat de kaart terug naar jou. Zolang de vraag onderin openstaat, blijft de route staan.</li>
             </ul>
@@ -1904,11 +1903,11 @@
             <p>Bij het openen zie je de tabs. Je klapt zelf uit wat je nodig hebt — zo blijft de kaart vrij.</p>
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Route</strong> — zoekbalk + 📍 + Wis route + de profielen.</li>
-                <li><strong>Extra</strong> — omweg- én rondrit-generator (wisselknop Omrit/Rondrit).</li>
+                <li><strong>Save</strong> (achteraan) — het opslaan-menu: spoor en route als GPX (zelfde als Save in het menu).</li>
                 <li><strong>POI</strong> — opent de focus-modus: alle andere menu's verdwijnen voor maximaal zicht op de kaart. Knoppen onderin (liggend rechts naast het Plan-menu), de lijst onder het Plan-menu (liggend ernaast). Sluiten met de rode ✕. Eén tik op een knop is genoeg: bovenin telt hij de seconden terwijl de (drukke) POI-server zoekt — nog eens tikken start geen extra zoekvraag. Vraagt de server even rust, dan zie je over hoeveel seconden hij zoekt. Weigert hij vaker, dan laat de app hem langer met rust (1 tot 30 min) — wie blijft aandringen wordt door de server geblokkeerd. Lukt het niet, dan zegt de melding per server waarom (bezet, overbelast, te traag, geen verbinding). <strong>Zoeken zonder downloaden:</strong> de app bewaart de plekken van alle knoppen en de meeste zoekwoorden op je telefoon: ⛽ Benzine, 🍽 Restaurant, 🛒 Supermarkt, ⚡ Laden, 🍔 Snack, ☕ Café, 🥐 Bakker, 🛏 Hotel, 🏧 pin, 🚻 wc, 📷 uitzicht en bezienswaardigheid (plus kroeg en foodcourt voor "eten"), en achter <strong>Next ▶</strong> 🅿️ Parkeren, ⛺ Camping, 🏦 Bank/pin, 🏥 Ziekenhuis, 👮 Politie, 💊 Apotheek, 🔧 Garage en 🚉 Station. Je hoeft niets vooraf te downloaden: tik gewoon ⛽ Benzine. Ontbreekt er een stuk (een vak van ±50 km), dan haalt hij alleen dát van je eigen site (bovenin: "POI ophalen 1/2…" — meestal een paar honderd KB, Parijs ±0,9 MB) en bewaart het; daarna staat het er meteen, ook zonder bereik. Rond je en langs je route haalt hij die vakken ook vanzelf, rustig op de achtergrond. Hele landen vooraf (voor onderweg zonder bereik): tik 📥 Lijsten (naast "Zoekgebied"). Bovenin staat wat er op je telefoon staat: <strong>POI ±… MB</strong> en <strong>HO-ME totaal</strong> (wat je telefoon meet: kaarten + POI — zo zie je of wissen zin heeft). Daaronder <strong>Op je telefoon</strong>: 🔎 <strong>Gezocht en onderweg</strong> (wat bij het zoeken en onderweg binnenkwam: hoeveel vakken en ±MB) en per land de stand (✓ dag-maand; ↻ = er is al een nieuwere, die komt vanzelf; ⏳ bezig), hoeveel ruimte hij ongeveer inneemt (±MB) — elk met 🗑: één tik = "Zeker?", nog een tik = van je telefoon (bij een land blijven grensvakken die ook bij een ander land op je telefoon horen; daarna geen maand-update meer voor dat land, opnieuw downloaden kan altijd; zoek je daarna weer, dan haalt hij alleen wat nodig is). Dan <strong>Hele landen vooraf (offline)</strong>: heel Europa (±40 landen, behalve Rusland, Wit-Rusland, Oekraïne, Moldavië, Georgië en Turkije), elk met de downloadgrootte — tik er een paar aan en dan Download (de knop toont welke en hoeveel MB). Per land één bestand van je eigen site (NL ±2,7 MB, op je telefoon ±9 MB), in een paar seconden binnen. De bestanden (per land én per vak) maakt de POI-fabriek op GitHub elke maand nieuw uit OpenStreetMap (via Geofabrik); de app kijkt hooguit twee keer per dag of er een nieuwe stand is. Een gedownload land haalt hij dan vanzelf opnieuw op — helemaal, dus gesloten plekken gaan er ook uit — en een vak van het zoeken ververst hij zodra je daar weer zoekt. Een vak op de grens met een ander land uit de lijst is compleet. Alleen buiten die landen (en aan de rand met zo'n land, bijvoorbeeld Oekraïne) haalt de app de plekken via de POI-server: eerst langs je route, dan rond je, dan wat aan je route grenst en een ring verder om je heen — rustig aan (één vraag tegelijk, minstens 15 seconden ertussen, hooguit 400 per dag; weigert de server, dan stopt dat tot je de app opnieuw opent). Tijdens het downloaden is de knop ⏹ Stop; ↩ Zoeken brengt je terug naar de zoekknoppen. Alles blijft bewaard en staat er meteen, ook zonder bereik (onderin: "van je telefoon"). <strong>Langs je route:</strong> met een route en Zoekgebied Route laat hij alles langs de <em>hele</em> route zien, 1 km aan elke kant (voor elke knop dezelfde strook), van je telefoon en zonder grens op het aantal. Sta je op de route, dan vanaf jou tot de finish; sta je ernaast (thuis plannen), dan de hele route vanaf de start. Wat nog ontbreekt haalt hij eerst van je site (bij een lange route kan dat even duren; bovenin telt hij mee). Een stuk dat dan nog ontbreekt (buiten de POI-landen, of geen bereik) slaat hij over en dat zegt hij bovenin de lijst; ligt zo'n stuk in de eerste 30 km, dan zoekt hij dát stuk live. Naambordjes bij de iconen verschijnen vanaf zoom 17. Zoekgebied Lokaal: alles binnen 10 km om je heen, dichtstbij eerst. Live (via de POI-server) zoekt hij alleen nog een naam die je intypt, de Service-soorten zolang de lijsten op je site ze nog niet hebben, en waar je site niets heeft (buiten de POI-landen) of als je site niet te bereiken is — langs je route alleen de eerste 30 km. Gegevens © OpenStreetMap-bijdragers (ODbL). <strong>Lijsten onthouden:</strong> het ✕ op de lijst haalt lijst en icoontjes van de kaart, maar de app onthoudt ze: het zoekmenu komt terug en op de knop staat het aantal (bv. "🥐 Bakker · 12"). Tik erop en de lijst staat er meteen weer — van je telefoon (voor waar je nú bent), of wat live moest (zoals een naam) als onthouden lijst, zolang je in de buurt bent (zelfde zoekgebied, hooguit 5 km verder). Plan openen of sluiten wist je POI's niet; sluit je Plan, dan gaat alleen het zoekmenu dicht. Liggend is het ⊞-knopje weg zolang POI in beeld is. <strong>Kiezen uit de lijst:</strong> tik je een plek in de lijst aan, dan klapt de lijst in tot het balkje links (↔ = lijst terug, ✕ = weg) en staat de plek met een gele rand midden in het vrije stuk van de kaart — niet onder Plan, het balkje of de lijndikte. Tik op het icoon voor het menu: Start, Finish, Tussen (slim) of Achteraan.</li>
-                <li><strong>Mode</strong> — kies hoe je reist: Road, Offroad, Bike, Race bike of Walk. Zie de sectie <em>Mode</em> hieronder.</li>
+                <li><strong>Mode</strong> — kies hoe je reist: Road, Offroad, Bike of Walk. Zie de sectie <em>Mode</em> hieronder.</li>
             </ul>
-            <p style="background:#e3e7f5; padding:8px 14px; border-radius:8px;"><em>Route, Extra en Mode werken als accordeon: er staat er steeds één open.</em></p>
+            <p style="background:#e3e7f5; padding:8px 14px; border-radius:8px;"><em>Route en Mode werken als accordeon: er staat er steeds één open.</em></p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Een route maken</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
@@ -1924,7 +1923,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Lange routes &amp; tussenpunten</h3>
             <p>Deze app werkt met een <strong>gratis routeserver</strong> (BRouter). Die heeft per vraag een tijdslimiet — een heel lange rit in één keer kan daardoor te zwaar worden.</p>
-            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Bij <strong>Rustig</strong> en <strong>Neutraal</strong>: is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Bij <strong>Snel</strong> vraagt de app de <strong>hele route in één keer</strong> aan <strong>Valhalla</strong> (de routeplanner van FOSSGIS, dezelfde als achter de routeknop van openstreetmap.org) met het <strong>motorprofiel</strong> en voorkeur voor snelwegen. Valhalla vergelijkt echt alle snelwegen en rekent ook 300 of 1000 km in een paar seconden — geen gele punten nodig. Je eigen via's en vermijd-zones gaan gewoon mee; tol/veer vermijden ook. <strong>Rustig</strong> gaat net zo, maar met snelwegen (en autowegen) <strong>vermijden</strong> — ook in één keer, zonder gele punten; lukt Valhalla niet, dan rekent BRouter Rustig zoals vroeger met gele punten. Lukt Valhalla even niet (storing, geen internet), dan rekent BRouter het zoals vroeger: eerst de snelste weg over het snelwegen-kaartje met gele punten om de 50 km, en trekt de server een stuk niet, dan alsnog gele punten op de snelweg. Mislukt een route, dan staat de melding ook <strong>bovenin</strong> — ook in het rijscherm en liggend, waar de balk onderin verborgen is. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
+            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Bij <strong>Rustig</strong> (als BRouter het overneemt): is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Bij <strong>Snel</strong> vraagt de app de <strong>hele route in één keer</strong> aan <strong>Valhalla</strong> (de routeplanner van FOSSGIS, dezelfde als achter de routeknop van openstreetmap.org) met het <strong>motorprofiel</strong> en voorkeur voor snelwegen. Valhalla vergelijkt echt alle snelwegen en rekent ook 300 of 1000 km in een paar seconden — geen gele punten nodig. Je eigen via's en vermijd-zones gaan gewoon mee; tol/veer vermijden ook. <strong>Rustig</strong> gaat net zo, maar met snelwegen (en autowegen) <strong>vermijden</strong> — ook in één keer, zonder gele punten; lukt Valhalla niet, dan rekent BRouter Rustig zoals vroeger met gele punten. Lukt Valhalla even niet (storing, geen internet), dan rekent BRouter het zoals vroeger: eerst de snelste weg over het snelwegen-kaartje met gele punten om de 50 km, en trekt de server een stuk niet, dan alsnog gele punten op de snelweg. Mislukt een route, dan staat de melding ook <strong>bovenin</strong> — ook in het rijscherm en liggend, waar de balk onderin verborgen is. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
             <p>Wat al berekend is, onthoudt hij: zet je een punt <strong>achteraan</strong>, dan rekent hij alleen dat nieuwe stukje; zet je er een <strong>tussen</strong> of versleep je er een, dan alleen de twee stukjes eromheen. Een ander profiel of een vermijd-gebied verandert elk stuk — dan rekent hij alles opnieuw.</p>
             <p><strong>Gele punten:</strong> ligt er een op een onhandige plek (bijvoorbeeld een omweg), <strong>sleep</strong> hem naar een betere weg — alleen de twee stukjes eromheen worden opnieuw berekend. Tik erop voor het punt-menu (Delete haalt hem weg; hij komt niet vanzelf terug zolang dat stuk zo blijft). Verander je een van de twee punten aan de uiteinden van zo'n stuk, dan krijgt dat stuk nieuwe gele punten. Wil je zelf bepalen welke kant hij op gaat, stuur de route met je eigen tussenpunten: tik op de kaart → <strong>Tussen (slim)</strong>.</p>
             <p>Lukt een stuk niet, dan zegt de melding <strong>welk stuk en waarom</strong> — bijvoorbeeld dat een punt op een afgesloten weg ligt (verplaats het dan een stukje), dat de server te lang nodig heeft, of dat er geen verbinding is. Tik je snel achter elkaar punten neer, dan stopt hij de oude berekening en rekent alleen de nieuwste.</p>
@@ -1933,26 +1932,18 @@
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Snel</strong> — de snelste tijd, over de snelweg (Valhalla, motorprofiel — de hele route in één keer).</li>
                 <li><strong>Rustig</strong> — vermijdt de snelweg actief, lekker binnendoor toeren (Valhalla, motorprofiel — de hele route in één keer).</li>
-                <li><strong>Neutraal</strong> — geen beperkingen, vaak de kortere weg (maar daardoor soms iets minder snel). Mag snelweg én eronder; jouw tussenpunten sturen de route. Handig om ná een Rustig-route via de snelweg naar huis te bouwen.</li>
             </ul>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Mode — hoe je reist</h3>
             <p>De <strong>Mode</strong>-tab opent een keuzemenu. Er kan er steeds maar één aan staan; de knop kleurt mee met je keuze:</p>
             <ul style="margin: 8px 0; padding-left: 20px;">
-                <li><strong>Road</strong> — normaal over de weg. Hier zie je de keuze Snel / Rustig / Neutraal.</li>
+                <li><strong>Road</strong> — normaal over de weg. Hier zie je de keuze Snel / Rustig. Daarnaast staat <strong>↔ Draai om</strong> (in elke mode): start en finish wisselen, via's in omgekeerde volgorde, en opnieuw rekenen.</li>
                 <li><strong>Offroad</strong> — zoekt onverharde wegen (zandwegen, tracks) op, asfalt wordt gemeden. Ideaal voor open terrein.</li>
                 <li><strong>Bike</strong> — een gewone fietsroute over de weg.</li>
-                <li><strong>Race bike</strong> — een snelle racefiets-route, mijdt onverhard.</li>
                 <li><strong>Walk</strong> — zoekt voetpaden en wandelpaden op, om te voet een route uit te zetten.</li>
             </ul>
-            <p style="background:#e3e7f5; padding:10px 14px; border-radius:8px;">Bij elke mode maak je gewoon een <strong>Start</strong> en <strong>Finish</strong> (en eventueel tussenpunten) — kies je een finish zonder start, dan is <strong>je huidige plek</strong> vanzelf de start, en je kunt net als anders een <strong>pin zetten om iets te ontwijken</strong>. Snel/Rustig/Neutraal is alleen zichtbaar bij <strong>Road</strong>. Kies <strong>Road</strong> (of <strong>Wis route</strong>) om terug te gaan naar normaal.</p>
+            <p style="background:#e3e7f5; padding:10px 14px; border-radius:8px;">Bij elke mode maak je gewoon een <strong>Start</strong> en <strong>Finish</strong> (en eventueel tussenpunten) — kies je een finish zonder start, dan is <strong>je huidige plek</strong> vanzelf de start, en je kunt net als anders een <strong>pin zetten om iets te ontwijken</strong>. Snel/Rustig is alleen zichtbaar bij <strong>Road</strong>. Kies <strong>Road</strong> (of <strong>Wis route</strong>) om terug te gaan naar normaal.</p>
             <p><strong>Geluid &amp; pijlen:</strong> de Mode bepaalt alleen hoe de route gerekend wordt — ook bij <strong>Offroad</strong> krijg je met navi stem en pijlen. Wil je alleen het spoor ("touwtje") volgen, laad hem dan zonder navi (paarse lijn): daar zijn geen afslagen, dus ook geen stem. In <strong>Menu → Options</strong> zet je stem en pijlen zelf aan of uit; dat onthoudt de app. De groene <strong>Navigeer ▶</strong> blijft overal de resterende afstand + tijd geven.</p>
-
-            <h3 style="color: #00BCD4; margin-top: 25px;">Omweg-generator</h3>
-            <p>In de <strong>Extra</strong>-tab, wisselknop op <strong>Omrit</strong>. Vul <strong>km</strong> + aantal <strong>punten</strong> in → <strong>Genereer omweg</strong>. Maakt een slingerroute rond je doelafstand tussen Start en Finish. Nog eens drukken = nieuwe variant.</p>
-
-            <h3 style="color: #00BCD4; margin-top: 25px;">Rondrit-generator</h3>
-            <p>Wisselknop op <strong>Rondrit</strong>: een rondje vanaf je huidige locatie. Vul <strong>km</strong> in, kies met de <strong>richting-knop</strong> Lokaal (om je heen) of Noord / Oost / Zuid / West → <strong>Genereer rondrit</strong> (pakt zelf je GPS). Nog eens drukken = andere vorm.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Vermijden</h3>
             <p>Tik op de kaart → <strong>Vermijden</strong>. Er staat meteen een rode pin met een cirkel van <strong>0,1 km</strong>, en onderin (liggend rechts) komt het maat-paneel: <strong>−1 km, −0,1, +0,1, +1 km</strong> of de <strong>schuif</strong> (0,1 tot 10 km). De cirkel groeit en krimpt live mee en blijft helemaal in beeld. Pas bij <strong>Klaar</strong> rekent de route opnieuw — doe je 8 tellen niets, of tik je naast het paneel, dan is dat ook Klaar; <strong>Annuleer</strong> = geen zone. De route gaat daar <strong>altijd</strong> omheen. Blokkeert de zone de enige weg, dan komt er geen route — maak de cirkel dan <strong>kleiner</strong> of verplaats 'm. Tik op de pin: <strong>Aanpassen</strong> (hetzelfde paneel), of <strong>Delete</strong> om de zone weg te halen.</p>
@@ -1972,7 +1963,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.9 © Umop3p1sdn
+                HO-ME v68.0 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2133,7 +2124,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">GO button &amp; speed</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Hide</strong> (at the bottom) — hides all buttons, only the map remains: the <strong>riding screen</strong>. As the Master you start right here. Tap the map there and, as the Master, <strong>Plan</strong> opens straight away (with the line width, without Hide); the <strong>red cross</strong> or <strong>Play</strong> takes you back to the riding screen. Tapped by accident? Touch nothing for 8 seconds and Plan closes by itself (the bar next to the cross runs down). The same happens when you close something in Plan (POI, Route, Extra, Mode, "Add point as") and Plan is bare again — until you touch something. The menus in Plan — Route, Extra, Mode, POI, "Add point as" and the menu of a point — close by themselves after 8 seconds of nothing (the bar runs down; every tap in the menu fills it again, typing and a finger on the screen keep it open). Of Route, Extra, Mode and POI only one is open at a time. A tap that dismisses a question or pop-up doesn't open Plan. As a follower, a tap brings the buttons back.</li>
+                <li><strong>Hide</strong> (at the bottom) — hides all buttons, only the map remains: the <strong>riding screen</strong>. As the Master you start right here. Tap the map there and, as the Master, <strong>Plan</strong> opens straight away (with the line width, without Hide); the <strong>red cross</strong> or <strong>Play</strong> takes you back to the riding screen. Tapped by accident? Touch nothing for 8 seconds and Plan closes by itself (the bar next to the cross runs down). The same happens when you close something in Plan (POI, Route, Mode, "Add point as") and Plan is bare again — until you touch something. The menus in Plan — Route, Mode, POI, "Add point as" and the menu of a point — close by themselves after 8 seconds of nothing (the bar runs down; every tap in the menu fills it again, typing and a finger on the screen keep it open). Of Route, Mode and POI only one is open at a time. A tap that dismisses a question or pop-up doesn't open Plan. As a follower, a tap brings the buttons back.</li>
                 <li><strong>Speed (km/h)</strong> — during GO shown at the bottom (portrait).</li>
                 <li><strong>2 Route</strong> — riding with a route and you get off it (stop, small detour)? Then the <strong>2 Route</strong> button flashes at the top. One tap: the app calculates a route from where you are back to your route — the rest of your route stays as it is. Once you're back on the route, the button disappears by itself. On a round trip it rejoins where you left off — not at the end of the trip, even when that is close to home. Right below it sits <strong>Reroute</strong> (same look): rather have a completely new route to your finish? Tap that one twice (Zeker? = sure?). So you decide when you want to go back. This is for the Master; as a follower you ride behind the Master and don't get this button.</li>
             </ul>
@@ -2215,7 +2206,7 @@
 
             <p style="margin:10px 0 4px;"><strong>Loading (Master only):</strong></p>
             <ul style="margin: 5px 0; padding-left: 20px;">
-                <li><strong>Load route</strong> — for a proper route. The app calculates a rideable route from it with <strong>spoken navigation</strong>: before each turn an arrow appears (small/blue when it's still far, bigger/orange/red as you approach) and you hear the turn ("in 300 metres turn right"). The remaining distance + time count down. After choosing the file you choose <strong>how</strong> you ride it: <strong>Road, Offroad, Bike, Race bike or Walk</strong> — the app calculates the route with that Mode (and Plan follows). One is already preselected (✓): what it recognises in the GPX (e.g. TET, enduro, mtb, cycling, hiking in the name or type, or the pace if the GPX has times), otherwise your current Mode. Tap another Mode to switch; <strong>Continue ▶</strong> loads. If the route then deviates from your track somewhere — a detour, loop or U-turn, or more than 40 m away — it asks at the bottom <strong>Zonder navi laden?</strong> (load without navi?): <strong>Zonder navi</strong> loads your track as a purple line (like Load route (no navi)), <strong>Met navi laten</strong> (keep navi) keeps the route, or tap another Mode and it calculates again. A route you made in Plan yourself and saved already remembers its Mode.</li>
+                <li><strong>Load route</strong> — for a proper route. The app calculates a rideable route from it with <strong>spoken navigation</strong>: before each turn an arrow appears (small/blue when it's still far, bigger/orange/red as you approach) and you hear the turn ("in 300 metres turn right"). The remaining distance + time count down. After choosing the file you choose <strong>how</strong> you ride it: <strong>Road, Offroad, Bike or Walk</strong> — the app calculates the route with that Mode (and Plan follows). One is already preselected (✓): what it recognises in the GPX (e.g. TET, enduro, mtb, cycling, hiking in the name or type, or the pace if the GPX has times), otherwise your current Mode. Tap another Mode to switch; <strong>Continue ▶</strong> loads. If the route then deviates from your track somewhere — a detour, loop or U-turn, or more than 40 m away — it asks at the bottom <strong>Zonder navi laden?</strong> (load without navi?): <strong>Zonder navi</strong> loads your track as a purple line (like Load route (no navi)), <strong>Met navi laten</strong> (keep navi) keeps the route, or tap another Mode and it calculates again. A route you made in Plan yourself and saved already remembers its Mode.</li>
                 <li><strong>Load route (no navi)</strong> — loads the GPX as a <strong>bare track</strong> (purple line), exactly as the file is, without navigation. <strong>Ideal for offroad:</strong> you simply follow the "string" on the map. <strong>Saved tracks are also loaded with this.</strong></li>
                 <li>After loading, the route (or the line) stays <strong>in view for 4 seconds</strong> — the bar at the top runs empty; move the map and it starts again — and then the map goes back to you. As long as the question at the bottom is open, the route stays.</li>
             </ul>
@@ -2247,11 +2238,11 @@
             <p>On opening you see the tabs. You expand what you need yourself — keeping the map clear.</p>
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Route</strong> — search bar + 📍 + Wis route (clear route) + the profiles.</li>
-                <li><strong>Extra</strong> — detour and roundtrip generator (toggle Omrit/Rondrit = detour/roundtrip).</li>
+                <li><strong>Save</strong> (at the end) — the save menu: track and route as GPX (same as Save in the menu).</li>
                 <li><strong>POI</strong> — opens focus mode: all other menus disappear for maximum view of the map. Buttons at the bottom (in landscape to the right of the Plan menu), the list below the Plan menu (in landscape next to it). Close with the red ✕. One tap on a button is enough: at the top it counts the seconds while the (busy) POI server searches — tapping again does not start an extra search. If the server asks for a short rest, you see in how many seconds it will search. If it refuses more often, the app leaves it alone for longer (1 to 30 min) — the server blocks anyone who keeps insisting. If it fails, the message tells you per server why (busy, overloaded, too slow, no connection). <strong>Searching without downloading:</strong> the app keeps the places of all buttons and most search words on your phone: ⛽ Fuel, 🍽 Restaurant, 🛒 Supermarket, ⚡ Laden (charging), 🍔 Snack, ☕ Café, 🥐 Bakker (bakery), 🛏 Hotel, 🏧 ATM, 🚻 toilet, 📷 viewpoint and attraction (plus pub and food court for "eten"), and behind <strong>Next ▶</strong> 🅿️ Parking, ⛺ Camping, 🏦 Bank/ATM, 🏥 Hospital, 👮 Police, 💊 Pharmacy, 🔧 Garage and 🚉 Station. You don't need to download anything first: just tap ⛽ Benzine. If a piece is missing (a square of ±50 km), it fetches only that piece from your own site (at the top: "POI ophalen 1/2…" — usually a few hundred KB, Paris ±0.9 MB) and keeps it; after that it is there at once, even without signal. Around you and along your route it also fetches those squares by itself, gently in the background. Whole countries in advance (for trips without signal): tap 📥 Lijsten (next to "Zoekgebied"). At the top you see what is on your phone: <strong>POI ±… MB</strong> and <strong>HO-ME totaal</strong> (what your phone measures for the app: maps + POI — so you can see whether deleting is worth it). Below that <strong>Op je telefoon</strong> (on your phone): 🔎 <strong>Gezocht en onderweg</strong> (searched and on the way: what came in while searching and travelling — how many squares and ±MB) and per country the state (✓ day-month; ↻ = a newer one exists and will come by itself; ⏳ busy), roughly how much space it takes (±MB) — each with 🗑: one tap = "Zeker?" (sure?), another tap = off your phone (for a country, border squares that also belong to another country on your phone stay; after that no monthly update for that country, downloading it again is always possible; search again afterwards and it fetches only what is needed). Then <strong>Hele landen vooraf (offline)</strong> (whole countries in advance): all of Europe (±40 countries, except Russia, Belarus, Ukraine, Moldova, Georgia and Turkey), each with its download size — tap a few, then Download (the button shows which ones and how many MB). One file per country from your own site (NL ±2.7 MB, on your phone ±9 MB), in within seconds. The POI factory on GitHub makes the files (per country and per square) anew every month from OpenStreetMap (via Geofabrik); the app checks at most twice a day whether there is a new state. A downloaded country is then fetched again by itself — in full, so closed places drop out too — and a square from searching is refreshed as soon as you search there again. A square on the border with another country from the list is complete. Only outside those countries (and on the edge with such a country, Ukraine for example) does the app fetch the places via the POI server: first along your route, then around you, then what borders your route and a ring further around you — gently (one request at a time, at least 15 seconds apart, at most 400 a day; if the server refuses, that stops until you open the app again). While downloading the button is ⏹ Stop; ↩ Zoeken takes you back to the search buttons. Everything is kept and appears instantly, even without signal (at the bottom: "van je telefoon"). <strong>Along your route:</strong> with a route and Zoekgebied Route (search area: route) it shows everything along the <em>whole</em> route, 1 km either side (the same strip for every button), from your phone and with no limit on the number. If you are on the route, from you to the finish; if you are beside it (planning at home), the whole route from the start. What is still missing it first fetches from your site (on a long route that can take a moment; the top counts along). A part that is still missing then (outside the POI countries, or no signal) is skipped, and the top of the list says so; if such a part lies within the first 30 km, it searches that part live. Name labels next to the icons appear from zoom 17. Zoekgebied Lokaal (local): everything within 10 km around you, nearest first. Only a name you type, the Service types as long as the lists on your site don't have them yet, and places where your site has nothing (outside the POI countries) or cannot be reached are still searched live (via the POI server) — along your route only the first 30 km. Data © OpenStreetMap contributors (ODbL). <strong>Lists remembered:</strong> the ✕ on the list takes the list and its icons off the map, but the app remembers them: the search menu comes back and the button shows the count (e.g. "🥐 Bakker · 12"). Tap it and the list is back at once — from your phone (for where you are now), or what had to come live (like a name) as the remembered list, as long as you are nearby (same search area, at most 5 km further). Opening or closing Plan no longer clears your POIs; closing Plan only closes the search menu. In landscape the ⊞ button is hidden while POI is on screen. <strong>Choosing from the list:</strong> tap a place in the list and the list folds into the small bar on the left (↔ = list back, ✕ = away) and the place, with a yellow ring, sits in the middle of the free part of the map — not under Plan, the bar or the line-width control. Tap the icon for the menu: Start, Finish, Tussen (via, smart) or Achteraan (at the end).</li>
-                <li><strong>Mode</strong> — choose how you travel: Road, Offroad, Bike, Race bike or Walk. See the <em>Mode</em> section below.</li>
+                <li><strong>Mode</strong> — choose how you travel: Road, Offroad, Bike or Walk. See the <em>Mode</em> section below.</li>
             </ul>
-            <p style="background:#e3e7f5; padding:8px 14px; border-radius:8px;"><em>Route, Extra and Mode work as an accordion: only one is open at a time.</em></p>
+            <p style="background:#e3e7f5; padding:8px 14px; border-radius:8px;"><em>Route and Mode work as an accordion: only one is open at a time.</em></p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Making a route</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
@@ -2267,7 +2258,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Long routes &amp; via points</h3>
             <p>This app uses a <strong>free routing server</strong> (BRouter). It has a time limit per request — a very long ride in one go can become too heavy.</p>
-            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. With <strong>Rustig</strong> (quiet) and <strong>Neutraal</strong> (neutral): if a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. With <strong>Snel</strong> (fast) the app asks <strong>Valhalla</strong> (the route planner of FOSSGIS, the same one behind the route button on openstreetmap.org) for the <strong>whole route at once</strong>, with the <strong>motorcycle profile</strong> and a preference for motorways. Valhalla really compares all motorways and calculates even 300 or 1000 km in a few seconds — no yellow points needed. Your own via points and avoid zones go along; avoiding tolls/ferries too. <strong>Rustig</strong> (quiet) works the same way, but <strong>avoiding</strong> motorways (and expressways) — also in one go, without yellow points; if Valhalla fails, BRouter calculates Rustig as before with yellow points. If Valhalla is unavailable for a moment (outage, no internet), BRouter calculates it as before: first the fastest way over the motorway map with yellow points every 50 km, and if the server can't handle a piece, yellow points on the motorway after all. If a route fails, the message also appears <strong>at the top</strong> — also in the ride screen and in landscape, where the bar at the bottom is hidden. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
+            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. With <strong>Rustig</strong> (quiet, when BRouter takes over): if a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. With <strong>Snel</strong> (fast) the app asks <strong>Valhalla</strong> (the route planner of FOSSGIS, the same one behind the route button on openstreetmap.org) for the <strong>whole route at once</strong>, with the <strong>motorcycle profile</strong> and a preference for motorways. Valhalla really compares all motorways and calculates even 300 or 1000 km in a few seconds — no yellow points needed. Your own via points and avoid zones go along; avoiding tolls/ferries too. <strong>Rustig</strong> (quiet) works the same way, but <strong>avoiding</strong> motorways (and expressways) — also in one go, without yellow points; if Valhalla fails, BRouter calculates Rustig as before with yellow points. If Valhalla is unavailable for a moment (outage, no internet), BRouter calculates it as before: first the fastest way over the motorway map with yellow points every 50 km, and if the server can't handle a piece, yellow points on the motorway after all. If a route fails, the message also appears <strong>at the top</strong> — also in the ride screen and in landscape, where the bar at the bottom is hidden. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
             <p>What is already calculated is remembered: add a point <strong>at the end</strong> and it only calculates that new piece; put one <strong>in between</strong> or drag one, and only the two pieces around it. Another profile or an avoid area changes every piece — then it recalculates everything.</p>
             <p><strong>Yellow points:</strong> if one sits in an awkward place (a detour, for example), <strong>drag</strong> it to a better road — only the two pieces around it are recalculated. Tap it for the point menu (Delete removes it; it doesn't come back by itself as long as that piece stays the same). Change one of the two points at the ends of such a piece and that piece gets new yellow points. Want to decide yourself which way it goes, steer the route with your own via points: tap the map → <strong>Via (smart)</strong>.</p>
             <p>If a piece fails, the message says <strong>which piece and why</strong> — for example that a point lies on a closed road (move it a little), that the server needs too long, or that there is no connection. Tap points quickly one after another and it stops the old calculation and only calculates the newest.</p>
@@ -2276,26 +2267,18 @@
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Snel</strong> (fast) — the fastest time, via the motorway (Valhalla, motorcycle profile — the whole route at once).</li>
                 <li><strong>Rustig</strong> (calm) — actively avoids the motorway, nice back-road touring (Valhalla, motorcycle profile — the whole route at once).</li>
-                <li><strong>Neutraal</strong> (neutral) — no restrictions, often the shorter way (but sometimes a bit slower because of it). Motorway and everything below allowed; your via points steer the route. Handy to build a motorway route home after a Rustig route.</li>
             </ul>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Mode — how you travel</h3>
             <p>The <strong>Mode</strong> tab opens a choice menu. Only one can be on at a time; the button takes the colour of your choice:</p>
             <ul style="margin: 8px 0; padding-left: 20px;">
-                <li><strong>Road</strong> — normal, on the road. Here you see the Snel / Rustig / Neutraal choice.</li>
+                <li><strong>Road</strong> — normal, on the road. Here you see the Snel / Rustig choice. Next to it is <strong>↔ Draai om</strong> (reverse, in every mode): start and finish swap, via points in reverse order, and it recalculates.</li>
                 <li><strong>Offroad</strong> — seeks out unpaved roads (sand roads, tracks), asphalt is avoided. Ideal for open terrain.</li>
                 <li><strong>Bike</strong> — a normal bicycle route on the road.</li>
-                <li><strong>Race bike</strong> — a fast road-bike route, avoids unpaved.</li>
                 <li><strong>Walk</strong> — seeks out footpaths and walking trails, to plan a route on foot.</li>
             </ul>
-            <p style="background:#e3e7f5; padding:10px 14px; border-radius:8px;">In every mode you simply set a <strong>Start</strong> and <strong>Finish</strong> (and via points if you like) — pick a finish without a start and <strong>your current position</strong> becomes the start automatically, and as always you can <strong>drop a pin to avoid something</strong>. Snel/Rustig/Neutraal is only visible with <strong>Road</strong>. Choose <strong>Road</strong> (or <strong>Wis route</strong> = clear route) to go back to normal.</p>
+            <p style="background:#e3e7f5; padding:10px 14px; border-radius:8px;">In every mode you simply set a <strong>Start</strong> and <strong>Finish</strong> (and via points if you like) — pick a finish without a start and <strong>your current position</strong> becomes the start automatically, and as always you can <strong>drop a pin to avoid something</strong>. Snel/Rustig is only visible with <strong>Road</strong>. Choose <strong>Road</strong> (or <strong>Wis route</strong> = clear route) to go back to normal.</p>
             <p><strong>Sound &amp; arrows:</strong> the Mode only decides how the route is calculated — with <strong>Offroad</strong> too you get voice and arrows with navi. If you only want to follow the track ("string"), load it without navi (purple line): there are no turns there, so no voice either. In <strong>Menu → Options</strong> you switch voice and arrows on or off yourself; the app remembers that. The green <strong>Navigate ▶</strong> keeps showing the remaining distance + time everywhere.</p>
-
-            <h3 style="color: #00BCD4; margin-top: 25px;">Detour generator</h3>
-            <p>In the <strong>Extra</strong> tab, toggle on <strong>Omrit</strong> (detour). Enter <strong>km</strong> + number of <strong>points</strong> → <strong>Genereer omweg</strong> (generate detour). Makes a winding route around your target distance between Start and Finish. Press again = new variant.</p>
-
-            <h3 style="color: #00BCD4; margin-top: 25px;">Roundtrip generator</h3>
-            <p>Toggle on <strong>Rondrit</strong> (roundtrip): a loop from your current location. Enter <strong>km</strong>, choose with the <strong>direction button</strong> Lokaal (around you) or North / East / South / West → <strong>Genereer rondrit</strong> (generate roundtrip — uses your GPS itself). Press again = different shape.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Avoid</h3>
             <p>Tap the map → <strong>Vermijden</strong> (avoid). A red pin with a circle of <strong>0.1 km</strong> appears right away, and the size panel comes up at the bottom (on the right in landscape): <strong>−1 km, −0.1, +0.1, +1 km</strong> or the <strong>slider</strong> (0.1 to 10 km). The circle grows and shrinks live and always stays fully in view. The route is only recalculated on <strong>Klaar</strong> (done) — doing nothing for 8 seconds, or tapping next to the panel, also counts as Klaar; <strong>Annuleer</strong> (cancel) = no zone. The route <strong>always</strong> goes around it. If the zone blocks the only road, no route appears — make the circle <strong>smaller</strong> or move it. Tap the pin: <strong>Aanpassen</strong> (adjust, the same panel), or <strong>Delete</strong> to remove the zone.</p>
@@ -2315,7 +2298,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.9 © Umop3p1sdn
+                HO-ME v68.0 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2336,16 +2319,16 @@
             </div>
             <div id="menuTabs">
                 <button class="tab-btn" id="tabRoute" onclick="toggleTab('route')">Route</button>
-                <button class="tab-btn" id="tabExtra" onclick="toggleTab('extra')">Extra</button>
                 <button class="tab-btn" id="tabPoi" onclick="openPoiFocus()">POI</button>
                 <button class="tab-btn" id="tabMode" onclick="toggleModeMenu()" title="Kies mode">Mode</button>
+                <!-- v68.0 (Sjoerd: "knop Extra wordt Save met de gpx save-opties, achteraan") → het Opslaan-menu -->
+                <button class="tab-btn" id="tabSave" onclick="showDownloadMenu()" title="Opslaan (GPX)">Save</button>
             </div>
             <div id="panelMode" class="panel">
                 <div id="modeChoiceRow" style="display:flex; gap:6px; flex-wrap:wrap;">
                     <button class="mode-choice active" id="mcRoad"     onclick="setMode('road')">Road</button>
                     <button class="mode-choice"        id="mcOffroad"  onclick="setMode('offroad')">Offroad</button>
                     <button class="mode-choice"        id="mcBike"     onclick="setMode('bike')">Bike</button>
-                    <button class="mode-choice"        id="mcRacebike" onclick="setMode('racebike')">Race bike</button>
                     <button class="mode-choice"        id="mcWalk"     onclick="setMode('walk')">Walk</button>
                 </div>
                 <!-- veerboten / tolwegen vermijden: hoort bij hoe je reist → in het Mode-menu -->
@@ -2368,28 +2351,10 @@
                 <div id="profileRow">
                     <button class="prof-btn active" data-profile="car-fast" onclick="setProfile(this)">Snel</button>
                     <button class="prof-btn" data-profile="rustig" onclick="setProfile(this)">Rustig</button>
-                    <button class="prof-btn" data-profile="neutraal" onclick="setProfile(this)">Neutraal</button>
+                    <!-- v68.0 (Sjoerd: "ipv Neutraal, maak die knop Draai route om") — ook zichtbaar in Offroad/Bike/Walk -->
+                    <button class="prof-btn" id="reverseRouteBtn" onclick="reverseRoute()" style="background:#7C4DFF; border-color:#6A1B9A; color:#fff;">↔ Draai om</button>
                 </div>
                 <div id="results"></div>
-            </div>
-            <div id="panelExtra" class="panel">
-                <!-- wisselknop Omrit ↔ Rondrit + knop Draai route om, naast elkaar -->
-                <div style="display:flex; gap:6px; margin-bottom:8px;">
-                    <button onclick="toggleExtraMode()" id="extraModeBtn" style="flex:1; padding:8px; border-radius:8px; border:2px solid #00838f; background:#00BCD4; color:#fff; font-weight:bold; font-size:0.85em; cursor:pointer;">Omrit</button>
-                    <button onclick="reverseRoute()" id="reverseRouteBtn" style="flex:1; padding:8px; border-radius:8px; border:2px solid #6A1B9A; background:#7C4DFF; color:#fff; font-weight:bold; font-size:0.85em; cursor:pointer;">↔ Draai route om</button>
-                </div>
-                <!-- OMRIT: km + punten + genereer -->
-                <div id="detourRow" style="display:flex; gap:6px; align-items:center;">
-                    <input id="targetKm" type="number" inputmode="numeric" placeholder="km" style="width:56px; padding:8px; border-radius:8px; border:2px solid #555; background:#e8e8ea; color:#1a1a2e; font-size:0.9em; text-align:center;">
-                    <input id="targetPts" type="number" inputmode="numeric" placeholder="ptn" style="width:48px; padding:8px; border-radius:8px; border:2px solid #555; background:#e8e8ea; color:#1a1a2e; font-size:0.9em; text-align:center;">
-                    <button onclick="generateDetour()" style="flex:1; padding:8px; border-radius:8px; border:2px solid #555; background:#e8e8ea; color:#1a1a2e; font-weight:bold; font-size:0.8em; cursor:pointer;">Genereer omweg</button>
-                </div>
-                <!-- RONDRIT: km + richting-wisselknop + genereer (verborgen tot je wisselt) -->
-                <div id="roundtripRow" style="display:none; gap:6px; align-items:center;">
-                    <input id="roundKm" type="number" inputmode="numeric" placeholder="km" style="width:56px; padding:8px; border-radius:8px; border:2px solid #555; background:#e8e8ea; color:#1a1a2e; font-size:0.9em; text-align:center;">
-                    <button onclick="cycleRoundDir()" id="roundDirBtn" style="width:74px; padding:8px; border-radius:8px; border:2px solid #555; background:#e8e8ea; color:#1a1a2e; font-weight:bold; font-size:0.8em; cursor:pointer;">Lokaal</button>
-                    <button onclick="generateRoundtrip()" style="flex:1; padding:8px; border-radius:8px; border:2px solid #555; background:#e8e8ea; color:#1a1a2e; font-weight:bold; font-size:0.8em; cursor:pointer;">Genereer rondrit</button>
-                </div>
             </div>
         </div>
     </div>
@@ -3392,10 +3357,6 @@ assign initialcost =
                 // car-vario met snelweg vermijden (echte autowegen, geen fietspad)
                 return 'profile=car-vario&profile:avoid_motorways=1' + extra;
             }
-            if (selectedProfile === 'neutraal') {
-                // car-vario zonder voorkeur: noch snelweg zoeken noch mijden → via's leiden
-                return 'profile=car-vario' + extra;
-            }
             return 'profile=car-fast' + extra;   // Snel = snelste tijdpad
         }
         let pendingTap = null;      // {lat,lng} while the Start/Finish/Via menu is open
@@ -3766,7 +3727,6 @@ assign initialcost =
             road:     null,               // Road = gebruik selectedProfile (Snel/Rustig/Neutraal)
             offroad:  'mtb',
             bike:     'trekking',
-            racebike: 'fastbike',
             walk:     'hiking-mountain'
         };
         // Bij welke modi gaan geluid + pijlen UIT? (alleen offroad — daar volg je het spoor)
@@ -3780,6 +3740,7 @@ assign initialcost =
         }
 
         function setMode(mode) {
+            if (mode === 'racebike') mode = 'bike';   // v68.0 (Sjoerd: "haal Racebike maar weg") — oude bestanden → Bike
             const prev = planMode;
             planMode = mode;
             // afgeleiden bijwerken (andere code leunt hierop)
@@ -3788,12 +3749,12 @@ assign initialcost =
 
             // knoppen: alleen de gekozen actief
             document.querySelectorAll('.mode-choice').forEach(b => b.classList.remove('active'));
-            const map = { road:'mcRoad', offroad:'mcOffroad', bike:'mcBike', racebike:'mcRacebike', walk:'mcWalk' };
+            const map = { road:'mcRoad', offroad:'mcOffroad', bike:'mcBike', walk:'mcWalk' };
             const btn = document.getElementById(map[mode]);
             if (btn) btn.classList.add('active');
 
             // Mode-tab kleurt mee met de actieve modus (grijsblauw bij Road)
-            const tabColor = { road:'', offroad:'#9C27B0', bike:'#2196F3', racebike:'#FF9800', walk:'#4CAF50' };
+            const tabColor = { road:'', offroad:'#9C27B0', bike:'#2196F3', walk:'#4CAF50' };
             const tab = document.getElementById('tabMode');
             if (tab) {
                 tab.style.background = tabColor[mode] || '';
@@ -3801,9 +3762,8 @@ assign initialcost =
                 tab.style.borderColor = tabColor[mode] || '';
             }
 
-            // Snel/Rustig/Neutraal alleen zichtbaar bij Road
-            const prof = document.getElementById('profileRow');
-            if (prof) prof.style.display = (mode === 'road') ? '' : 'none';
+            // Snel/Rustig alleen zichtbaar bij Road; Draai om (v68.0) altijd
+            applyProfileVisibility();
 
             // v65.3 (Sjoerd: "Als ik een keer offroad kies gaat de navi stem en pijlen uit, maar nooit meer aan" + "En hoe is
             // offroad met navi dan? Dan kies je toch juist 'met navi', dat is met stem"): de Mode zet stem en pijlen NIET meer
@@ -3818,8 +3778,7 @@ assign initialcost =
 
         // Snel/Rustig/Neutraal verbergen tenzij Road — gedeeld, ook door clearAll aangeroepen
         function applyProfileVisibility() {
-            const prof = document.getElementById('profileRow');
-            if (prof) prof.style.display = (planMode === 'road') ? '' : 'none';
+            document.querySelectorAll('#profileRow .prof-btn[data-profile]').forEach(b => { b.style.display = (planMode === 'road') ? '' : 'none'; });
         }
         // oude namen blijven werken (elders aangeroepen)
         function applyOffroadVisibility() { applyProfileVisibility(); }
@@ -4787,186 +4746,6 @@ assign initialcost =
             return Math.sqrt(dLat*dLat + dLng*dLng);
         }
 
-        // DIAGNOSE: teken hoe elke via verplaatst is (oude plek → nieuwe plek op de route).
-        function drawDiagnosis() {
-            diagMarkers.forEach(m => map.removeLayer(m));
-            diagMarkers = [];
-            lastTurnSpots.forEach(s => {
-                if (s.fromLat != null) {
-                    // lijn van oude naar nieuwe positie
-                    const line = L.polyline([[s.fromLat, s.fromLng], [s.lat, s.lng]],
-                        { color: '#FF1744', weight: 2, dashArray: '4,4' }).addTo(map);
-                    diagMarkers.push(line);
-                    // klein rood stipje op de OUDE plek
-                    const old = L.circleMarker([s.fromLat, s.fromLng], {
-                        radius: 5, color: '#fff', weight: 1, fillColor: '#FF1744', fillOpacity: 0.9
-                    }).addTo(map).bindPopup('via stond hier → verplaatst naar route');
-                    diagMarkers.push(old);
-                }
-            });
-        }
-
-        // Verplaats elke opzij-via naar een punt OP de route: zoek het dichtstbijzijnde
-        // routepunt bij de via, ga dan 250m verder langs de route. Zo ligt de via op een
-        // rijdbare lijn (geen tongetje/doodloper mogelijk).
-        function repositionUturnVias(vias, hints, coords) {
-            lastTurnSpots = [];   // DIAGNOSE: reset
-            if (!coords || coords.length < 2) return vias;
-
-            return vias.map(v => {
-                // 1. dichtstbijzijnde routepunt-index bij deze via
-                let bestI = 0, bestD = Infinity;
-                for (let i = 0; i < coords.length; i++) {
-                    const d = distM4(v.lat, v.lng, coords[i][1], coords[i][0]);
-                    if (d < bestD) { bestD = d; bestI = i; }
-                }
-                // 2. loop 10km verder langs de route vanaf bestI
-                let walked = 0, i = bestI;
-                while (i < coords.length - 1 && walked < 10000) {
-                    walked += distM4(coords[i][1], coords[i][0], coords[i+1][1], coords[i+1][0]);
-                    i++;
-                }
-                const np = coords[i];
-                // DIAGNOSE: bewaar oude→nieuwe positie om te tonen
-                lastTurnSpots.push({ fromLat: v.lat, fromLng: v.lng, lat: np[1], lng: np[0] });
-                return { lat: np[1], lng: np[0], label: 'omweg' };
-            });
-        }
-
-        // Bereken een punt loodrecht op het midden van start→finish, 'side' = +1/-1, 'offsetKm' opzij.
-        function sideMidpoint(side, offsetKm) {
-            const a = startPoint, b = destPoint;
-            const midLat = (a.lat + b.lat) / 2, midLng = (a.lng + b.lng) / 2;
-            const dLat = b.lat - a.lat, dLng = b.lng - a.lng;
-            const len = Math.sqrt(dLat*dLat + dLng*dLng) || 1e-9;
-            const perpLat = -dLng / len, perpLng = dLat / len;
-            const offDeg = offsetKm / 111;
-            const cosLat = Math.cos(midLat * Math.PI / 180) || 1;
-            return {
-                lat: midLat + side * perpLat * offDeg,
-                lng: midLng + side * perpLng * offDeg / cosLat,
-                label: 'omweg'
-            };
-        }
-
-        // Plaats N punten verdeeld langs start→finish, afwisselend opzij (slinger).
-        // startSide bepaalt of de eerste omhoog (+1) of omlaag (-1) gaat.
-        function slalomPoints(n, offsetKm, startSide) {
-            const a = startPoint, b = destPoint;
-            const dLat = b.lat - a.lat, dLng = b.lng - a.lng;
-            const len = Math.sqrt(dLat*dLat + dLng*dLng) || 1e-9;
-            const perpLat = -dLng / len, perpLng = dLat / len;
-            const offDeg = offsetKm / 111;
-            const pts = [];
-            for (let i = 1; i <= n; i++) {
-                const t = i / (n + 1);                 // verdeel op 1/(n+1), 2/(n+1), ...
-                const baseLat = a.lat + dLat * t, baseLng = a.lng + dLng * t;
-                const side = (startSide > 0)
-                    ? (i % 2 === 1 ? 1 : -1)           // +,-,+,-...
-                    : (i % 2 === 1 ? -1 : 1);          // -,+,-,+...
-                const cosLat = Math.cos(baseLat * Math.PI / 180) || 1;
-                pts.push({
-                    lat: baseLat + side * perpLat * offDeg,
-                    lng: baseLng + side * perpLng * offDeg / cosLat,
-                    label: 'omweg'
-                });
-            }
-            return pts;
-        }
-
-        let detourStartSide = 1;   // +1 = eerste punt omhoog; wisselt bij elke generatie
-
-        async function generateDetour() {
-            if (!startPoint || !destPoint) { alert('Zet eerst start en finish.'); return; }
-            const target = parseFloat(document.getElementById('targetKm').value);
-            if (!target || target < 1) { alert('Vul een gewenste afstand in (km).'); return; }
-            let nPts = parseInt(document.getElementById('targetPts').value);
-            if (!nPts || nPts < 1) nPts = 1;           // leeg = 1 punt
-
-            showInfo('Omweg zoeken...');
-            try {
-                // eigen via's (handmatig) blijven staan en tellen mee als basis
-                const ownVias = viaPoints.filter(v => v.kind !== 'omweg' && v.kind !== 'auto');   // v66.5: geel komt vanzelf terug
-                const base = await measureRoute([startPoint, ...ownVias, destPoint]);
-                if (target <= base.km + 5) {
-                    showInfo(`Route is al ${base.km.toFixed(1)} km — kies een grotere afstand.`);
-                    return;
-                }
-                const extra = target - base.km;
-                // begin-schatting: zijwaartse afstand. Meer punten → elk minder ver opzij.
-                let offset = (extra / 2) / Math.sqrt(nPts);
-                const startSide = detourStartSide;
-
-                // Meet de EINDafstand: slalom → verankeren op route → opnieuw meten.
-                // Zo stuurt de lus op de afstand ná correctie (die kleiner wordt door afsnijden).
-                async function measureAnchored(off) {
-                    const pts = slalomPoints(nPts, off, startSide);
-                    const seq1 = [startPoint, ...ownVias, ...pts, destPoint];
-                    const m1 = await measureRoute(seq1);
-                    const anchored = repositionUturnVias(pts, m1.hints, m1.coords);
-                    const m2 = await measureRoute([startPoint, ...ownVias, ...anchored, destPoint]);
-                    return { km: m2.km, pts: anchored };
-                }
-
-                let best = null, bestDiff = Infinity;
-                for (let i = 0; i < 6; i++) {
-                    let r;
-                    try { r = await measureAnchored(offset); }
-                    catch (e) { break; }
-                    const diff = Math.abs(r.km - target);
-                    if (diff < bestDiff) { bestDiff = diff; best = { pts: r.pts, km: r.km }; }
-                    if (diff <= 5) break;
-                    // bijsturen op de EINDafstand
-                    if (r.km < target) offset *= Math.max(1.1, (extra / Math.max(r.km - base.km, 1)));
-                    else offset *= 0.7;
-                    offset = Math.max(0.3, Math.min(offset, extra * 2));   // ruimer plafond (compenseert krimp)
-                }
-
-                if (!best) { showInfo('Omweg zoeken mislukt — probeer opnieuw.'); return; }
-
-                // SCHONE HEROPBOUW (jouw aanpak):
-                // 1. eigen via's zijn al bewaard in ownVias (met hun volgorde)
-                // 2. wis ALLE via's van de kaart → schone lei
-                viaPoints.forEach(v => { if (v.marker) map.removeLayer(v.marker); });
-                viaPoints = [];
-                // 3. zet de eigen via's terug op hun oorspronkelijke plek (paars)
-                ownVias.forEach(v => addVia(v.lat, v.lng, v.label, false, 'eigen'));
-                // 4. weef de nieuwe omweg-via's ertussen (slim invoegen op geografische plek, oranje)
-                best.pts.forEach(p => addVia(p.lat, p.lng, 'omweg', true, 'omweg'));
-                await maybeRoute();
-                // NIEUW: dood-eind-correctie via BRouter's "keer om" (TU). Als er iets gefixt is,
-                // nog één keer herberekenen zodat de route over de dode stukken heen getrokken wordt.
-                if (typeof fixDeadEndsByUturn === 'function' && fixDeadEndsByUturn()) {
-                    await maybeRoute();
-                }
-                showInfo(document.getElementById('infoBar').innerHTML + ` &nbsp;(doel ${target} km)`);
-                drawDiagnosis();
-
-                detourStartSide = -detourStartSide;
-            } catch (e) {
-                console.error('detour failed', e);
-                showInfo('Omweg zoeken mislukt — probeer opnieuw.');
-            }
-        }
-
-        // ═══ RONDRIT-GENERATOR (hergebruikt de waterdichte omrit-correctie) ═══
-        // Wisselknop Omrit ↔ Rondrit
-        let extraMode = 'omrit';
-        function toggleExtraMode() {
-            extraMode = (extraMode === 'omrit') ? 'rondrit' : 'omrit';
-            const b = document.getElementById('extraModeBtn');
-            const dRow = document.getElementById('detourRow');
-            const rRow = document.getElementById('roundtripRow');
-            if (extraMode === 'omrit') {
-                if (b) b.textContent = 'Omrit';
-                if (dRow) dRow.style.display = 'flex';
-                if (rRow) rRow.style.display = 'none';
-            } else {
-                if (b) b.textContent = 'Rondrit';
-                if (dRow) dRow.style.display = 'none';
-                if (rRow) rRow.style.display = 'flex';
-            }
-        }
 
         // Draai de route om: start ↔ finish wisselen, via's in omgekeerde volgorde, dan opnieuw laten
         // berekenen. BRouter kiest voor de teruggaande richting mogelijk andere wegen — dat is prima.
@@ -4990,162 +4769,6 @@ assign initialcost =
             if (typeof renumberVias === 'function') renumberVias();
             if (typeof maybeRoute === 'function') maybeRoute();
             if (typeof showInfo === 'function') showInfo('Route omgedraaid — nieuwe route berekenen…');
-        }
-        // Richting-wisselknop: Lokaal → Noord → Oost → Zuid → West → ...
-        const ROUND_DIRS = ['Lokaal', 'Noord', 'Oost', 'Zuid', 'West'];
-        let roundDirIdx = 0;
-        function cycleRoundDir() {
-            roundDirIdx = (roundDirIdx + 1) % ROUND_DIRS.length;
-            const b = document.getElementById('roundDirBtn');
-            if (b) b.textContent = ROUND_DIRS[roundDirIdx];
-        }
-
-        // De huidige random "vorm" van de rondrit (hoeken + straal-factoren). Wordt één keer per
-        // generatie gezet (newRoundShape) zodat de bijstuur-lus alleen de GROOTTE schaalt, niet de vorm.
-        let roundShape = null;
-        function newRoundShape(dir) {
-            const n = 4 + Math.floor(Math.random() * 4);   // 4..7 punten
-            const baseDeg = { Noord: 0, Oost: 90, Zuid: 180, West: 270, Lokaal: 0 }[dir] || 0;
-            // Lokaal = punten rond de hele cirkel (360°). Richting = binnen een taartpunt die kant op (~150° breed).
-            const sector = (dir === 'Lokaal') ? 360 : 150;
-            const startDeg = (dir === 'Lokaal') ? 0 : baseDeg - sector / 2;
-            const pts = [];
-            for (let i = 0; i < n; i++) {
-                // hoek netjes oplopend (met de klok mee → kruist niet), met kleine random jitter
-                const frac = (i + (Math.random() * 0.5 - 0.25)) / n;     // wat speling op de verdeling
-                const deg = startDeg + sector * frac;
-                // WILD wiebelen: straal 70%..140% van de basis (ondergrens = minimum-afstand,
-                // zo komt geen punt te dicht bij start/finish → geen korte doorsteek)
-                const radFactor = 0.7 + Math.random() * 0.7;
-                pts.push({ deg, radFactor });
-            }
-            roundShape = { dir, pts };
-            return roundShape;
-        }
-
-        // Bereken de ruit-punten uit de huidige random vorm × de schaal (lengteKm).
-        // De ENIGE nieuwe meetkunde; de rest (meten/corrigeren/bijsturen) = de waterdichte omrit-machinerie.
-        function roundtripPoints(here, dir, lengteKm, breedteKm) {
-            const kmToLat = 1 / 111;
-            const cosLat = Math.cos(here.lat * Math.PI / 180) || 1;
-            const kmToLng = 1 / (111 * cosLat);
-            const pt = (rKm, deg) => {
-                const rad = deg * Math.PI / 180;
-                return {
-                    lat: here.lat + (rKm * Math.cos(rad)) * kmToLat,
-                    lng: here.lng + (rKm * Math.sin(rad)) * kmToLng,
-                    label: 'omweg'
-                };
-            };
-            // geen vorm gezet (of andere richting) → maak er een
-            if (!roundShape || roundShape.dir !== dir) newRoundShape(dir);
-            // elk vorm-punt → echt punt op (schaal × wiebel-factor) onder zijn hoek.
-            // HARDE MINIMUM-AFSTAND: geen punt dichter dan 70% van de basisstraal bij de start.
-            // Punten mogen wild naar buiten (tot 140%), maar nooit zó dichtbij dat de router een
-            // korte doorsteek start→finish kan pakken i.p.v. de lus.
-            const minFactor = 0.7;
-            return roundShape.pts.map(p => {
-                const f = Math.max(minFactor, p.radFactor);   // til te-dichtbije punten op tot het minimum
-                return pt(lengteKm * f, p.deg);
-            });
-        }
-
-        // Haal verse GPS op als belofte (voor "ter plekke" rondrit). Pint meteen de locatie.
-        function getFreshGps() {
-            return new Promise((resolve, reject) => {
-                if (!navigator.geolocation) { reject('Geen GPS'); return; }
-                navigator.geolocation.getCurrentPosition(
-                    pos => {
-                        const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-                        lastGps = p;   // onthoud als laatste positie
-                        resolve(p);
-                    },
-                    () => reject('Locatie ophalen mislukt'),
-                    { enableHighAccuracy: true, timeout: 10000 }
-                );
-            });
-        }
-
-        async function generateRoundtrip() {
-            const target = parseFloat(document.getElementById('roundKm').value);
-            if (!target || target < 1) { alert('Vul een gewenste afstand in (km).'); return; }
-            const dir = ROUND_DIRS[roundDirIdx];
-            newRoundShape(dir);   // elke druk = nieuwe random vorm (4-7 punten, wild wiebelend)
-
-            // Rondrit maak je TER PLEKKE: altijd verse GPS ophalen + pinnen op je huidige locatie.
-            showInfo('Locatie ophalen...');
-            let here;
-            try { here = await getFreshGps(); }
-            catch (e) { showInfo('Geen GPS — zet locatie aan en probeer opnieuw.'); return; }
-            setStart(here.lat, here.lng, 'Start rondrit', true);   // pin op huidige plek
-
-            // finish een klein stukje van start, RICHTING het laatste ruit-punt, zodat de lus daar
-            // netjes sluit (een vaste noord-finish botst met zuid/oost/west). ~450m verschoven.
-            const probePts = roundtripPoints(here, dir, 10, 6);
-            const lastP = probePts[probePts.length - 1];
-            const fLat = lastP.lat - here.lat, fLng = lastP.lng - here.lng;
-            const fLen = Math.sqrt(fLat * fLat + fLng * fLng) || 1e-9;
-            const offDeg = 0.004;   // ~450m
-            setDest(here.lat + (fLat / fLen) * offDeg, here.lng + (fLng / fLen) * offDeg, 'Einde rondrit', true);
-
-            showInfo(`Rondrit zoeken (${dir})...`);
-            try {
-                // begin-schatting puntafstand uit doel-km (rechte-lijn benadering)
-                let lengte = (dir === 'Lokaal') ? target / 6 : target / 4;
-                let breedte = lengte * 0.6;   // nette ruit
-
-                // zelfde meet→anchor→bijstuur als de waterdichte omrit-generator
-                async function measureAnchored(L, B) {
-                    const pts = roundtripPoints(here, dir, L, B);
-                    const seq1 = [startPoint, ...pts, destPoint];
-                    const m1 = await measureRoute(seq1);
-                    const anchored = repositionUturnVias(pts, m1.hints, m1.coords);
-                    const m2 = await measureRoute([startPoint, ...anchored, destPoint]);
-                    return { km: m2.km, pts: anchored };
-                }
-
-                let best = null, bestDiff = Infinity;
-                for (let i = 0; i < 6; i++) {
-                    let r;
-                    try { r = await measureAnchored(lengte, breedte); }
-                    catch (e) { break; }
-                    const diff = Math.abs(r.km - target);
-                    if (diff < bestDiff) { bestDiff = diff; best = { pts: r.pts, km: r.km }; }
-                    if (diff <= 5) break;
-                    if (r.km < target) { lengte *= Math.max(1.1, target / Math.max(r.km, 1)); }
-                    else { lengte *= 0.75; }
-                    breedte = lengte * 0.6;
-                }
-
-                if (!best) { showInfo('Rondrit mislukt, pas de km aan of kies een andere richting.'); return; }
-
-                // schone heropbouw: punten als ECHTE via's in vaste volgorde (slim=false)
-                viaPoints.forEach(v => { if (v.marker) map.removeLayer(v.marker); });
-                viaPoints = [];
-                best.pts.forEach(p => addVia(p.lat, p.lng, 'rondrit', false, 'omweg'));
-                await maybeRoute();
-                if (typeof fixDeadEndsByUturn === 'function' && fixDeadEndsByUturn()) {
-                    await maybeRoute();
-                }
-                showInfo(document.getElementById('infoBar').innerHTML + ` &nbsp;(rondrit ${dir}, doel ${target} km)`);
-                if (typeof drawDiagnosis === 'function') drawDiagnosis();
-            } catch (e) {
-                console.error('roundtrip failed', e);
-                showInfo('Rondrit mislukt, pas de km aan of kies een andere richting.');
-            }
-        }
-
-        // teken een route uit een BRouter geojson-antwoord (zelfde stijl als de planner-route)
-        function drawRouteFromGeojson(data) {
-            try {
-                const coords = data.features[0].geometry.coordinates;   // [lng,lat,...]
-                const latlngs = coords.map(c => [c[1], c[0]]);
-                if (window._roundLayer) { map.removeLayer(window._roundLayer); }
-                window._roundLayer = L.polyline(latlngs, { color: '#FF9800', weight: 6, opacity: 0.9 }).addTo(map);
-                map.fitBounds(window._roundLayer.getBounds(), { padding: [40, 40] });
-                // bewaar als actieve route zodat GO/opslaan werkt (zelfde variabele als de planner gebruikt)
-                if (typeof activeRoute !== 'undefined') activeRoute = latlngs;
-            } catch (e) { console.error('draw roundtrip failed', e); }
         }
         function routeKmFromGeojson(data) {
             try {
@@ -8150,7 +7773,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "67.9";
+        const APP_VERSION = "68.0";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -11914,6 +11537,7 @@ assign initialcost =
                 try { setMode(home.profile); } catch (e) {}
             }
             // 2b) snel/rustig/neutraal-voorkeur terugzetten (anders kiest BRouter een andere route!)
+            if (home.pref === 'neutraal') home.pref = 'car-fast';   // v68.0: Neutraal bestaat niet meer → Snel
             if (home.pref) {
                 selectedProfile = home.pref;
                 try {
@@ -12073,7 +11697,7 @@ assign initialcost =
         // stem en pijlen aan) ═══ Een route die je zelf in Plan maakte en opsloeg, onthoudt zijn Mode al (loadRouteIntoPlanner).
         // Opnieuw rekenen gebeurt alleen als jij een Mode kiest — nooit vanzelf (BRouter niet dubbel belasten).
         const GPX_MODES = [['road', 'Road', '#546E7A'], ['offroad', 'Offroad', '#9C27B0'], ['bike', 'Bike', '#2196F3'],
-                           ['racebike', 'Race bike', '#FF9800'], ['walk', 'Walk', '#4CAF50']];
+                           ['walk', 'Walk', '#4CAF50']];   // v68.0: Race bike weg (racefiets-GPX → Bike)
         const GPX_VER_M = 40;          // v65.2: verder dan dit van elkaar = een plek waar de route afwijkt (keuze Sjoerd: ±40 m)
         let gpxBezig = false;          // opnieuw aan het rekenen na "Andere Mode?": de route blijft in beeld
         let gpxKeuzeRaw = null;        // de punten die op de Mode-keuze wachten
@@ -12091,7 +11715,7 @@ assign initialcost =
             const REGELS = [
                 ['offroad', w('off[\\s_-]?road\\w*|enduro\\w*|motocross|motorcross|cross ?motor\\w*|crosser\\w*|dirt[\\s_-]?bik\\w*|dirt|tet|trans[\\s_-]?euro[\\s_-]?trail|mtb|mountain[\\s_-]?bik\\w*|onverhard\\w*|unpaved')],
                 ['walk', w('walk\\w*|hik\\w*|wandel\\w*|wander\\w*|lopen|running|run|trail[\\s_-]?run\\w*|hardlo\\w*|nordic|randonn\\w*|trekking[\\s_-]?te[\\s_-]?voet')],
-                ['racebike', w('road[\\s_-]?bik\\w*|road[\\s_-]?cycl\\w*|racefiets\\w*|wielren\\w*|rennrad\\w*')],
+                ['bike', w('road[\\s_-]?bik\\w*|road[\\s_-]?cycl\\w*|racefiets\\w*|wielren\\w*|rennrad\\w*')],
                 ['bike', w('cycling|bicycl\\w*|biking|fiets\\w*|e[\\s_-]?bike\\w*|fahrrad\\w*|radtour\\w*|velo|vélo')],
                 ['road', w('motorcycl\\w*|motorbik\\w*|motorfiets\\w*|motorrad\\w*|motortocht\\w*|motorroute\\w*|motor|moto|calimoto|kurviger|myroute\\w*|rever|scenic|driving|car|auto')]
             ];
