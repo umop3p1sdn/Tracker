@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.8 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v67.9 © Umop3p1sdn</div>
 
             </div>
 
@@ -1972,7 +1972,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.8 © Umop3p1sdn
+                HO-ME v67.9 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2315,7 +2315,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v67.8 © Umop3p1sdn
+                HO-ME v67.9 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -3198,8 +3198,10 @@ assign initialcost =
             return null;
         }
         function valhallaUrl(seq) {
+            // eigen/lock-via: stuk-grens, niet keren (break_through). v67.9: omweg/rondrit-, gele en meetpunten (de
+            // omweg-generator meet met losse punten zonder soort) mogen keren (break, zoals bij BRouter) — die liggen soms in een doodlopend stuk; de keer-correctie leunt daarop.
             const locs = seq.map((p, i) => ({ lat: +p.lat.toFixed(6), lon: +p.lng.toFixed(6),
-                type: (i === 0 || i === seq.length - 1) ? 'break' : 'break_through' }));   // via: stuk-grens, niet keren
+                type: (i === 0 || i === seq.length - 1 || !(p.kind === 'eigen' || p.kind === 'lock')) ? 'break' : 'break_through' }));
             const hw = valhallaSnelweg();
             const mc = { use_highways: hw == null ? 1 : hw, use_tolls: avoidToll ? 0 : 0.5, use_ferry: avoidFerry ? 0 : 0.5 };
             const req = { locations: locs, costing: 'motorcycle', costing_options: { motorcycle: mc },
@@ -3229,7 +3231,7 @@ assign initialcost =
         function valhallaNaarBrouter(v) {
             const legs = v && v.trip && v.trip.legs;
             if (!legs || !legs.length) throw brFout('leeg', 'leeg antwoord');
-            const coords = [], hints = [], stukInfo = [];
+            const coords = [], hints = [], stukInfo = [], naden = [];
             const msgs = [['Longitude', 'Latitude', 'Elevation', 'Distance', 'CostPerKm', 'ElevCost', 'TurnCost', 'NodeCost',
                            'InitialCost', 'WayTags', 'NodeTags', 'Time', 'Energy']];
             let len = 0, tijd = 0;
@@ -3238,6 +3240,7 @@ assign initialcost =
                 if (c.length < 2) throw brFout('leeg', 'leeg stuk ' + (k + 1));
                 const basis = k === 0 ? 0 : coords.length - 1;       // c[0] = laatste punt van het vorige stuk
                 for (let i = (k === 0 ? 0 : 1); i < c.length; i++) coords.push(c[i]);
+                if (k > 0) naden.push(basis);
                 const lenM = Math.round(((leg.summary && leg.summary.length) || 0) * 1000), tS = Math.round((leg.summary && leg.summary.time) || 0);
                 stukInfo.push([basis, lenM, tS]);
                 len += lenM; tijd += tS;
@@ -3254,6 +3257,9 @@ assign initialcost =
                                String(Math.round((m.length || 0) * 1000)), '0', '0', '0', '0', '0', tags.join(' '), '', String(Math.round(m.time || 0)), '0']);
                 });
             });
+            // v67.9: afslag OP een via-punt — Valhalla geeft daar alleen "bestemming/vertrek", geen afslag (gemeten).
+            // Zelfde aanpak als brouterPlak: de bocht op de naad meten (≥ 45°, keren bij > 165°).
+            naden.forEach(n => { if (!hints.some(h => h[0] === n)) { const h = brKnipHint(coords, n); if (h) hints.push(h); } });
             hints.sort((a, b) => a[0] - b[0]);
             const props = { creator: 'valhalla', name: 'valhalla', 'track-length': String(len), 'total-time': String(tijd),
                 voicehints: hints, messages: msgs, stukken: legs.length, stukInfo, bron: 'valhalla' };
@@ -4604,8 +4610,14 @@ assign initialcost =
 
         // Meet de routeafstand (km) langs gegeven punten via BRouter. Geeft null bij fout.
         async function measureRoute(points) {
+            // v67.9: Snel/Rustig meten via Valhalla (zelfde router als de route die je ziet — Lock legt dus DIE bochten
+            // vast; lange stukken lukken). Lukt het niet → BRouter zoals vroeger.
+            let data = null;
+            if (typeof valhallaSnelweg === 'function' && valhallaSnelweg() !== null) {
+                try { data = await valhallaFetch(points); } catch (e) { data = null; }
+            }
             const lonlats = points.map(p => `${p.lng},${p.lat}`).join('|');
-            const data = await brouterFetch(lonlats);
+            if (!data) data = await brouterFetch(lonlats);
             const feat = data.features[0];
             const km = feat.properties['track-length'] / 1000;
             const hints = feat.properties.voicehints || [];
@@ -8138,7 +8150,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "67.8";
+        const APP_VERSION = "67.9";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
