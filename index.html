@@ -1411,7 +1411,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v68.1 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v68.2 © Umop3p1sdn</div>
 
             </div>
 
@@ -1958,12 +1958,13 @@
                 <li><strong>Service:</strong> 🅿️ Parkeren = alleen wat je onderweg zoekt — parkeergarages, P+R, grote of benoemde openbare parkeerterreinen en motorparkeren; geen privé-, klanten- of stoepvakken (in NL staan er alleen al 236.120 in OpenStreetMap). Bij elke plek staat wat het is, hoeveel plekken en betaald/gratis als dat bekend is. 🏦 Bank/pin = banken én pinautomaten. 🏥 Een ziekenhuis met spoedeisende hulp heet "Ziekenhuis · spoed". 🔧 Garage = autowerkplaats, motorzaak/-werkplaats en banden. 🚉 Station = alleen de trein (geen metro of tram). Niets privé. Zolang de lijsten op je site deze soorten nog niet hebben, zoekt hij ze live.</li>
                 <li>Op de kaart verschijnen iconen per soort. Je pant zelf over de kaart om in de buurt te kijken.</li>
                 <li>Linksboven de lijst. Met een route: alles langs de <strong>hele route</strong> (1 km aan elke kant), in de volgorde waarin je het tegenkomt — <strong>links hoe ver langs de route</strong> (oranje: vanaf jou, of vanaf de start als je niet op de route staat), daarnaast de <strong>afstand tot de route</strong> (cyaan) en de naam. Zoekgebied Lokaal: alles binnen 10 km, dichtstbij eerst. Klik = centreer op de kaart.</li>
+                <li><strong>km-vakjes</strong> (v68.2) in de kop van de lijst, bij <em>vanaf jou</em> en <em>↤ van route</em>: vul alleen <strong>van route</strong> in (bv. 3) → alles tot 3 km naar elke kant van je hele route. Vul <strong>vanaf jou</strong> in (bv. 10) → hij zoekt rond het punt 10 km verderop op je route, <em>van route</em> km naar elke kant (leeg = 2 km) — "over 10 km een camping". Is daar niets, dan zie je de 4 dichtstbij dat punt (tot 15 km). Grenzen: van route max 10 km, vanaf jou max de lengte van je route. Enter of ernaast tikken = opnieuw zoeken; vakjes leeg = zoals altijd.</li>
                 <li>Tik op een icoon → naam, details en openingstijden + <strong>Slim toevoegen aan route</strong>. De plek wordt dan een tussenpunt; de overige iconen verdwijnen.</li>
             </ul>
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v68.1 © Umop3p1sdn
+                HO-ME v68.2 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2293,12 +2294,13 @@
                 <li><strong>Service:</strong> 🅿️ Parking = only what you look for on the road — parking garages, P+R, large or named public car parks and motorcycle parking; no private, customer or on-street spaces (the Netherlands alone has 236,120 in OpenStreetMap). Each place shows what it is, how many spaces and paid/free when known. 🏦 Bank/ATM = banks and cash machines. 🏥 A hospital with an emergency department says "Ziekenhuis · spoed". 🔧 Garage = car repair, motorcycle shop/workshop and tyres. 🚉 Station = trains only (no metro or tram). Nothing private. As long as the lists on your site don't have these types yet, it searches them live.</li>
                 <li>Icons per type appear on the map. You pan the map yourself to look nearby.</li>
                 <li>Top left the list. With a route: everything along the <strong>whole route</strong> (1 km either side), in the order you will pass it — <strong>left how far along the route</strong> (orange: from you, or from the start if you are not on the route), next to it the <strong>distance to the route</strong> (cyan) and the name. Zoekgebied Lokaal (local): everything within 10 km, nearest first. Click = centre on the map.</li>
+                <li><strong>km boxes</strong> (v68.2) in the list header, at <em>vanaf jou</em> (from you) and <em>↤ van route</em> (from route): fill in only <strong>from route</strong> (e.g. 3) → everything up to 3 km either side of your whole route. Fill in <strong>from you</strong> (e.g. 10) → it searches around the point 10 km ahead on your route, <em>from route</em> km either side (empty = 2 km) — "a campsite in 10 km". Nothing there? Then you see the 4 nearest to that point (up to 15 km). Limits: from route max 10 km, from you max your route length. Enter or tapping beside it = search again; empty boxes = as always.</li>
                 <li>Tap an icon → name, details and opening hours + <strong>Smart add to route</strong>. The place becomes a via point; the other icons disappear.</li>
             </ul>
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v68.1 © Umop3p1sdn
+                HO-ME v68.2 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -5800,12 +5802,13 @@ assign initialcost =
         function poiOnthoudPlek() { const p = poiOrigin() || (map && map.getCenter ? map.getCenter() : null); return p ? { lat: p.lat, lng: p.lng } : null; }
         function poiOnthoudGeldig(o) {
             if (!o || o.scope !== poiScope) return false;
+            if (o.scope === 'route' && o.vak !== poiVakSleutel()) return false;   // v68.2: andere km-vakjes = andere lijst
             if (o.scope === 'route' && o.route !== poiRouteNu()) return false;
             const nu = poiOnthoudPlek();
             return !!(nu && o.pos && distM4(nu.lat, nu.lng, o.pos.lat, o.pos.lng) <= POI_ONTHOUD_M);
         }
         function poiOnthoudZet(term, els, tag, corridorPts, opt) {
-            poiOnthoud.set(term, { els, tag, corridorPts, opt: opt || null, scope: poiScope, pos: poiOnthoudPlek(), route: poiRouteNu(), t: Date.now() });
+            poiOnthoud.set(term, { els, tag, corridorPts, opt: opt || null, scope: poiScope, pos: poiOnthoudPlek(), route: poiRouteNu(), t: Date.now(), vak: poiVakSleutel() });
             poiKnoppenTel();
         }
         // Het aantal achter de knop ("· 12") = deze lijst staat klaar. Ander zoekgebied, andere route of ver weg: weg.
@@ -7007,6 +7010,43 @@ assign initialcost =
         const POI_STROOK_M = 1000;      // 1 km aan elke kant van de route
         const POI_OP_ROUTE_M = 1000;    // dichter bij de route = je staat erop (dan vanaf jou)
         const POI_LIVE_M = 30000;       // live (niet op je telefoon): alleen de eerste 30 km
+        // ─── v68.2 KM-VAKJES IN DE POI-LIJST (Sjoerd: "op beide plekken een waarde invoeren in km, zodat hij in die regio gaat
+        // zoeken" — "Je maakt een rit maar wilt over X km een camping") ───
+        // In de kop van de lijst (Zoekgebied Route) staan twee vakjes: "vanaf jou" en "↤ van route".
+        //  - alleen van route (bv. 3): alles tot 3 km naar elke kant van de hele route (i.p.v. 1 km);
+        //  - vanaf jou (bv. 10): rond het punt 10 km verderop op de route, van route km naar elke kant (leeg = 2 km);
+        //    niets daar → de 4 dichtstbij dat punt ("Vul dan 4× meest dichtstbijzijnde in").
+        // Grenzen (geen gekke dingen, keuze Sjoerd): van route max 10 km, vanaf jou max de lengte van de route. Eerst je telefoon;
+        // live alleen dat ene gebied (een cirkel) of, zoals altijd, de eerste 30 km langs de route. Lege vakjes = zoals vroeger.
+        const POI_VAK_ROUTE_MAX_KM = 10, POI_VAK_ROUTE_STD_KM = 2, POI_VAK_DICHTST_M = 15000, POI_VAK_DICHTST_N = 4;
+        const poiVak = { jouKm: null, routeKm: null };
+        let poiLaatsteTerm = '';
+        function poiVakSleutel() { return (poiVak.jouKm == null ? '' : poiVak.jouKm) + '|' + (poiVak.routeKm == null ? '' : poiVak.routeKm); }
+        function poiVakStrookM() { return poiVak.routeKm != null ? poiVak.routeKm * 1000 : POI_STROOK_M; }
+        // vakjes in de kop gewijzigd (Enter of ernaast tikken) → opnieuw zoeken met dezelfde knop
+        function poiVakZet() {
+            const lees = id => { const el = document.getElementById(id); const v = el ? parseFloat(String(el.value).replace(',', '.')) : NaN; return isFinite(v) && v > 0 ? v : null; };
+            let jou = lees('poiJouKm'), rt = lees('poiRouteKm');
+            if (rt != null) rt = Math.min(POI_VAK_ROUTE_MAX_KM, Math.max(0.1, rt));
+            const rc = lastRouteCoords;
+            if (jou != null && rc && rc.length > 1) {
+                let tot = 0; for (let i = 1; i < rc.length; i++) tot += distM4(rc[i - 1][1], rc[i - 1][0], rc[i][1], rc[i][0]);
+                jou = Math.min(jou, Math.round(tot / 100) / 10);
+            }
+            if (jou === poiVak.jouKm && rt === poiVak.routeKm) return;
+            poiVak.jouKm = jou; poiVak.routeKm = rt;
+            if (poiLaatsteTerm) searchPOI(poiLaatsteTerm);
+        }
+        // Het punt 'm' meter langs de lijn pts ([[lng, lat], …]); voorbij het eind = het eind.
+        function poiPuntLangs(pts, m) {
+            let acc = 0;
+            for (let i = 1; i < pts.length; i++) {
+                const s = distM4(pts[i - 1][1], pts[i - 1][0], pts[i][1], pts[i][0]);
+                if (acc + s >= m && s > 0) { const t = (m - acc) / s; return { lat: pts[i - 1][1] + t * (pts[i][1] - pts[i - 1][1]), lng: pts[i - 1][0] + t * (pts[i][0] - pts[i - 1][0]) }; }
+                acc += s;
+            }
+            const l = pts[pts.length - 1]; return { lat: l[1], lng: l[0] };
+        }
         // De soort(en) van een zoekvraag en in welke lagen die staan. null = (een deel) staat niet op je telefoon (parkeren,
         // een naam die je intypt) → live. v63.92: mag over lagen verdeeld zijn ("eten" = restaurant (basis) + snack, café,
         // bakker (rest) + kroeg, foodcourt (extra)).
@@ -7032,11 +7072,12 @@ assign initialcost =
         // Lokaal: zoeken in de voorraad rond je — binnen 10 km, dichtstbij eerst, hoogstens 80 (net als live). null = kan niet
         // (soort niet bewaard of een vak ontbreekt) → dan live, zoals altijd. Een lege lijst = daar is echt niets.
         // v63.97: wat ontbreekt eerst van je site (poiSiteZorg) — live alleen nog buiten de POI-landen of zonder bereik.
-        async function poiUitVoorraad(tag, extra, c, zoek) {
+        async function poiUitVoorraad(tag, extra, c, zoek, straalM, max) {
+            straalM = straalM || 10000; max = max || 80;   // v68.2: ook een ander gebied (km-vakjes)
             if (typeof indexedDB === 'undefined' || !tag || !c) return null;
             const sl = await poiSoortLagenBij(tag, extra);
             if (!sl) return null;
-            const dLat = 10000 / 111000, dLng = 10000 / (111000 * Math.cos(c.lat * Math.PI / 180)), vakken = [];
+            const dLat = straalM / 111000, dLng = straalM / (111000 * Math.cos(c.lat * Math.PI / 180)), vakken = [];
             for (let a = Math.floor((c.lat - dLat) / POI_VAK); a <= Math.floor((c.lat + dLat) / POI_VAK); a++)
                 for (let b = Math.floor((c.lng - dLng) / POI_VAK); b <= Math.floor((c.lng + dLng) / POI_VAK); b++) vakken.push(a + '_' + b);
             const meta = await poiMeta();
@@ -7049,8 +7090,8 @@ assign initialcost =
                 if (!p) return null;
                 for (const r of p) if (!gezien.has(r[0]) && sl.past(r[3])) { gezien.add(r[0]); kand.push(r); }
             }
-            return kand.map(r => ({ r, d: distM4(c.lat, c.lng, r[1], r[2]) })).filter(x => x.d <= 10000).sort((a, b) => a.d - b.d).slice(0, 80)
-                .map(x => ({ lat: x.r[1], lng: x.r[2], tags: Object.assign({}, x.r[3]) }));
+            return kand.map(r => ({ r, d: distM4(c.lat, c.lng, r[1], r[2]) })).filter(x => x.d <= straalM).sort((a, b) => a.d - b.d).slice(0, max)
+                .map(x => ({ lat: x.r[1], lng: x.r[2], tags: Object.assign({}, x.r[3]), _id: x.r[0] }));
         }
         // Afstand tot een (lange) lijn, snel genoeg voor duizenden plekken langs honderden km: een rooster van ±2 km met per
         // hokje de stukjes lijn die erbij in de buurt komen (vroeger: elke plek tegen élk routepunt). pts = [[lng, lat], …].
@@ -7119,17 +7160,18 @@ assign initialcost =
         // v63.97: wat ontbreekt eerst van je site (poiSiteZorg). Van wat dan nog ontbreekt ook waarom, in km [totaal, ná de
         // eerste 30 km]: netKm = op je site maar het lukte niet (geen bereik), buitenKm = buiten de POI-landen; de rest = de app
         // weet (nog) niet wat er op je site staat.
-        async function poiLangsRoute(tag, extra, pts, eerste, zoek) {
+        async function poiLangsRoute(tag, extra, pts, eerste, zoek, strookM) {
+            strookM = strookM || POI_STROOK_M;   // v68.2: breedte uit het vakje "van route"
             if (typeof indexedDB === 'undefined' || !tag || !pts.length) return null;
             const sl = await poiSoortLagenBij(tag, extra);
             if (!sl) return null;
-            const marge = POI_STROOK_M + 50;
+            const marge = strookM + 50;
             const vakken = poiVakkenLangs(pts, marge);
             const meta = await poiMeta();
             const z = await poiSiteZorg(vakken, sl.sleutels, zoek);
             if (zoek && zoek.vervallen) return null;
             const mist = new Set(vakken.filter(k => sl.sleutels(k).some(sk => !meta.has(sk))));
-            const maat = poiLijnMaat(pts, 2 * POI_STROOK_M);   // 2 km: ook voor live-plekken (gezocht rond een uitgedunde lijn)
+            const maat = poiLijnMaat(pts, strookM === POI_STROOK_M ? 2 * POI_STROOK_M : strookM + 500);   // 2 km: ook voor live-plekken (gezocht rond een uitgedunde lijn)
             const gezien = new Set(), els = [];
             for (const k of vakken) {
                 if (mist.has(k)) continue;
@@ -7139,7 +7181,7 @@ assign initialcost =
                     for (const r of p) {
                         if (gezien.has(r[0]) || !sl.past(r[3])) continue;
                         const m = maat.maat(r[1], r[2]);
-                        if (!m || m.d > POI_STROOK_M) continue;
+                        if (!m || m.d > strookM) continue;
                         gezien.add(r[0]);
                         els.push({ lat: r[1], lng: r[2], tags: Object.assign({}, r[3]), _id: r[0], _dRoute: m.d, _along: m.a });
                     }
@@ -7170,7 +7212,8 @@ assign initialcost =
         async function searchPOI(term) {
             term = (term || '').trim().toLowerCase();
             if (!term) { alert('Typ een zoekterm of kies een knop.'); return; }
-            if (poiZoek && poiZoek.term === term) { poiZoekTeller(); return; }   // v63.84: zoekt al → geen tweede vraag
+            poiLaatsteTerm = term;   // v68.2: km-vakjes gewijzigd → zelfde knop opnieuw
+            if (poiZoek && poiZoek.term === term && poiZoek.vak === poiVakSleutel()) { poiZoekTeller(); return; }   // v63.84: zoekt al → geen tweede vraag
             poiZoekStop();                                                     // andere zoekterm → de oude vervalt
             wipePoiMarkers();   // alleen oude resultaten weg, clean beeld blijft aan
             showInfo('POI zoeken…');
@@ -7195,7 +7238,10 @@ assign initialcost =
             const extraFilter = (term === 'eten' || term === 'koffie') ? '["shop"="bakery"]' : null;
 
             // v63.95: Zoekgebied Route (en er is een route) → de hele route, zie poiZoekRoute
-            if (poiScope === 'route' && lastRouteCoords && lastRouteCoords.length) return poiZoekRoute(term, tag, filter, extraFilter);
+            if (poiScope === 'route' && lastRouteCoords && lastRouteCoords.length) {
+                if (poiVak.jouKm != null) return poiZoekGebied(term, tag, filter, extraFilter);   // v68.2: rond een punt verderop
+                return poiZoekRoute(term, tag, filter, extraFilter);
+            }
 
             // Lokaal (of geen route): cirkel rond je positie/kaartmidden — diameter 20 km = 10 km straal.
             const c = poiOrigin() || map.getCenter();   // vertrekpunt = master-positie (ook bij de volger)
@@ -7285,17 +7331,17 @@ assign initialcost =
             // de lijn. Punten uitgedund tot ±50 (anders wordt de vraag te lang).
             const step = Math.max(1, Math.floor(eerste.length / 50)), poly = [];
             for (let i = 0; i < eerste.length; i += step) poly.push(`${eerste[i][1]},${eerste[i][0]}`);
-            const ps = poly.join(','), R = POI_STROOK_M;
+            const strookM = poiVakStrookM(), ps = poly.join(','), R = strookM;   // v68.2: breedte uit het vakje
             let around = poiLiveDelen(tag, filter).map(d => `${d}(around:${R},${ps});`).join('');   // v64.8: service = met selectie
             if (extraFilter) around += `node${extraFilter}(around:${R},${ps});way${extraFilter}(around:${R},${ps});`;
             const q = `[out:json][timeout:25];(${around});out center 80;`;
-            const zoek = poiZoek = { term, start: Date.now(), vervallen: false, ctrl: null, fase: 'vraag', server: 0, rustTot: 0 };
+            const zoek = poiZoek = { term, start: Date.now(), vervallen: false, ctrl: null, fase: 'vraag', server: 0, rustTot: 0, vak: poiVakSleutel() };
             poiZoekTeller();
             let tel = null;
-            try { tel = await poiLangsRoute(tag, extraFilter ? 'shop=bakery' : null, pts, eerste, zoek); }
+            try { tel = await poiLangsRoute(tag, extraFilter ? 'shop=bakery' : null, pts, eerste, zoek, strookM); }
             catch (e) { console.warn('POI langs de route', e); }
             if (zoek.vervallen) return;
-            const opt = { vanJou: st.opRoute, noot: '' };
+            const opt = { vanJou: st.opRoute, noot: '', lijstM: strookM === POI_STROOK_M ? 2000 : strookM };
             // v63.97: waarom een stuk ontbreekt (na = alleen ná de eerste 30 km — die zijn dan live gezocht)
             const nietOp = na => {
                 const d = na ? 1 : 0, uit = [], net = tel.netKm[d], buiten = tel.buitenKm[d];
@@ -7308,7 +7354,10 @@ assign initialcost =
             if (tel && !tel.mistEerste) {
                 poiZoek = null; poiZoekTeller();
                 opt.noot = nietOp(false);
-                if (!tel.els.length) { poiMelding(`Geen "${term}" langs je route.` + (opt.noot ? ' ' + opt.noot : ''), '#FF9800', opt.noot ? 7000 : undefined); return; }
+                if (!tel.els.length) {
+                    if (poiVak.routeKm != null) { opt.leeg = `Geen "${term}" binnen ${poiVak.routeKm} km van je route.`; drawPOI([], term, tag, pts, opt); return; }   // v68.2: vakjes blijven bereikbaar
+                    poiMelding(`Geen "${term}" langs je route.` + (opt.noot ? ' ' + opt.noot : ''), '#FF9800', opt.noot ? 7000 : undefined); return;
+                }
                 drawPOI(tel.els, term, tag, pts, opt);
                 poiOnthoudZet(term, tel.els, tag, pts, opt);
                 showInfo(`${tel.els.length} gevonden langs je route — van je telefoon, tik een icoon voor info.`);
@@ -7341,7 +7390,7 @@ assign initialcost =
                 return;
             }
             try {
-                const maat = tel ? tel.maat : poiLijnMaat(pts, 2 * POI_STROOK_M);
+                const maat = tel ? tel.maat : poiLijnMaat(pts, strookM === POI_STROOK_M ? 2 * POI_STROOK_M : strookM + 500);
                 const ids = new Set(vanTel.map(e => e._id)), els = vanTel.slice();
                 for (const e of poiLiveEls(uit.data)) {
                     if (ids.has(e._id) || (poiIsDienst(tag) && !poiDienstPast(e.tags))) continue;   // v64.8: zelfde selectie als de lijsten
@@ -7352,13 +7401,69 @@ assign initialcost =
                 }
                 els.sort((a, b) => a._along - b._along);
                 opt.noot = tel ? nietOp(true) : 'Live gezocht: de eerste 30 km van je route.';
-                if (!els.length) { poiMelding(tel ? `Geen "${term}" langs je route.` + (opt.noot ? ' ' + opt.noot : '') : `Geen "${term}" langs je route (30 km vooruit).`, '#FF9800', opt.noot && tel ? 7000 : undefined); return; }
+                if (!els.length) {
+                    if (poiVak.routeKm != null) { opt.leeg = `Geen "${term}" binnen ${poiVak.routeKm} km van je route.`; drawPOI([], term, tag || 'name', pts, opt); return; }
+                    poiMelding(tel ? `Geen "${term}" langs je route.` + (opt.noot ? ' ' + opt.noot : '') : `Geen "${term}" langs je route (30 km vooruit).`, '#FF9800', opt.noot && tel ? 7000 : undefined); return;
+                }
                 drawPOI(els, term, tag || 'name', pts, opt);
                 poiOnthoudZet(term, els, tag || 'name', pts, opt);
             } catch (e) {
                 console.error('POI search failed', e);
                 poiMelding('POI zoeken mislukt — probeer opnieuw.', '#FF9800');
             }
+        }
+
+        // v68.2: "vanaf jou" ingevuld → rond het punt X km verderop op je route, "van route" km naar elke kant (leeg = 2 km).
+        // Eerst je telefoon; staat het er niet op, dan live alleen die cirkel. Niets → de 4 dichtstbij dat punt (tot 15 km).
+        async function poiZoekGebied(term, tag, filter, extraFilter) {
+            const rc = lastRouteCoords, st = poiRouteStart(rc, poiOrigin());
+            const pts = rc.slice(st.i);
+            if (pts.length === 1) pts.push(pts[0]);
+            const R = (poiVak.routeKm != null ? poiVak.routeKm : POI_VAK_ROUTE_STD_KM) * 1000;
+            const P = poiPuntLangs(pts, poiVak.jouKm * 1000);
+            const extra = extraFilter ? 'shop=bakery' : null;
+            const zoek = poiZoek = { term, start: Date.now(), vervallen: false, ctrl: null, fase: 'vraag', server: 0, rustTot: 0, vak: poiVakSleutel() };
+            poiZoekTeller();
+            const live = async (straal) => {
+                let around = poiLiveDelen(tag, filter).map(d => `${d}(around:${straal},${P.lat},${P.lng});`).join('');
+                if (extraFilter) around += `node${extraFilter}(around:${straal},${P.lat},${P.lng});way${extraFilter}(around:${straal},${P.lat},${P.lng});`;
+                const klaar = overpassZoek(`[out:json][timeout:25];(${around});out center 80;`, zoek, (fase, i, tot) => {
+                    zoek.fase = fase; zoek.server = i; zoek.rustTot = tot || 0;
+                    if (poiZoek === zoek) poiZoekTeller();
+                });
+                overpassZelf = klaar;
+                let uit = null;
+                try { uit = await klaar; } catch (e) { uit = { data: null, uitslag: ['fout in de app'] }; }
+                finally { if (overpassZelf === klaar) overpassZelf = null; }
+                if (!uit || !uit.data) return { fout: uit ? uit.uitslag : ['geen antwoord'] };
+                return { els: poiLiveEls(uit.data).filter(e => !poiIsDienst(tag) || poiDienstPast(e.tags)) };
+            };
+            const dicht = els => els.map(e => Object.assign(e, { _dP: distM4(P.lat, P.lng, e.lat, e.lng) })).sort((a, b) => a._dP - b._dP);
+            let els = null, noot = '';
+            try { els = tag ? await poiUitVoorraad(tag, extra, P, zoek, R, 500) : null; } catch (e) { els = null; }
+            if (zoek.vervallen) return;
+            if (els == null) {
+                const l = await live(R);
+                if (zoek.vervallen) return;
+                if (l.fout) { poiZoek = null; poiZoekTeller(); poiMelding(`POI: geen antwoord — ${l.fout.join(' · ')}`, '#FF9800', 7000); return; }
+                els = dicht(l.els).filter(e => e._dP <= R);
+            }
+            if (!els.length) {   // niets in dat gebied → de 4 dichtstbij dat punt
+                let ver = null;
+                try { ver = tag ? await poiUitVoorraad(tag, extra, P, zoek, POI_VAK_DICHTST_M, POI_VAK_DICHTST_N) : null; } catch (e) { ver = null; }
+                if (zoek.vervallen) return;
+                if (ver == null) { const l = await live(POI_VAK_DICHTST_M); if (zoek.vervallen) return; ver = l.fout ? [] : dicht(l.els); }
+                els = dicht(ver).slice(0, POI_VAK_DICHTST_N);
+                noot = els.length ? `Niets binnen ${R / 1000} km rond ${poiVak.jouKm} km — de ${els.length} dichtstbij.` : '';
+            }
+            poiZoek = null; poiZoekTeller();
+            const maat = poiLijnMaat(pts, POI_VAK_DICHTST_M + 2000);
+            els.forEach(e => { const m = maat.maat(e.lat, e.lng); e._dRoute = m ? m.d : Infinity; e._along = m ? m.a : Infinity; });
+            els.sort((a, b) => a._along - b._along);
+            const opt = { vanJou: st.opRoute, noot, alles: true };
+            if (!els.length) opt.leeg = `Geen "${term}" binnen ${POI_VAK_DICHTST_M / 1000} km rond ${poiVak.jouKm} km.`;
+            drawPOI(els, term, tag || 'name', pts, opt);
+            if (els.length) poiOnthoudZet(term, els, tag || 'name', pts, opt);
         }
 
         // v63.95: opt = { vanJou, noot }. Met een route (corridorPts) hebben de plekken al _along (m langs de route, vanaf jou
@@ -7397,13 +7502,15 @@ assign initialcost =
             // route vanaf jou of de start, rechts: hoe ver ernaast); Lokaal → alles, dichtstbij jou eerst.
             const myPos = poiOrigin() || map.getCenter();
             let near;
-            if (route) near = els.filter(e => e._dRoute <= 2000).sort((a, b) => a._along - b._along);
+            if (route) near = (opt.alles ? els.slice() : els.filter(e => e._dRoute <= (opt.lijstM || 2000))).sort((a, b) => a._along - b._along);
             else {
                 els.forEach(e => { e._dPos = myPos ? distM4(myPos.lat, myPos.lng, e.lat, e.lng) : Infinity; });
                 near = els.slice().sort((a, b) => a._dPos - b._dPos);
             }
             const box = document.getElementById('poiFocusList');
-            if (near.length) {
+            // v68.2: km-vakje in de kop (16 px: anders zoomt de iPhone in bij het typen); Enter of ernaast tikken = opnieuw zoeken
+            const vakje = (id, v, kleur) => `<input id="${id}" type="text" inputmode="decimal" placeholder="km" value="${v == null ? '' : v}" onchange="poiVakZet()" onkeydown="if(event.key==='Enter')this.blur()" style="width:44px;padding:2px 4px;margin-left:2px;border-radius:6px;border:1px solid ${kleur};background:#0a0e27;color:#fff;font-size:16px;text-align:center;">`;
+            if (near.length || (route && opt.leeg)) {
                 // in één keer opgebouwd (v63.95: duizenden regels — één klik-luisteraar op de lijst i.p.v. één per regel)
                 const rij = (e, i) => {
                     const name = e.tags.name || e.tags.brand || '(naamloos)';
@@ -7411,15 +7518,16 @@ assign initialcost =
                     const charge = chargeInfo(e.tags);
                     return `<div data-i="${i}" style="padding:14px 16px;color:#fff;cursor:pointer;border-bottom:1px solid #1a2148;font-size:1.15em;display:flex;gap:8px;align-items:center;">` +
                         `<span style="font-size:1.2em;">${emoji}</span><span style="color:#FFB74D;font-weight:bold;min-width:60px;">${km.toFixed(1)} km</span>` +
-                        (route ? `<span style="color:#00BCD4;font-weight:bold;min-width:60px;">↤ ${(e._dRoute / 1000).toFixed(1)}</span>` : '') +
+                        (route ? `<span style="color:#00BCD4;font-weight:bold;min-width:60px;">↤ ${isFinite(e._dRoute) ? (e._dRoute / 1000).toFixed(1) : '>15'}</span>` : '') +
                         (charge ? `<span style="color:#4CAF50;font-weight:bold;">${poiEsc(charge)}</span>` : '') + `<span>${poiEsc(name)}</span></div>`;
                 };
                 // kop met kolomtitels + grote vouw-pijl (◀ wegvouwen) + grote rode X (sluiten)
                 const kop = `<div style="position:sticky;top:0;background:rgba(10,14,39,0.98);padding:8px 10px;color:#889;font-size:0.78em;border-bottom:1px solid #1a2148;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;">` +
-                    `<span style="flex:1;">` + (route ? `<span style="color:#FFB74D;">${opt.vanJou ? 'vanaf jou' : 'vanaf start'}</span> &nbsp;<span style="color:#00BCD4;">↤ van route</span>` : `<span style="color:#FFB74D;">vanaf jou</span>`) + `</span>` +
+                    `<span style="flex:1;">` + (route ? `<span style="color:#FFB74D;white-space:nowrap;">${opt.vanJou ? 'vanaf jou' : 'vanaf start'} ${vakje('poiJouKm', poiVak.jouKm, '#FFB74D')}</span> &nbsp;<span style="color:#00BCD4;white-space:nowrap;">↤ van route ${vakje('poiRouteKm', poiVak.routeKm, '#00BCD4')}</span>` : `<span style="color:#FFB74D;">vanaf jou</span>`) + `</span>` +
                     `<span onclick="foldPoiList()" title="In-/uitklappen" style="color:#0a0e27;background:#00BCD4;font-weight:bold;cursor:pointer;font-size:1.6em;line-height:1;padding:6px 14px;border-radius:8px;">↔</span>` +
                     `<span onclick="askClosePOI()" title="Sluiten" style="color:#fff;background:#FF1744;font-weight:bold;cursor:pointer;font-size:1.6em;line-height:1;padding:6px 16px;border-radius:8px;">✕</span></div>`;
-                const noot = opt.noot ? `<div style="padding:6px 12px;color:#FFB74D;font-size:0.8em;border-bottom:1px solid #1a2148;">${poiEsc(opt.noot)}</div>` : '';
+                const noot = (opt.noot ? `<div style="padding:6px 12px;color:#FFB74D;font-size:0.8em;border-bottom:1px solid #1a2148;">${poiEsc(opt.noot)}</div>` : '')
+                    + (!near.length && opt.leeg ? `<div style="padding:14px 16px;color:#FFB74D;">${poiEsc(opt.leeg)}</div>` : '');
                 box.innerHTML = kop + noot + near.map(rij).join('');
                 box._poiNear = near;
                 if (!box._poiKlik) {
@@ -7773,7 +7881,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "68.1";
+        const APP_VERSION = "68.2";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
