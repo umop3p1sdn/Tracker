@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v68.5 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v68.6 © Umop3p1sdn</div>
 
             </div>
 
@@ -1927,21 +1927,21 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Lange routes &amp; tussenpunten</h3>
             <p>Deze app werkt met een <strong>gratis routeserver</strong> (BRouter). Die heeft per vraag een tijdslimiet — een heel lange rit in één keer kan daardoor te zwaar worden.</p>
-            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Bij <strong>Rustig</strong> (als BRouter het overneemt): is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Bij <strong>Snel</strong> vraagt de app de <strong>hele route in één keer</strong> aan <strong>Valhalla</strong> (de routeplanner van FOSSGIS, dezelfde als achter de routeknop van openstreetmap.org) met voorkeur voor snelwegen en <strong>zonder onverharde wegen</strong> (het autoprofiel: het motorprofiel van Valhalla is nog in ontwikkeling en negeert 'onverhard vermijden'). Valhalla vergelijkt echt alle snelwegen en rekent ook 300 of 1000 km in een paar seconden — geen gele punten nodig. Je eigen via's en vermijd-zones gaan gewoon mee; tol/veer vermijden ook. <strong>Rustig B</strong> en <strong>Avontuur</strong> gaan net zo, maar met snelwegen (en autowegen) <strong>vermijden</strong> — ook in één keer, zonder gele punten; lukt Valhalla niet, dan rekent BRouter ze zoals Rustig A, met gele punten. <strong>Rustig A</strong> is BRouter zelf. Lukt Valhalla even niet (storing, geen internet), dan rekent BRouter het zoals vroeger: eerst de snelste weg over het snelwegen-kaartje met gele punten om de 50 km, en trekt de server een stuk niet, dan alsnog gele punten op de snelweg. Mislukt een route, dan staat de melding ook <strong>bovenin</strong> — ook in het rijscherm en liggend, waar de balk onderin verborgen is. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
+            <p>Daarom rekent de app <strong>elk stuk tussen twee punten apart</strong>, net als BRouter online. Bij <strong>Rustig</strong> (als BRouter het overneemt): is een stuk hemelsbreed langer dan <strong>40 km</strong> (± 50 km over de weg), dan zet de app er eerst zelf <strong>gele tussenpunten</strong> in, op gelijke afstand en op de weg. Bij <strong>Snel</strong> vraagt de app de <strong>hele route in één keer</strong> aan <strong>Valhalla</strong> (de routeplanner van FOSSGIS, dezelfde als achter de routeknop van openstreetmap.org) met voorkeur voor snelwegen en <strong>zonder onverharde wegen</strong> (het autoprofiel: het motorprofiel van Valhalla is nog in ontwikkeling en negeert 'onverhard vermijden'). Valhalla vergelijkt echt alle snelwegen en rekent ook 300 of 1000 km in een paar seconden — geen gele punten nodig. Je eigen via's en vermijd-zones gaan gewoon mee; tol/veer vermijden ook. <strong>Rustig B</strong> gaat net zo, maar met snelwegen (en autowegen) <strong>vermijden</strong> — ook in één keer, zonder gele punten; lukt Valhalla niet, dan rekent BRouter hem zoals Rustig A, met gele punten. <strong>Rustig A</strong> is BRouter zelf. Lukt Valhalla even niet (storing, geen internet), dan rekent BRouter het zoals vroeger: eerst de snelste weg over het snelwegen-kaartje met gele punten om de 50 km, en trekt de server een stuk niet, dan alsnog gele punten op de snelweg. Mislukt een route, dan staat de melding ook <strong>bovenin</strong> — ook in het rijscherm en liggend, waar de balk onderin verborgen is. Tijdens het rekenen groeit de lijn stuk voor stuk op de kaart en bovenin zie je "Route berekenen… stuk 3 van 8".</p>
             <p>Wat al berekend is, onthoudt hij: zet je een punt <strong>achteraan</strong>, dan rekent hij alleen dat nieuwe stukje; zet je er een <strong>tussen</strong> of versleep je er een, dan alleen de twee stukjes eromheen. Een ander profiel of een vermijd-gebied verandert elk stuk — dan rekent hij alles opnieuw.</p>
             <p><strong>Gele punten:</strong> ligt er een op een onhandige plek (bijvoorbeeld een omweg), <strong>sleep</strong> hem naar een betere weg — alleen de twee stukjes eromheen worden opnieuw berekend. Tik erop voor het punt-menu (Delete haalt hem weg; hij komt niet vanzelf terug zolang dat stuk zo blijft). Verander je een van de twee punten aan de uiteinden van zo'n stuk, dan krijgt dat stuk nieuwe gele punten. Wil je zelf bepalen welke kant hij op gaat, stuur de route met je eigen tussenpunten: tik op de kaart → <strong>Tussen (slim)</strong>.</p>
             <p>Lukt een stuk niet, dan zegt de melding <strong>welk stuk en waarom</strong> — bijvoorbeeld dat een punt op een afgesloten weg ligt (verplaats het dan een stukje), dat de server te lang nodig heeft, of dat er geen verbinding is. Tik je snel achter elkaar punten neer, dan stopt hij de oude berekening en rekent alleen de nieuwste.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Profielen</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Snel</strong> — de snelste tijd, over de snelweg (Valhalla, de hele route in één keer; onverharde wegen vermeden).</li>
-                <li><strong>Rustig A / Rustig B / Avontuur</strong> — vermijdt de snelweg, lekker binnendoor toeren. Eén wisselknop: tik je erop terwijl hij al gekozen is, dan gaat hij naar de volgende stand: <strong>A</strong> (BRouter, zoals vroeger: lange stukken met gele punten) → <strong>B</strong> (Valhalla: de hele route in één keer, onverhard vermeden) → <strong>Avontuur</strong> (Valhalla-motorprofiel met de avontuur-knop: kleinere wegen, soms een stukje onverhard — de knop is bij Valhalla nog in ontwikkeling, dus kijk even naar de route) → weer A. Zo kun je ze vergelijken; hij onthoudt je laatste keuze.</li>
+                <li><strong>Quick</strong> (Snel) — de snelste tijd, over de snelweg (Valhalla, de hele route in één keer; onverharde wegen vermeden).</li>
+                <li><strong>Slow A</strong> en <strong>Slow B</strong> (Rustig) — vermijden de snelweg, lekker binnendoor toeren, twee knoppen naast elkaar om te vergelijken: <strong>Slow A</strong> = BRouter (zoals vroeger: lange stukken krijgen gele punten om de 40 km op de rechte lijn, dus de route volgt grofweg de rechte lijn en gaat daartussen binnendoor), <strong>Slow B</strong> = Valhalla (de hele route in één keer, onverhard vermeden).</li>
             </ul>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Mode — hoe je reist</h3>
             <p>De <strong>Mode</strong>-tab opent een keuzemenu. Er kan er steeds maar één aan staan; de knop kleurt mee met je keuze:</p>
             <ul style="margin: 8px 0; padding-left: 20px;">
-                <li><strong>Road</strong> — normaal over de weg. Hier zie je de keuze Snel / Rustig. Daarnaast staat <strong>↔ Draai om</strong> (in elke mode): start en finish wisselen, via's in omgekeerde volgorde, en opnieuw rekenen.</li>
+                <li><strong>Road</strong> — normaal over de weg. Hier zie je de keuze Quick / Slow A / Slow B (in de uitleg ook Snel en Rustig genoemd). Daarnaast staat <strong>⇄</strong> (Draai route om, in elke mode): start en finish wisselen, via's in omgekeerde volgorde, en opnieuw rekenen.</li>
                 <li><strong>Offroad</strong> — zoekt onverharde wegen (zandwegen, tracks) op, asfalt wordt gemeden. Ideaal voor open terrein.</li>
                 <li><strong>Bike</strong> — een gewone fietsroute over de weg.</li>
                 <li><strong>Walk</strong> — zoekt voetpaden en wandelpaden op, om te voet een route uit te zetten.</li>
@@ -1968,7 +1968,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v68.5 © Umop3p1sdn
+                HO-ME v68.6 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2263,21 +2263,21 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Long routes &amp; via points</h3>
             <p>This app uses a <strong>free routing server</strong> (BRouter). It has a time limit per request — a very long ride in one go can become too heavy.</p>
-            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. With <strong>Rustig</strong> (quiet, when BRouter takes over): if a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. With <strong>Snel</strong> (fast) the app asks <strong>Valhalla</strong> (the route planner of FOSSGIS, the same one behind the route button on openstreetmap.org) for the <strong>whole route at once</strong>, with a preference for motorways and <strong>without unpaved roads</strong> (the car profile: Valhalla's motorcycle profile is still beta and ignores 'avoid unpaved'). Valhalla really compares all motorways and calculates even 300 or 1000 km in a few seconds — no yellow points needed. Your own via points and avoid zones go along; avoiding tolls/ferries too. <strong>Rustig B</strong> and <strong>Avontuur</strong> work the same way, but <strong>avoiding</strong> motorways (and expressways) — also in one go, without yellow points; if Valhalla fails, BRouter calculates them like Rustig A, with yellow points. <strong>Rustig A</strong> is BRouter itself. If Valhalla is unavailable for a moment (outage, no internet), BRouter calculates it as before: first the fastest way over the motorway map with yellow points every 50 km, and if the server can't handle a piece, yellow points on the motorway after all. If a route fails, the message also appears <strong>at the top</strong> — also in the ride screen and in landscape, where the bar at the bottom is hidden. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
+            <p>That is why the app calculates <strong>each piece between two points separately</strong>, just like BRouter online. With <strong>Rustig</strong> (quiet, when BRouter takes over): if a piece is longer than <strong>40 km</strong> as the crow flies (± 50 km by road), the app first places <strong>yellow via points</strong> in it itself, evenly spaced and on the road. With <strong>Snel</strong> (fast) the app asks <strong>Valhalla</strong> (the route planner of FOSSGIS, the same one behind the route button on openstreetmap.org) for the <strong>whole route at once</strong>, with a preference for motorways and <strong>without unpaved roads</strong> (the car profile: Valhalla's motorcycle profile is still beta and ignores 'avoid unpaved'). Valhalla really compares all motorways and calculates even 300 or 1000 km in a few seconds — no yellow points needed. Your own via points and avoid zones go along; avoiding tolls/ferries too. <strong>Rustig B</strong> works the same way, but <strong>avoiding</strong> motorways (and expressways) — also in one go, without yellow points; if Valhalla fails, BRouter calculates it like Rustig A, with yellow points. <strong>Rustig A</strong> is BRouter itself. If Valhalla is unavailable for a moment (outage, no internet), BRouter calculates it as before: first the fastest way over the motorway map with yellow points every 50 km, and if the server can't handle a piece, yellow points on the motorway after all. If a route fails, the message also appears <strong>at the top</strong> — also in the ride screen and in landscape, where the bar at the bottom is hidden. While calculating, the line grows piece by piece on the map and at the top you see "Route berekenen… stuk 3 van 8" (piece 3 of 8).</p>
             <p>What is already calculated is remembered: add a point <strong>at the end</strong> and it only calculates that new piece; put one <strong>in between</strong> or drag one, and only the two pieces around it. Another profile or an avoid area changes every piece — then it recalculates everything.</p>
             <p><strong>Yellow points:</strong> if one sits in an awkward place (a detour, for example), <strong>drag</strong> it to a better road — only the two pieces around it are recalculated. Tap it for the point menu (Delete removes it; it doesn't come back by itself as long as that piece stays the same). Change one of the two points at the ends of such a piece and that piece gets new yellow points. Want to decide yourself which way it goes, steer the route with your own via points: tap the map → <strong>Via (smart)</strong>.</p>
             <p>If a piece fails, the message says <strong>which piece and why</strong> — for example that a point lies on a closed road (move it a little), that the server needs too long, or that there is no connection. Tap points quickly one after another and it stops the old calculation and only calculates the newest.</p>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Profiles</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Snel</strong> (fast) — the fastest time, via the motorway (Valhalla, the whole route at once; unpaved roads avoided).</li>
-                <li><strong>Rustig A / Rustig B / Avontuur</strong> (calm / adventure) — avoids the motorway, nice back-road touring. One toggle button: tap it while it is already selected and it goes to the next setting: <strong>A</strong> (BRouter, as before: long pieces with yellow points) → <strong>B</strong> (Valhalla: the whole route at once, unpaved avoided) → <strong>Avontuur</strong> (Valhalla motorcycle profile with its adventure setting: smaller roads, sometimes a bit of unpaved — still beta at Valhalla, so check the route) → back to A. Handy to compare; it remembers your last choice.</li>
+                <li><strong>Quick</strong> — the fastest time, via the motorway (Valhalla, the whole route at once; unpaved roads avoided).</li>
+                <li><strong>Slow A</strong> and <strong>Slow B</strong> — avoid the motorway, nice back-road touring, two buttons side by side to compare: <strong>Slow A</strong> = BRouter (as before: long pieces get yellow points every 40 km on the straight line, so the route roughly follows the straight line and goes along back roads in between), <strong>Slow B</strong> = Valhalla (the whole route at once, unpaved avoided).</li>
             </ul>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Mode — how you travel</h3>
             <p>The <strong>Mode</strong> tab opens a choice menu. Only one can be on at a time; the button takes the colour of your choice:</p>
             <ul style="margin: 8px 0; padding-left: 20px;">
-                <li><strong>Road</strong> — normal, on the road. Here you see the Snel / Rustig choice. Next to it is <strong>↔ Draai om</strong> (reverse, in every mode): start and finish swap, via points in reverse order, and it recalculates.</li>
+                <li><strong>Road</strong> — normal, on the road. Here you see the Quick / Slow A / Slow B choice (in the explanations also called Snel and Rustig). Next to it is <strong>⇄</strong> (reverse the route, in every mode): start and finish swap, via points in reverse order, and it recalculates.</li>
                 <li><strong>Offroad</strong> — seeks out unpaved roads (sand roads, tracks), asphalt is avoided. Ideal for open terrain.</li>
                 <li><strong>Bike</strong> — a normal bicycle route on the road.</li>
                 <li><strong>Walk</strong> — seeks out footpaths and walking trails, to plan a route on foot.</li>
@@ -2304,7 +2304,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v68.5 © Umop3p1sdn
+                HO-ME v68.6 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2357,12 +2357,13 @@
                     <button onclick="clearAll()" title="Wis route" style="flex:0 0 auto; padding:0 12px; background:#0a0e27; border:2px solid #FF1744; border-radius:10px; color:#FF1744; font-weight:bold; font-size:0.8em; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.4); white-space:nowrap;">Wis route</button>
                 </div>
                 <div id="profileRow">
-                    <button class="prof-btn active" data-profile="car-fast" onclick="setProfile(this)">Snel</button>
-                    <!-- v68.5 (Sjoerd: "Rustig A / Rustig B — druk je op Rustig A, dan verandert hij in Rustig B: een wisselknop";
-                         A = BRouter, B = Valhalla) -->
-                    <button class="prof-btn" data-profile="rustig" onclick="setProfile(this)">Rustig A</button>
-                    <!-- v68.0 (Sjoerd: "ipv Neutraal, maak die knop Draai route om") — ook zichtbaar in Offroad/Bike/Walk -->
-                    <button class="prof-btn" id="reverseRouteBtn" onclick="reverseRoute()" style="background:#7C4DFF; border-color:#6A1B9A; color:#fff;">↔ Draai om</button>
+                    <!-- v68.6 (Sjoerd: "doe maar de knoppen naast elkaar, Rustig A / B" + "naam kort: Quick / Slow A / Slow B / turn-logo").
+                         Quick = Snel (Valhalla), Slow A = Rustig A (BRouter), Slow B = Rustig B (Valhalla); ⇄ = Draai route om
+                         (ook zichtbaar in Offroad/Bike/Walk) -->
+                    <button class="prof-btn active" data-profile="car-fast" onclick="setProfile(this)">Quick</button>
+                    <button class="prof-btn" data-profile="rustig" onclick="setProfile(this)">Slow A</button>
+                    <button class="prof-btn" data-profile="rustigB" onclick="setProfile(this)">Slow B</button>
+                    <button class="prof-btn" id="reverseRouteBtn" onclick="reverseRoute()" title="Draai route om" aria-label="Draai route om" style="flex:0 0 52px; background:#7C4DFF; border-color:#6A1B9A; color:#fff; font-size:1.3em; line-height:1; padding:4px;">⇄</button>
                 </div>
                 <div id="results"></div>
             </div>
@@ -2882,7 +2883,7 @@
         let viaMarkers = [];
         let startMarker = null, destMarker = null, routeLine = null;
         let searchTimer = null;
-        let selectedProfile = 'car-fast';   // UI-keuze: car-fast | rustig (Rustig A, BRouter) | rustigB (Rustig B, Valhalla) | avontuur (Valhalla motor, use_trails 1) — v68.5
+        let selectedProfile = 'car-fast';   // UI-keuze: car-fast | rustig (Rustig A, BRouter) | rustigB (Rustig B, Valhalla) — v68.5/68.6
         let offroadMode = false;            // Offroad aan/uit. Aan = mtb-profiel (verkiest onverhard).
         let walkMode = false;               // Wandelen aan/uit. Aan = hiking-mountain-profiel (voetpaden).
 
@@ -3169,12 +3170,11 @@ assign initialcost =
         // snelweg-knop op 0 (= snelwegen/autowegen mijden). Geeft de use_highways-waarde, of null = geen Valhalla
         // (Neutraal, Offroad/Bike/Walk blijven BRouter).
         // v68.5: Rustig A ('rustig') = BRouter zoals vroeger; Rustig B ('rustigB') = Valhalla.
-        // v68.5 (Sjoerd: "mss 3 opties — ook adventure"): 'avontuur' = Valhalla motorprofiel met use_trails 1 ("A rider's desire
-        // for adventure"; GEVONDEN: kiest vooral kleinere/secundaire wegen, soms onverhard — Valhalla-issue #4281).
+        // v68.6 (Sjoerd: "Rustig B en Avontuur bouwen precies hetzelfde — Avontuur mag weg"): alleen nog Snel en Rustig B.
         function valhallaSnelweg() {
             if (typeof planMode !== 'undefined' && planMode !== 'road') return null;
             if (selectedProfile === 'car-fast') return 1;
-            if (selectedProfile === 'rustigB' || selectedProfile === 'avontuur') return 0;
+            if (selectedProfile === 'rustigB') return 0;
             return null;
         }
         function valhallaUrl(seq) {
@@ -3188,11 +3188,7 @@ assign initialcost =
             // 2026) mat op de openbare server dat het motorprofiel exclude_unpaved én use_trails 0 NEGEERT (de route ging over
             // een zandpad; het autoprofiel mijdt het). Dus: costing 'auto', exclude_unpaved aan, zelfde snelweg-knop.
             const ao = { use_highways: hw == null ? 1 : hw, use_tolls: avoidToll ? 0 : 0.5, use_ferry: avoidFerry ? 0 : 0.5, exclude_unpaved: true };
-            const avontuur = selectedProfile === 'avontuur';
-            const req = avontuur
-                ? { locations: locs, costing: 'motorcycle', costing_options: { motorcycle: { use_highways: 0, use_trails: 1, use_tolls: ao.use_tolls, use_ferry: ao.use_ferry } },
-                    language: 'nl-NL', units: 'kilometers' }
-                : { locations: locs, costing: 'auto', costing_options: { auto: ao }, language: 'nl-NL', units: 'kilometers' };
+            const req = { locations: locs, costing: 'auto', costing_options: { auto: ao }, language: 'nl-NL', units: 'kilometers' };
             const zones = (typeof nogoZones !== 'undefined' ? nogoZones : []).filter(z => z.radius > 0);
             if (zones.length) req.exclude_polygons = zones.map(vhZoneRing);
             return VH_URL + '?json=' + encodeURIComponent(JSON.stringify(req));
@@ -3375,7 +3371,7 @@ assign initialcost =
                 return 'profile=' + MODE_PROFILE[planMode] + extra;
             }
             // Road → de gewone Snel/Rustig/Neutraal keuze.
-            if (selectedProfile === 'rustig' || selectedProfile === 'rustigB' || selectedProfile === 'avontuur') {   // v68.5: B en Avontuur vallen terug op A
+            if (selectedProfile === 'rustig' || selectedProfile === 'rustigB') {   // v68.5: B valt terug op A
                 // car-vario met snelweg vermijden (echte autowegen, geen fietspad)
                 return 'profile=car-vario&profile:avoid_motorways=1' + extra;
             }
@@ -3737,24 +3733,12 @@ assign initialcost =
             zoekPinWeg();
         }
 
-        // v68.5: Rustig is een wisselknop A ↔ B. Al gekozen + tik = wisselen; van Snel naar Rustig = de laatst gebruikte.
-        // Drie standen: Rustig A → Rustig B → Avontuur → Rustig A.
-        const RUSTIG_RIJ = ['rustig', 'rustigB', 'avontuur'], RUSTIG_NAAM = { rustig: 'Rustig A', rustigB: 'Rustig B', avontuur: 'Avontuur' };
-        let rustigLaatste = 'rustig';
+        // v68.6: drie losse knoppen naast elkaar (Quick / Slow A / Slow B) — geen wisselknop meer.
         function profielKnoppen() {
-            document.querySelectorAll('#profileRow .prof-btn[data-profile]').forEach(b => {
-                const rustig = b.dataset.profile === 'rustig';
-                b.classList.toggle('active', rustig ? RUSTIG_RIJ.includes(selectedProfile) : b.dataset.profile === selectedProfile);
-                if (rustig) b.textContent = RUSTIG_NAAM[RUSTIG_RIJ.includes(selectedProfile) ? selectedProfile : rustigLaatste];
-            });
+            document.querySelectorAll('#profileRow .prof-btn[data-profile]').forEach(b => b.classList.toggle('active', b.dataset.profile === selectedProfile));
         }
         function setProfile(btn) {
-            let p = btn.dataset.profile;
-            if (p === 'rustig') {
-                p = RUSTIG_RIJ.includes(selectedProfile) ? RUSTIG_RIJ[(RUSTIG_RIJ.indexOf(selectedProfile) + 1) % RUSTIG_RIJ.length] : rustigLaatste;
-                rustigLaatste = p;
-            }
-            selectedProfile = p;
+            selectedProfile = btn.dataset.profile;
             profielKnoppen();
             clearAutoVias();   // oude auto-tussenpunten weg → opnieuw bepalen voor dit profiel
             // recalculate if a route already exists
@@ -7980,7 +7964,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "68.5";
+        const APP_VERSION = "68.6";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -11745,9 +11729,9 @@ assign initialcost =
             }
             // 2b) snel/rustig/neutraal-voorkeur terugzetten (anders kiest BRouter een andere route!)
             if (home.pref === 'neutraal') home.pref = 'car-fast';   // v68.0: Neutraal bestaat niet meer → Snel
+            if (home.pref === 'avontuur') home.pref = 'rustigB';    // v68.6: Avontuur bestaat niet meer → Rustig B
             if (home.pref) {
                 selectedProfile = home.pref;
-                if (RUSTIG_RIJ.includes(home.pref)) rustigLaatste = home.pref;
                 try { profielKnoppen(); } catch (e) {}   // v68.5: ook Rustig A/B goed
             }
             // 3) punten terugzetten: eerste = start, laatste = finish, rest = via's (in volgorde)
