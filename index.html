@@ -871,6 +871,7 @@
         .pmFinish  { border-color: #fff;    color: #0a0e27; background: #fff; }
         .pmVia     { border-color: #9C27B0; color: #E1BEE7; background: rgba(156,39,176,0.2); }
         .pmNogo    { border-color: #FF1744; color: #FF8A80; background: rgba(255,23,68,0.14); }
+        .pmPoi     { border-color: #00BCD4; color: #B2EBF2; background: rgba(0,188,212,0.16); }   /* v68.3 */
         .pmAnnuleer{ border-color: #4a5070; color: #ccd; }
         .pmDelete  { border-color: #FF1744; color: #fff;    background: #FF1744; }
         .pmWijzig  { border-color: #00BCD4; color: #00BCD4; background: rgba(0,188,212,0.1); }
@@ -1411,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v68.2 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v68.3 © Umop3p1sdn</div>
 
             </div>
 
@@ -1911,10 +1912,10 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Een route maken</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Zoeken:</strong> typ een adres of plaats en tik op een resultaat. De kaart springt erheen, prikt er een speld op en het menu <strong>Punt toevoegen als</strong> komt op: kies Start, Tussen (slim), Achteraan, Finish of Vermijden. Tijdens het typen zoekt hij met Photon (namen, straten, cafés). Druk op <strong>Zoek</strong> (↵ op het toetsenbord), op het vergrootglas of op de regel "🔍 Ook adressen en plaatsen zoeken" om ook Nominatim te vragen: dan staat het centrum van een plaats (het plaatsbordje) bovenaan en vind je adressen die Photon mist. Nominatim staat zoeken-tijdens-typen niet toe — zo blijft het veilig (geen blokkade). Vindt Photon tijdens het typen niets, dan staat er alleen die regel; "Niets gevonden" zie je pas als ook het echte zoeken niets vond.</li>
+                <li><strong>Zoeken:</strong> typ een adres of plaats en tik op een resultaat. De kaart springt erheen, prikt er een speld op en het menu <strong>Punt toevoegen als</strong> komt op: kies Start, Finish, Tussen (slim), Vermijden of <strong>POI hier</strong> (zoek bv. een hotel of pomp in dat dorp — waar je zelf niet bent). Tijdens het typen zoekt hij met Photon (namen, straten, cafés). Druk op <strong>Zoek</strong> (↵ op het toetsenbord), op het vergrootglas of op de regel "🔍 Ook adressen en plaatsen zoeken" om ook Nominatim te vragen: dan staat het centrum van een plaats (het plaatsbordje) bovenaan en vind je adressen die Photon mist. Nominatim staat zoeken-tijdens-typen niet toe — zo blijft het veilig (geen blokkade). Vindt Photon tijdens het typen niets, dan staat er alleen die regel; "Niets gevonden" zie je pas als ook het echte zoeken niets vond.</li>
                 <li><strong>Laatst gezocht:</strong> tik in het lege zoekveld en je ziet je laatste 15 gekozen adressen, nieuwste bovenaan. Tik er een aan en de speld en het menu komen meteen — zonder opnieuw te zoeken, dus ook zonder bereik. Begin je te typen, dan zoekt hij gewoon. Tik naast de lijst om hem te sluiten; <strong>Wis lijst</strong> (twee tikken: Zeker?) maakt hem leeg.</li>
                 <li><strong>📍-knop:</strong> springt naar je eigen locatie en opent hetzelfde menu (meestal kies je dan Start).</li>
-                <li><strong>Op de kaart tikken:</strong> opent een menu — kies Start, Tussen (slim ingevoegd), Achteraan, Finish of Vermijden. Kies je niets, dan gaat het na 8 tellen vanzelf dicht (het balkje onder de kop loopt af; aanraken = weer vol, typen in het km-veld houdt het open). Na zoeken of 📍 blijft het staan tot je kiest.</li>
+                <li><strong>Op de kaart tikken:</strong> opent een menu — kies Start, Finish, Tussen (slim ingevoegd), Vermijden of <strong>POI hier</strong>: het POI-menu opent met Zoekgebied <em>Hier</em> en zoekt rond die plek (standaard 5 km rond = 10 km doorsnee; in de kop van de lijst het vakje <em>vanaf de plek</em>, max 5 km), dichtstbij eerst. De Zoekgebied-knop wisselt Route · Lokaal · Hier. Kies je niets, dan gaat het na 8 tellen vanzelf dicht (het balkje onder de kop loopt af; aanraken = weer vol, typen in het km-veld houdt het open). Na zoeken of 📍 blijft het staan tot je kiest.</li>
                 <li><strong>Punt verwijderen of wijzigen:</strong> tik op het punt op de kaart. <strong>Delete</strong> haalt het meteen weg; <strong>Wijzigen</strong> haalt het weg en opent op dezelfde plek weer "Punt toevoegen als", zodat je een andere keuze maakt (de naam gaat mee).</li>
                 <li><strong>Groene play (▶, links):</strong> verschijnt zodra je route van start naar finish klaar is — ook met Hide aan en terwijl Plan open is — en blijft staan tot je er één keer op drukt. Dan is je route actief, en dat blijft hij tot je <strong>Wis route</strong> doet. Play zet meteen ook het <strong>kompas</strong> aan: de kaart draait mee, je vliegtuig wijst omhoog en de zoombalk komt erbij — en je staat meteen in het rijscherm (Play is rijden). Start je zo een andere route, dan verdwijnt de vorige van de kaart: een geladen GPX haalt je oude planner-route weg (punten en bochten), een nieuwe planner-route de oude GPX-lijn. Vermijd-zones blijven staan.</li>
                 <li><strong>Kaart stil tijdens Plan:</strong> Tijdens Plan staat het kompas uit en beweegt de kaart niet mee (de zoombalk is weg), zodat je vrij over de kaart kunt schuiven. Sluit je Plan, dan komt het kompas terug zoals het stond.</li>
@@ -1964,7 +1965,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v68.2 © Umop3p1sdn
+                HO-ME v68.3 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2247,10 +2248,10 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Making a route</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Search:</strong> type an address or place and tap a result. The map jumps there, drops a pin and the <strong>Punt toevoegen als</strong> menu (add point as) pops up: choose Start, Tussen (via, smart), Achteraan (at the end), Finish or Vermijden (avoid). While you type it searches with Photon (names, streets, cafés). Press <strong>Search</strong> (↵ on the keyboard), the magnifier or the line "🔍 Ook adressen en plaatsen zoeken" to also ask Nominatim: then the centre of a place (the town sign) is at the top and you find addresses Photon misses. Nominatim does not allow search-as-you-type — this keeps it safe (no block). If Photon finds nothing while you type, only that line shows; "Niets gevonden" (nothing found) only appears when the real search found nothing too.</li>
+                <li><strong>Search:</strong> type an address or place and tap a result. The map jumps there, drops a pin and the <strong>Punt toevoegen als</strong> menu (add point as) pops up: choose Start, Finish, Tussen (via, smart), Vermijden (avoid) or <strong>POI hier</strong> (POI here — e.g. a hotel or fuel station in that village, where you are not). While you type it searches with Photon (names, streets, cafés). Press <strong>Search</strong> (↵ on the keyboard), the magnifier or the line "🔍 Ook adressen en plaatsen zoeken" to also ask Nominatim: then the centre of a place (the town sign) is at the top and you find addresses Photon misses. Nominatim does not allow search-as-you-type — this keeps it safe (no block). If Photon finds nothing while you type, only that line shows; "Niets gevonden" (nothing found) only appears when the real search found nothing too.</li>
                 <li><strong>Laatst gezocht</strong> (recent searches): tap the empty search field and you see your last 15 chosen addresses, newest at the top. Tap one and the pin and the menu appear right away — without searching again, so also without signal. Start typing and it simply searches. Tap beside the list to close it; <strong>Wis lijst</strong> (clear list, two taps: Zeker?) empties it.</li>
                 <li><strong>📍 button:</strong> jumps to your own location and opens the same menu (usually you pick Start).</li>
-                <li><strong>Tapping the map:</strong> opens a menu — choose Start, Via (smartly inserted), At the end, Finish or Avoid. Choose nothing and it closes by itself after 8 seconds (the bar under the title runs down; touching it fills it again, typing in the km field keeps it open). After a search or 📍 it stays until you choose.</li>
+                <li><strong>Tapping the map:</strong> opens a menu — choose Start, Finish, Via (smartly inserted), Avoid or <strong>POI hier</strong> (POI here): the POI menu opens with search area <em>Hier</em> and searches around that spot (default 5 km around = 10 km across; in the list header the box <em>vanaf de plek</em>, max 5 km), nearest first. The search-area button cycles Route · Lokaal · Hier. Choose nothing and it closes by itself after 8 seconds (the bar under the title runs down; touching it fills it again, typing in the km field keeps it open). After a search or 📍 it stays until you choose.</li>
                 <li><strong>Remove or change a point:</strong> tap the point on the map. <strong>Delete</strong> removes it straight away; <strong>Wijzigen</strong> (change) removes it and opens "Punt toevoegen als" again on the same spot, so you can choose something else (the name comes along).</li>
                 <li><strong>Green play (▶, left):</strong> appears as soon as your route from start to finish is ready — also with Hide on and while Plan is open — and stays until you tap it once. Then your route is active, and it stays active until you tap <strong>Wis route</strong> (clear route). Play also switches the <strong>compass</strong> on straight away: the map turns with you, your plane points up and the zoom bar appears — and you're in the riding screen right away (Play means riding). Start a different route this way and the previous one disappears from the map: a loaded GPX removes your old planner route (points and turns), a new planner route removes the old GPX line. Avoid zones stay.</li>
                 <li><strong>Map stays still while planning:</strong> While Plan is open, the compass is off and the map doesn't move along (the zoom bar is hidden), so you can move the map freely. Close Plan and the compass comes back as it was.</li>
@@ -2300,7 +2301,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v68.2 © Umop3p1sdn
+                HO-ME v68.3 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2463,7 +2464,9 @@
         </div>
         <div class="pmRij">
             <button class="pmKnop pmVia" onclick="tapChoose('via')">Tussen (slim)</button>
-            <button class="pmKnop pmVia" onclick="tapChoose('achteraan')">Achteraan</button>
+            <!-- v68.3 (Sjoerd: "Achteraan werkt toch niet goed, die mag weg — mooi plekje voor een POI-knop"; "dan kun je in ieder
+                 geval zoeken in een dorp waar je niet bent", diameter max 10 km) -->
+            <button class="pmKnop pmPoi" onclick="tapChoose('poi')">POI hier</button>
         </div>
         <div class="pmRij">
             <button class="pmKnop pmNogo" onclick="tapChoose('nogo')">Vermijden</button>   <!-- v65.8: de maat daarna, op het maat-paneel -->
@@ -3425,6 +3428,7 @@ assign initialcost =
         function openPoiFocus() {
             // standaard zoekgebied: route op de kaart → 'route', anders 'lokaal'
             poiScope = (lastRouteCoords && lastRouteCoords.length) ? 'route' : 'lokaal';
+            if (typeof poiHierWeg === 'function') poiHierWeg();   // v68.3: gewoon geopend = geen getikte plek (poiHierOpen zet hem daarna)
             const sb = document.getElementById('poiScopeBtn');
             if (sb) sb.textContent = 'Zoekgebied: ' + (poiScope === 'route' ? 'Route' : 'Lokaal');
             // Tabs (Route/Extra/POI/Mode) BLIJVEN zichtbaar, alleen de open panelen dichtklappen (minimized).
@@ -3590,6 +3594,7 @@ assign initialcost =
         })();
         function closePoiFocus() {
             clearPOI();
+            if (typeof poiHierWeg === 'function') poiHierWeg();   // v68.3
             document.getElementById('poiFocusBar').style.display = 'none';
             document.getElementById('poiFocusList').style.display = 'none';
             // tabs en Stop-knop hoefden niet verborgen te worden → hier ook niks terug te zetten. Simpel.
@@ -3695,7 +3700,11 @@ assign initialcost =
             if (kind === 'start') setStart(lat, lng, label, gps);
             else if (kind === 'dest') { startOpMijnPlek(); setDest(lat, lng, label); }   // v66.9
             else if (kind === 'via') addVia(lat, lng, label, true);       // slim
-            else if (kind === 'achteraan') addVia(lat, lng, label, false); // achteraan
+            else if (kind === 'poi') {                   // v68.3: POI zoeken rond deze plek (niet waar jij bent)
+                pendingTap = null;
+                poiHierOpen(lat, lng);
+                return;
+            }
             else if (kind === 'nogo') {                  // v65.8: eerst de plek (0,1 km), dan de maat — rekenen pas bij Klaar
                 pendingTap = null;                       // (was: addNogo + maybeRoute hier = twee vragen aan BRouter)
                 zoneMaatOpen(nogoMaak(lat, lng, ZONE_START_KM), true);
@@ -5961,11 +5970,58 @@ assign initialcost =
         // POI-zoekgebied: 'route' = langs de hele route, 1 km aan elke kant (v63.95; was 30 km vooruit), 'lokaal' = cirkel rond
         // je positie (diameter 20 km).
         let poiScope = 'route';
-        function togglePoiScope() {
-            poiScope = (poiScope === 'route') ? 'lokaal' : 'route';
+        // v68.3: 'hier' = rond een plek die je op de kaart tikte (POI hier) — zolang het POI-menu open is
+        let poiHier = null, poiHierMarker = null;
+        const POI_HIER_STD_KM = 5, POI_HIER_MAX_KM = 5;   // straal: 5 km = de 10 km doorsnee van Sjoerd
+        function poiScopeTekst() {
             const b = document.getElementById('poiScopeBtn');
-            if (b) b.textContent = 'Zoekgebied: ' + (poiScope === 'route' ? 'Route' : 'Lokaal');
+            if (b) b.textContent = 'Zoekgebied: ' + (poiScope === 'route' ? 'Route' : poiScope === 'hier' ? 'Hier' : 'Lokaal');
+        }
+        function togglePoiScope() {
+            const rij = ['route', 'lokaal'].concat(poiHier ? ['hier'] : []);
+            poiScope = rij[(rij.indexOf(poiScope) + 1) % rij.length];
+            poiScopeTekst();
             if (typeof poiKnoppenTel === 'function') poiKnoppenTel();   // v63.91: onthouden lijst hoort bij het zoekgebied
+        }
+        function poiHierOpen(lat, lng) {
+            openPoiFocus();                              // (ruimt een vorige plek op)
+            poiHier = { lat, lng };
+            poiHierMarker = L.circleMarker([lat, lng], { radius: 11, color: '#fff', weight: 3, fillColor: '#00BCD4', fillOpacity: 0.9, pane: 'hmPointPane', interactive: false }).addTo(map);
+            poiScope = 'hier';
+            poiScopeTekst();
+            if (typeof poiKnoppenTel === 'function') poiKnoppenTel();
+        }
+        function poiHierWeg() {
+            if (poiHierMarker) { try { map.removeLayer(poiHierMarker); } catch (e) {} }
+            poiHierMarker = null; poiHier = null;
+        }
+        // Zoeken rond de getikte plek: eerst je telefoon, anders live één cirkel. Dichtstbij de plek eerst.
+        async function poiZoekHier(term, tag, filter, extraFilter) {
+            const c = poiHier, R = (poiVak.hierKm != null ? poiVak.hierKm : POI_HIER_STD_KM) * 1000;
+            const zoek = poiZoek = { term, start: Date.now(), vervallen: false, ctrl: null, fase: 'vraag', server: 0, rustTot: 0, vak: poiVakSleutel() };
+            poiZoekTeller();
+            let els = null;
+            try { els = tag ? await poiUitVoorraad(tag, extraFilter ? 'shop=bakery' : null, c, zoek, R, 500) : null; } catch (e) { els = null; }
+            if (zoek.vervallen) return;
+            if (els == null) {
+                let around = poiLiveDelen(tag, filter).map(d => `${d}(around:${R},${c.lat},${c.lng});`).join('');
+                if (extraFilter) around += `node${extraFilter}(around:${R},${c.lat},${c.lng});way${extraFilter}(around:${R},${c.lat},${c.lng});`;
+                const klaar = overpassZoek(`[out:json][timeout:25];(${around});out center 80;`, zoek, (fase, i, tot) => {
+                    zoek.fase = fase; zoek.server = i; zoek.rustTot = tot || 0;
+                    if (poiZoek === zoek) poiZoekTeller();
+                });
+                overpassZelf = klaar;
+                let uit = null;
+                try { uit = await klaar; } catch (e) { uit = { data: null, uitslag: ['fout in de app'] }; }
+                finally { if (overpassZelf === klaar) overpassZelf = null; }
+                if (zoek.vervallen) return;
+                if (!uit || !uit.data) { poiZoek = null; poiZoekTeller(); poiMelding(`POI: geen antwoord — ${(uit ? uit.uitslag : []).join(' · ')}`, '#FF9800', 7000); return; }
+                els = poiLiveEls(uit.data).filter(e => (!poiIsDienst(tag) || poiDienstPast(e.tags)) && distM4(c.lat, c.lng, e.lat, e.lng) <= R);
+            }
+            poiZoek = null; poiZoekTeller();
+            const opt = { hier: c };
+            if (!els.length) opt.leeg = `Geen "${term}" binnen ${R / 1000} km van deze plek.`;
+            drawPOI(els, term, tag || 'name', null, opt);
         }
 
         // ═══ v63.85 POI-VOORRAAD OP DE TELEFOON (wens Sjoerd: "laad maar in en zet op mobiel" — "ik heb nog meer POI,
@@ -7019,13 +7075,21 @@ assign initialcost =
         // Grenzen (geen gekke dingen, keuze Sjoerd): van route max 10 km, vanaf jou max de lengte van de route. Eerst je telefoon;
         // live alleen dat ene gebied (een cirkel) of, zoals altijd, de eerste 30 km langs de route. Lege vakjes = zoals vroeger.
         const POI_VAK_ROUTE_MAX_KM = 10, POI_VAK_ROUTE_STD_KM = 2, POI_VAK_DICHTST_M = 15000, POI_VAK_DICHTST_N = 4;
-        const poiVak = { jouKm: null, routeKm: null };
+        const poiVak = { jouKm: null, routeKm: null, hierKm: null };   // hierKm: v68.3, straal rond de getikte plek
         let poiLaatsteTerm = '';
-        function poiVakSleutel() { return (poiVak.jouKm == null ? '' : poiVak.jouKm) + '|' + (poiVak.routeKm == null ? '' : poiVak.routeKm); }
+        function poiVakSleutel() { return (poiVak.jouKm == null ? '' : poiVak.jouKm) + '|' + (poiVak.routeKm == null ? '' : poiVak.routeKm) + '|' + (poiVak.hierKm == null ? '' : poiVak.hierKm); }
         function poiVakStrookM() { return poiVak.routeKm != null ? poiVak.routeKm * 1000 : POI_STROOK_M; }
         // vakjes in de kop gewijzigd (Enter of ernaast tikken) → opnieuw zoeken met dezelfde knop
         function poiVakZet() {
             const lees = id => { const el = document.getElementById(id); const v = el ? parseFloat(String(el.value).replace(',', '.')) : NaN; return isFinite(v) && v > 0 ? v : null; };
+            if (document.getElementById('poiHierKm')) {   // v68.3: lijst van "POI hier" — één vakje: de straal
+                let h = lees('poiHierKm');
+                if (h != null) h = Math.min(POI_HIER_MAX_KM, Math.max(0.1, h));
+                if (h === poiVak.hierKm) return;
+                poiVak.hierKm = h;
+                if (poiLaatsteTerm) searchPOI(poiLaatsteTerm);
+                return;
+            }
             let jou = lees('poiJouKm'), rt = lees('poiRouteKm');
             if (rt != null) rt = Math.min(POI_VAK_ROUTE_MAX_KM, Math.max(0.1, rt));
             const rc = lastRouteCoords;
@@ -7238,6 +7302,7 @@ assign initialcost =
             const extraFilter = (term === 'eten' || term === 'koffie') ? '["shop"="bakery"]' : null;
 
             // v63.95: Zoekgebied Route (en er is een route) → de hele route, zie poiZoekRoute
+            if (poiScope === 'hier' && poiHier) return poiZoekHier(term, tag, filter, extraFilter);   // v68.3: rond de getikte plek
             if (poiScope === 'route' && lastRouteCoords && lastRouteCoords.length) {
                 if (poiVak.jouKm != null) return poiZoekGebied(term, tag, filter, extraFilter);   // v68.2: rond een punt verderop
                 return poiZoekRoute(term, tag, filter, extraFilter);
@@ -7500,7 +7565,7 @@ assign initialcost =
 
             // lijst: met route → wat binnen 2 km van de route ligt, in de volgorde waarin je het tegenkomt (links: km langs de
             // route vanaf jou of de start, rechts: hoe ver ernaast); Lokaal → alles, dichtstbij jou eerst.
-            const myPos = poiOrigin() || map.getCenter();
+            const myPos = opt.hier || poiOrigin() || map.getCenter();   // v68.3: POI hier → afstand vanaf de getikte plek
             let near;
             if (route) near = (opt.alles ? els.slice() : els.filter(e => e._dRoute <= (opt.lijstM || 2000))).sort((a, b) => a._along - b._along);
             else {
@@ -7510,7 +7575,7 @@ assign initialcost =
             const box = document.getElementById('poiFocusList');
             // v68.2: km-vakje in de kop (16 px: anders zoomt de iPhone in bij het typen); Enter of ernaast tikken = opnieuw zoeken
             const vakje = (id, v, kleur) => `<input id="${id}" type="text" inputmode="decimal" placeholder="km" value="${v == null ? '' : v}" onchange="poiVakZet()" onkeydown="if(event.key==='Enter')this.blur()" style="width:44px;padding:2px 4px;margin-left:2px;border-radius:6px;border:1px solid ${kleur};background:#0a0e27;color:#fff;font-size:16px;text-align:center;">`;
-            if (near.length || (route && opt.leeg)) {
+            if (near.length || ((route || opt.hier) && opt.leeg)) {
                 // in één keer opgebouwd (v63.95: duizenden regels — één klik-luisteraar op de lijst i.p.v. één per regel)
                 const rij = (e, i) => {
                     const name = e.tags.name || e.tags.brand || '(naamloos)';
@@ -7523,7 +7588,9 @@ assign initialcost =
                 };
                 // kop met kolomtitels + grote vouw-pijl (◀ wegvouwen) + grote rode X (sluiten)
                 const kop = `<div style="position:sticky;top:0;background:rgba(10,14,39,0.98);padding:8px 10px;color:#889;font-size:0.78em;border-bottom:1px solid #1a2148;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;">` +
-                    `<span style="flex:1;">` + (route ? `<span style="color:#FFB74D;white-space:nowrap;">${opt.vanJou ? 'vanaf jou' : 'vanaf start'} ${vakje('poiJouKm', poiVak.jouKm, '#FFB74D')}</span> &nbsp;<span style="color:#00BCD4;white-space:nowrap;">↤ van route ${vakje('poiRouteKm', poiVak.routeKm, '#00BCD4')}</span>` : `<span style="color:#FFB74D;">vanaf jou</span>`) + `</span>` +
+                    `<span style="flex:1;">` + (route ? `<span style="color:#FFB74D;white-space:nowrap;">${opt.vanJou ? 'vanaf jou' : 'vanaf start'} ${vakje('poiJouKm', poiVak.jouKm, '#FFB74D')}</span> &nbsp;<span style="color:#00BCD4;white-space:nowrap;">↤ van route ${vakje('poiRouteKm', poiVak.routeKm, '#00BCD4')}</span>`
+                        : opt.hier ? `<span style="color:#00BCD4;white-space:nowrap;">vanaf de plek ${vakje('poiHierKm', poiVak.hierKm == null ? POI_HIER_STD_KM : poiVak.hierKm, '#00BCD4')} km</span>`
+                        : `<span style="color:#FFB74D;">vanaf jou</span>`) + `</span>` +
                     `<span onclick="foldPoiList()" title="In-/uitklappen" style="color:#0a0e27;background:#00BCD4;font-weight:bold;cursor:pointer;font-size:1.6em;line-height:1;padding:6px 14px;border-radius:8px;">↔</span>` +
                     `<span onclick="askClosePOI()" title="Sluiten" style="color:#fff;background:#FF1744;font-weight:bold;cursor:pointer;font-size:1.6em;line-height:1;padding:6px 16px;border-radius:8px;">✕</span></div>`;
                 const noot = (opt.noot ? `<div style="padding:6px 12px;color:#FFB74D;font-size:0.8em;border-bottom:1px solid #1a2148;">${poiEsc(opt.noot)}</div>` : '')
@@ -7881,7 +7948,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "68.2";
+        const APP_VERSION = "68.3";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
