@@ -148,7 +148,8 @@ self.addEventListener('fetch', (event) => {
   // Skip non-GET and external APIs
   if (event.request.method !== 'GET' || 
       url.includes('firebase') || 
-      url.includes('googleapis')) {
+      url.includes('googleapis') ||
+      url.includes('api.tomtom.com')) {   // v69.0: verkeerstegels + routes altijd vers, nooit in onze cache (sleutel in de url)
     return;
   }
 

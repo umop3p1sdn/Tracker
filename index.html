@@ -1412,7 +1412,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v68.9 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v69.0 © Umop3p1sdn</div>
 
             </div>
 
@@ -1592,6 +1592,7 @@
                 <button class="button-secondary" onclick="trackControlWissel()" id="trackControlBtnMenu" style="width: 100%; display: none;">Track control: OFF</button>
                 <button class="button-secondary" onclick="toggleNavArrows()" id="navBtnMenu" style="width: 100%;">Navigatie pijlen: ON</button>
                 <button class="button-secondary" onclick="toggleSpeech()" id="speechBtnMenu" style="width: 100%;">Navigatie stem: ON</button>
+                <button class="button-secondary" onclick="toggleVerkeer()" id="verkeerBtnMenu" style="width: 100%;">Verkeer op kaart: OFF</button>
                 <button class="button-secondary" onclick="toggleFlitserWarn()" id="flitserBtnMenu" style="width: 100%;">Flitsmelding: ACTIEF</button>
                 <button class="button-secondary" onclick="toggleFlitserStil()" id="flitserStilBtn" style="width: 100%;">Flits geluid: ON</button>
 <div id="flitserVolRow" style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#1a2148; padding:8px 12px; border-radius:8px;">
@@ -1622,6 +1623,14 @@
             </div>
             <div id="configGroupModalInner" style="display: flex; flex-direction: column; gap: 12px;">
                 <button class="button-secondary" onclick="openConfigModal()" style="width: 100%;">Start up config</button>
+<div id="ttKeyRow" style="display:flex; flex-direction:column; gap:6px; background:#1a2148; padding:8px 12px; border-radius:8px; font-size:0.9em;">
+                    <span>TomTom-sleutel <span style="opacity:0.7;">(gratis, <a href="https://developer.tomtom.com" target="_blank" rel="noopener" style="color:#00BCD4;">developer.tomtom.com</a>) — verkeer + 2e route</span></span>
+                    <div style="display:flex; gap:8px;">
+                        <input id="ttKeyInput" type="text" autocomplete="off" spellcheck="false" placeholder="plak hier je API key" style="flex:1; min-width:0; padding:8px; border-radius:6px; border:1px solid #00BCD4; background:#0a0e27; color:#fff;">
+                        <button onclick="ttKeyOpslaan()" style="padding:8px 14px; border-radius:6px; border:none; background:#00BCD4; color:#000; font-weight:bold;">Opslaan</button>
+                    </div>
+                    <span id="ttKeyStatus" style="color:#9fb3c8; font-size:0.9em;"></span>
+                </div>
 <div id="dataUsageRow" style="display:flex; flex-direction:column; gap:4px; background:#1a2148; padding:8px 12px; border-radius:8px; font-size:0.9em;">
                     <div style="display:flex; align-items:center; justify-content:space-between;">
                         <span>Kaart-data deze sessie</span>
@@ -1801,6 +1810,8 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Afstand &amp; tijd tijdens het rijden</h3>
             <p style="margin:4px 0 12px;">Volg je een route, dan staat er een blokje met drie regels: <strong>NU</strong> (hoe laat het is), <strong>AFSTAND</strong> (wat er nog te rijden is) en een derde regel die vanzelf wisselt. Staat er <strong>TIJD</strong> boven, dan zie je hoe lang je nog onderweg bent — <strong>01:23</strong> is 1 uur en 23 minuten. Staat er <strong>ETA</strong> boven, dan is het de klok­tijd waarop je aankomt, bijvoorbeeld 16:48. Alleen het blauwe kopje verandert; de cijfers blijven kort zodat je ze in één blik leest. Rijd je een <strong>paarse track</strong> (zonder navi), dan staan er twee regels: NU en AFSTAND — nog te rijden langs het spoor tot het eind. Zonder route of track is het blokje weg. Wil je het blokje ergens anders of groter? Dat regel je met <strong>Menu → Options → Screen adjust</strong>.</p>
+            <h3 style="color: #00BCD4; margin-top: 25px;">Verkeer op de kaart 🚦</h3>
+            <p>Maak gratis een account op <strong>developer.tomtom.com</strong> (geen creditcard), kopieer je <strong>API key</strong> en plak hem in <strong>Menu → Admin → TomTom-sleutel → Opslaan</strong>. De sleutel blijft alleen op deze telefoon. Zet dan in <strong>Menu → Options</strong> de knop <strong>Verkeer op kaart</strong> op ON: de wegen krijgen een kleur, van groen (vlot) via oranje naar rood (file). Dat zie je pas <strong>vanaf zoom 10</strong> (regio/stad), en de kleuren worden elke 5 minuten vanzelf ververst. Dat is een losse laag: er wordt nooit een route opnieuw berekend. Dezelfde sleutel geeft ook <strong>2 routes bij Quick</strong> (zie Plan).</p>
             <h3 style="color: #00BCD4; margin-top: 25px;">Flitsers 📷</h3>
             <p>De app haalt vaste flitsers uit <strong>OpenStreetMap</strong> (gratis &amp; open) en bewaart ze gedeeld in de cloud, zodat ze <strong>altijd op de kaart staan</strong> — ook tijdens het plannen, zodat je je route er bewust omheen kunt trekken. Terwijl je rondkijkt of een route maakt, vult de app vanzelf nieuwe flitsers aan (alleen als je voldoende ingezoomd bent). Bij het naderen verschijnt rechts, boven de navigatiepijlen, een <strong>wit flitserbord</strong> met een <strong>aftelling</strong> in honderdtallen (900 → 800 → … → 100 meter). De waarschuwingen zijn <strong>gesproken</strong>: op ~600 m "Over 600 meter flitser", op ~300 m "Let op flitser over 300 meter" (met de snelheid als die bekend is) en op ~100 m "Flitser". Je <strong>snelheidsteller kleurt rood</strong> als je harder gaat dan de limiet.</p>
             <p style="font-size:0.9em; color:#555;">Ligt je telefoon op z'n kant, dan is de flitsmelding <strong>groter</strong> en staat hij rechtsboven, boven het slotje.</p>
@@ -1935,6 +1946,7 @@
             <h3 style="color: #00BCD4; margin-top: 25px;">Profielen</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Quick</strong> (Snel) — de snelste tijd, over de snelweg (Valhalla, de hele route in één keer; onverharde wegen vermeden).</li>
+                <li><strong>2 routes bij Quick</strong> (met een gratis TomTom-sleutel in <strong>Admin</strong>) — na de Quick-route vraagt de app TomTom om een tweede route <strong>met het verkeer van nu</strong>. Beide routes krijgen een grote ronde knop <strong>1</strong> (blauw, de actieve) en <strong>2</strong> (paars), met eronder hoeveel minuten sneller (−) of langzamer (+) hij is. Beide tijden komen van TomTom, met verkeer. Tik op <strong>2</strong> (of op de paarse lijn) en die route wordt de jouwe; tik op <strong>1</strong> en je bent terug. GO rijdt de gekozen route, en de knoppen verdwijnen. Geen sleutel, Slow A/B of tijdens het rijden: één route zoals altijd. TomTom staat max 2.500 vragen per dag gratis toe (de app stopt zelf bij 2.000) en weigert daarboven; je betaalt nooit iets.</li>
                 <li><strong>Slow A</strong> en <strong>Slow B</strong> (Rustig) — vermijden de snelweg, lekker binnendoor toeren, twee knoppen naast elkaar om te vergelijken: <strong>Slow A</strong> = Valhalla (de hele route in één keer, onverhard vermeden), <strong>Slow B</strong> = BRouter (zoals vroeger: lange stukken krijgen gele punten om de 40 km op de rechte lijn, dus de route volgt grofweg de rechte lijn en gaat daartussen binnendoor).</li>
             </ul>
 
@@ -1968,7 +1980,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v68.9 © Umop3p1sdn
+                HO-ME v69.0 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2137,6 +2149,8 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Distance &amp; time while riding</h3>
             <p style="margin:4px 0 12px;">While you follow a route there is a small block with three lines: <strong>NU</strong> (the current time), <strong>AFSTAND</strong> (distance still to ride) and a third line that alternates by itself. When it says <strong>TIJD</strong> you see how long you are still on the road — <strong>01:23</strong> means 1 hour and 23 minutes. When it says <strong>ETA</strong> it is the clock time you will arrive, for example 16:48. Only the blue heading changes; the numbers stay short so you can read them at a glance. On a <strong>purple track</strong> (no navi) there are two lines: NU and AFSTAND — still to ride along the track to its end. Without a route or track the block is gone. Want the block somewhere else or bigger? Use <strong>Menu → Options → Screen adjust</strong>.</p>
+            <h3 style="color: #00BCD4; margin-top: 25px;">Traffic on the map 🚦</h3>
+            <p>Create a free account at <strong>developer.tomtom.com</strong> (no credit card), copy your <strong>API key</strong> and paste it in <strong>Menu → Admin → TomTom-sleutel → Opslaan</strong>. The key stays on this phone only. Then switch <strong>Verkeer op kaart</strong> to ON in <strong>Menu → Options</strong>: roads get a colour from green (flowing) via orange to red (jam). You see it <strong>from zoom 10</strong> (region/city), and the colours refresh by themselves every 5 minutes. It is a separate layer: no route is ever recalculated. The same key also gives <strong>2 routes with Quick</strong> (see Plan).</p>
             <h3 style="color: #00BCD4; margin-top: 25px;">Speed cameras 📷</h3>
             <p>The app gets fixed speed cameras from <strong>OpenStreetMap</strong> (free &amp; open) and stores them shared in the cloud, so they're <strong>always on the map</strong> — also while planning, so you can deliberately route around them. While you look around or make a route, the app adds new cameras automatically (only when zoomed in enough). When approaching one, a <strong>white camera sign</strong> with a <strong>countdown</strong> in hundreds (900 → 800 → … → 100 metres) appears on the right, above the turn arrows. The warnings are <strong>spoken</strong>: at ~600 m "speed camera in 600 metres", at ~300 m "watch out, camera in 300 metres" (with the limit if known) and at ~100 m "camera". Your <strong>speed display turns red</strong> when you're going faster than the limit.</p>
             <p style="font-size:0.9em; color:#555;">With your phone on its side the camera alert is <strong>bigger</strong> and sits top right, above the lock.</p>
@@ -2271,6 +2285,7 @@
             <h3 style="color: #00BCD4; margin-top: 25px;">Profiles</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li><strong>Quick</strong> — the fastest time, via the motorway (Valhalla, the whole route at once; unpaved roads avoided).</li>
+                <li><strong>2 routes with Quick</strong> (with a free TomTom key in <strong>Admin</strong>) — after the Quick route the app asks TomTom for a second route <strong>with current traffic</strong>. Each route gets a big round button <strong>1</strong> (blue, active) and <strong>2</strong> (purple), with how many minutes faster (−) or slower (+) it is. Both times come from TomTom, with traffic. Tap <strong>2</strong> (or the purple line) to take that route; tap <strong>1</strong> to go back. GO rides the chosen route and the buttons disappear. No key, Slow A/B or while riding: one route as always. TomTom allows 2,500 requests a day for free (the app stops itself at 2,000) and refuses beyond that; you never pay anything.</li>
                 <li><strong>Slow A</strong> and <strong>Slow B</strong> — avoid the motorway, nice back-road touring, two buttons side by side to compare: <strong>Slow A</strong> = Valhalla (the whole route at once, unpaved avoided), <strong>Slow B</strong> = BRouter (as before: long pieces get yellow points every 40 km on the straight line, so the route roughly follows the straight line and goes along back roads in between).</li>
             </ul>
 
@@ -2304,7 +2319,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v68.9 © Umop3p1sdn
+                HO-ME v69.0 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2802,6 +2817,7 @@
         }
         function plannerGo(live) {
             if (!lastRouteGeo) { if (!live) alert('Maak eerst een route.'); return; }
+            if (!live) altWeg();          // v69.0: gekozen route rijdt; de 1/2-knoppen en de paarse lijn gaan weg
             try {
                 const feat = lastRouteGeo.features[0];
                 const coords = feat.geometry.coordinates;           // [ [lng,lat,ele], ... ]
@@ -3299,6 +3315,295 @@ assign initialcost =
                 try { mapInstance.attributionControl.addAttribution('Route: <a href="https://valhalla.openstreetmap.de" target="_blank" rel="noopener">Valhalla · FOSSGIS</a>'); } catch (e) {}
             }
             return geo;
+        }
+
+        // ─── v69.0 TOMTOM (gratis sleutel van Sjoerd, staat alleen op dit toestel — niet in GitHub) ───
+        // Sjoerd: "Kun je verkeersdrukte zien … Met kleur op de kaart is goed! Als ik snel een route bereken dan ook
+        // graag 2 routes, met hoeveel sneller in min de ander is … grote 1 en 2 in een cirkel … dikke knop".
+        // "Houd verkeerskleuren en routeberekening gescheiden": de verkeerslaag is een losse kaartlaag (ververst
+        // zichzelf elke 5 min, rekent nooit een route); de 2e route is één losse vraag ná een Quick-route.
+        // Gratis laag (Freemium): 2.500 route-vragen + 50.000 tegels per dag; daarboven WEIGERT TomTom (geen kosten).
+        // Wij stoppen zelf al bij 2.000 route-vragen per dag, max 1 vraag tegelijk, en tegels pas vanaf zoom 10.
+        const TT_KEY_LS = 'home-tomtom-key', TT_VERKEER_LS = 'home-verkeer', TT_TELLER_LS = 'home-tomtom-teller';
+        const TT_DAG_MAX = 2000, TT_VERKEER_ZOOM = 10, TT_VERVERS_MS = 5 * 60000, TT_TIMEOUT_MS = 20000;
+        function ttKey() { try { return (localStorage.getItem(TT_KEY_LS) || '').trim(); } catch (e) { return ''; } }
+        function ttTeller(plus) {                       // route-vragen vandaag (dit toestel)
+            const dag = new Date().toISOString().slice(0, 10);
+            let t = { dag, n: 0 };
+            try { const o = JSON.parse(localStorage.getItem(TT_TELLER_LS) || 'null'); if (o && o.dag === dag) t = o; } catch (e) {}
+            if (plus) { t.n += plus; try { localStorage.setItem(TT_TELLER_LS, JSON.stringify(t)); } catch (e) {} }
+            return t.n;
+        }
+        let ttAttributie = false;
+        function ttAttr() {
+            if (ttAttributie) return;
+            ttAttributie = true;
+            try { mapInstance.attributionControl.addAttribution('Verkeer: <a href="https://www.tomtom.com" target="_blank" rel="noopener">© TomTom</a>'); } catch (e) {}
+        }
+        function ttMelding(t) { if (typeof showBufferToast === 'function') showBufferToast(t, '#E65100', 8000); }
+
+        // ── Verkeerslaag (kleur op de weg) ──
+        let verkeerLaag = null, verkeerKlok = null;
+        function verkeerAan() { try { return localStorage.getItem(TT_VERKEER_LS) === '1'; } catch (e) { return false; } }
+        function verkeerUrl() {   // &t= wisselt elke 5 min → de browser haalt dan verse tegels (anders uit zijn cache)
+            return 'https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key=' + encodeURIComponent(ttKey()) +
+                   '&tileSize=256&t=' + Math.floor(Date.now() / TT_VERVERS_MS);
+        }
+        function verkeerToepassen() {
+            const btn = document.getElementById('verkeerBtnMenu');
+            if (btn) btn.textContent = 'Verkeer op kaart: ' + (verkeerAan() ? 'ON' : 'OFF');
+            const m = (typeof mapInstance !== 'undefined') ? mapInstance : null;
+            if (!m) return;
+            const aan = verkeerAan() && !!ttKey();
+            if (aan && !verkeerLaag) {
+                if (!m.getPane('hmVerkeerPane')) {
+                    m.createPane('hmVerkeerPane');
+                    m.getPane('hmVerkeerPane').style.zIndex = 405;          // boven de kaart, onder alle lijnen (415+)
+                    m.getPane('hmVerkeerPane').style.pointerEvents = 'none';
+                }
+                verkeerLaag = L.tileLayer(verkeerUrl(), { pane: 'hmVerkeerPane', minZoom: TT_VERKEER_ZOOM, maxZoom: 22,
+                    opacity: 0.85, keepBuffer: 0, updateWhenIdle: true }).addTo(m);
+                ttAttr();
+                verkeerKlok = setInterval(() => { if (verkeerLaag && !document.hidden) verkeerLaag.setUrl(verkeerUrl()); }, TT_VERVERS_MS);
+            } else if (!aan && verkeerLaag) {
+                try { m.removeLayer(verkeerLaag); } catch (e) {}
+                verkeerLaag = null;
+                clearInterval(verkeerKlok); verkeerKlok = null;
+            }
+        }
+        function toggleVerkeer() {
+            if (!verkeerAan() && !ttKey()) { alert('Vul eerst je TomTom-sleutel in bij Admin.'); return; }
+            try { localStorage.setItem(TT_VERKEER_LS, verkeerAan() ? '0' : '1'); } catch (e) {}
+            verkeerToepassen();
+            if (verkeerAan() && mapInstance && mapInstance.getZoom() < TT_VERKEER_ZOOM)
+                showBufferToast('Verkeerskleuren verschijnen vanaf zoom ' + TT_VERKEER_ZOOM + ' — zoom wat in.', '#00838f', 5000);
+        }
+        function ttKeyToon() {
+            const i = document.getElementById('ttKeyInput'), s = document.getElementById('ttKeyStatus');
+            if (i && document.activeElement !== i) i.value = ttKey();
+            if (s) s.textContent = ttKey() ? ('Sleutel staat erin · vandaag ' + ttTeller() + ' route-vragen (max ' + TT_DAG_MAX + ')')
+                                          : 'Geen sleutel → geen verkeer en geen 2e route';
+        }
+        function ttKeyOpslaan() {
+            const i = document.getElementById('ttKeyInput');
+            const v = String((i && i.value) || '').trim().replace(/[^A-Za-z0-9_-]/g, '');
+            try { if (v) localStorage.setItem(TT_KEY_LS, v); else localStorage.removeItem(TT_KEY_LS); } catch (e) {}
+            ttUit = false;
+            if (verkeerLaag) { try { mapInstance.removeLayer(verkeerLaag); } catch (e) {} verkeerLaag = null; clearInterval(verkeerKlok); verkeerKlok = null; }
+            verkeerToepassen();
+            ttKeyToon();
+        }
+
+        // ── 2e route bij Quick (TomTom, met actueel verkeer) ──
+        // Eén POST: de Valhalla-route gaat mee als supportingPoints → TomTom bouwt hem na (route 1, MET verkeer
+        // getimed) en geeft er één wezenlijk andere route naast (route 2). Zo zijn beide tijden van dezelfde klok.
+        let ttUit = false, ttRustTot = 0, ttBezig = false;
+        const ttCache = new Map();                      // vraag → antwoord-tekst (max 20, max 5 min oud)
+        let altRoutes = null;                           // { geos:[route1, route2], tijd:[s,s], actief, lijn, knoppen, ca }
+        const TT_CMD = { KEEP_RIGHT: 9, BEAR_RIGHT: 6, TURN_RIGHT: 5, SHARP_RIGHT: 7, KEEP_LEFT: 8, BEAR_LEFT: 3,
+                         TURN_LEFT: 2, SHARP_LEFT: 4, MOTORWAY_EXIT_LEFT: 17, MOTORWAY_EXIT_RIGHT: 18 };
+        function ttCmd(ins) {
+            const m = ins.maneuver, a = +ins.turnAngleInDecimalDegrees || 0;
+            if (TT_CMD[m]) return TT_CMD[m];
+            if (/^ROUNDABOUT_/.test(m)) return ins.drivingSide === 'LEFT' ? 14 : 13;
+            if (m === 'MAKE_UTURN' || m === 'TRY_MAKE_UTURN') return ins.drivingSide === 'LEFT' ? 11 : 10;
+            if (m === 'TAKE_EXIT') return a < 0 ? 17 : 18;
+            if (['ENTER_MOTORWAY', 'ENTER_FREEWAY', 'ENTER_HIGHWAY', 'ENTRANCE_RAMP', 'SWITCH_PARALLEL_ROAD', 'SWITCH_MAIN_ROAD'].includes(m))
+                return a < -10 ? 8 : a > 10 ? 9 : 0;
+            return 0;                                   // rechtdoor, volgen, vertrek/aankomst, via-punt: geen hint
+        }
+        // TomTom-route → BRouter-geojson (zelfde vorm als valhallaNaarBrouter → GO, afslagen, stem, Save werken gewoon)
+        function tomtomNaarBrouter(r) {
+            const legs = (r && r.legs) || [];
+            if (!legs.length) throw brFout('leeg', 'leeg TomTom-antwoord');
+            const coords = [], map2 = [], stukInfo = [], naden = [], hints = [];
+            legs.forEach((leg, k) => {
+                const p = leg.points || [];
+                if (p.length < 2) throw brFout('leeg', 'leeg stuk ' + (k + 1));
+                const basis = coords.length ? coords.length - 1 : 0;
+                if (k > 0) naden.push(basis);
+                p.forEach(q => {                        // ruwe index → onze index (dubbele naadpunten samenvoegen)
+                    const c = [+q.longitude, +q.latitude], l = coords[coords.length - 1];
+                    if (!l || l[0] !== c[0] || l[1] !== c[1]) coords.push(c);
+                    map2.push(coords.length - 1);
+                });
+                const s = leg.summary || {};
+                stukInfo.push([basis, Math.round(s.lengthInMeters || 0), Math.round(s.travelTimeInSeconds || 0)]);
+            });
+            if (coords.length < 2) throw brFout('leeg', 'te korte TomTom-route');
+            const idx = i => map2[Math.max(0, Math.min(map2.length - 1, i | 0))];
+            const g = r.guidance && r.guidance.instructions || [];
+            g.forEach(ins => { const c = ttCmd(ins); if (c) hints.push([idx(ins.pointIndex), c, ins.roundaboutExitNumber || 0, 0, 0]); });
+            naden.forEach(n => { if (!hints.some(h => h[0] === n)) { const h = brKnipHint(coords, n); if (h) hints.push(h); } });
+            hints.sort((a, b) => a[0] - b[0]);
+            const msgs = [['Longitude', 'Latitude', 'Elevation', 'Distance', 'CostPerKm', 'ElevCost', 'TurnCost', 'NodeCost',
+                           'InitialCost', 'WayTags', 'NodeTags', 'Time', 'Energy']];
+            (r.sections || []).forEach(s => {           // veer/tol → veerTolVraag / checkFerryAndReroute
+                const tag = s.sectionType === 'FERRY' ? 'route=ferry' : s.sectionType === 'TOLL_ROAD' ? 'toll=yes' : '';
+                if (!tag) return;
+                const c = coords[idx(Math.round(((s.startPointIndex | 0) + (s.endPointIndex | 0)) / 2))];
+                msgs.push([String(Math.round(c[0] * 1e6)), String(Math.round(c[1] * 1e6)), '0', '0', '0', '0', '0', '0', '0', tag, '', '0', '0']);
+            });
+            const sum = r.summary || {};
+            const props = { creator: 'tomtom', name: 'tomtom', 'track-length': String(Math.round(sum.lengthInMeters || 0)),
+                'total-time': String(Math.round(sum.travelTimeInSeconds || 0)), voicehints: hints, messages: msgs,
+                stukken: legs.length, stukInfo, bron: 'tomtom' };
+            return { type: 'FeatureCollection', features: [{ type: 'Feature', properties: props,
+                geometry: { type: 'LineString', coordinates: coords } }] };
+        }
+        function ttSteunpunten(coords) {                // de Valhalla-lijn uitgedund (≥ 100 m, max ±1500 punten)
+            let tot = 0;
+            for (let i = 1; i < coords.length; i++) tot += distM4(coords[i - 1][1], coords[i - 1][0], coords[i][1], coords[i][0]);
+            const stap = Math.max(100, tot / 1500), uit = [coords[0]];
+            let acc = 0;
+            for (let i = 1; i < coords.length - 1; i++) {
+                acc += distM4(coords[i - 1][1], coords[i - 1][0], coords[i][1], coords[i][0]);
+                if (acc >= stap) { uit.push(coords[i]); acc = 0; }
+            }
+            uit.push(coords[coords.length - 1]);
+            return uit.map(c => ({ latitude: +c[1].toFixed(6), longitude: +c[0].toFixed(6) }));
+        }
+        function ttVraag(seq, coords1, metSteun) {
+            const locs = seq.map(p => (+p.lat.toFixed(6)) + ',' + (+p.lng.toFixed(6))).join(':');
+            let q = 'traffic=true&travelMode=car&routeType=fastest&maxAlternatives=1&instructionsType=coded&language=nl-NL' +
+                    '&sectionType=ferry&sectionType=tollRoad';
+            if (metSteun) q += '&alternativeType=anyRoute&minDeviationDistance=0&minDeviationTime=0';
+            if (avoidToll) q += '&avoid=tollRoads';
+            if (avoidFerry) q += '&avoid=ferries';
+            const body = {};
+            if (metSteun) body.supportingPoints = ttSteunpunten(coords1);
+            const zones = (typeof nogoZones !== 'undefined' ? nogoZones : []).filter(z => z.radius > 0).slice(0, 10);
+            if (zones.length) body.avoidAreas = { rectangles: zones.map(z => {
+                const c = Math.cos(z.lat * Math.PI / 180), dy = z.radius / 110540, dx = z.radius / (111320 * c);
+                return { southWestCorner: { latitude: +(z.lat - dy).toFixed(6), longitude: +(z.lng - dx).toFixed(6) },
+                         northEastCorner: { latitude: +(z.lat + dy).toFixed(6), longitude: +(z.lng + dx).toFixed(6) } };
+            }) };
+            return { pad: 'https://api.tomtom.com/routing/1/calculateRoute/' + locs + '/json?' + q, body: JSON.stringify(body) };
+        }
+        async function ttPost(v) {
+            const sleutel = v.pad + '|' + v.body, c = ttCache.get(sleutel);
+            if (c && Date.now() - c.t < 5 * 60000) return { status: 200, data: JSON.parse(c.tekst) };
+            if (ttTeller() >= TT_DAG_MAX) throw brFout('rust', 'daglimiet');
+            ttTeller(1);
+            const ctrl = new AbortController(), klok = setTimeout(() => ctrl.abort(), TT_TIMEOUT_MS);
+            let status = 0, tekst = '';
+            try {
+                const res = await fetch(v.pad + '&key=' + encodeURIComponent(ttKey()), { method: 'POST', signal: ctrl.signal,
+                    headers: { 'Content-Type': 'application/json' }, body: v.body });
+                status = res.status; tekst = await res.text();
+            } catch (e) { ttRustTot = Date.now() + 60000; throw brFout('netwerk', String(e && e.message || e)); }
+            finally { clearTimeout(klok); }
+            let data = null;
+            try { data = JSON.parse(tekst); } catch (e) {}
+            if (status === 200 && data && data.routes) {
+                ttCache.set(sleutel, { t: Date.now(), tekst });
+                while (ttCache.size > 20) ttCache.delete(ttCache.keys().next().value);
+            }
+            return { status, data };
+        }
+        // Grootste stuk van lijn a dat NIET op lijn b ligt (> 60 m ervan) → daar komt de cirkel. null = zelfde route.
+        function ttAfwijking(a, b) {
+            const cel = 0.001, rooster = new Set();
+            for (let i = 0; i < b.length; i++) {       // ook TUSSEN de punten (snelweg: punten soms km's uit elkaar)
+                const p = b[i], q = b[i + 1] || p, n = Math.max(1, Math.ceil(Math.max(Math.abs(q[0] - p[0]), Math.abs(q[1] - p[1])) / (cel / 2)));
+                for (let k = 0; k < n; k++) rooster.add(Math.floor((p[0] + (q[0] - p[0]) * k / n) / cel) + ',' + Math.floor((p[1] + (q[1] - p[1]) * k / n) / cel));
+            }
+            const dichtbij = c => {
+                const x = Math.floor(c[0] / cel), y = Math.floor(c[1] / cel);
+                for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) if (rooster.has((x + dx) + ',' + (y + dy))) return true;
+                return false;
+            };
+            let best = null, start = -1, lenStuk = 0, bestLen = 0;
+            for (let i = 0; i <= a.length; i++) {
+                const anders = i < a.length && !dichtbij(a[i]);
+                if (anders) { if (start < 0) { start = i; lenStuk = 0; } else lenStuk += distM4(a[i - 1][1], a[i - 1][0], a[i][1], a[i][0]); }
+                else if (start >= 0) { if (lenStuk > bestLen) { bestLen = lenStuk; best = [start, i - 1]; } start = -1; }
+            }
+            if (!best || bestLen < 1000) return null;   // < 1 km anders = eigenlijk dezelfde route
+            return a[Math.round((best[0] + best[1]) / 2)];
+        }
+        function altWeg() {
+            if (!altRoutes) return;
+            const m = map || mapInstance;
+            [altRoutes.lijn].concat(altRoutes.knoppen || []).forEach(l => { if (l) { try { m.removeLayer(l); } catch (e) {} } });
+            altRoutes = null;
+        }
+                function altTeken() {
+            const a = altRoutes, m = map || mapInstance;
+            if (!a || !m) return;
+            [a.lijn].concat(a.knoppen || []).forEach(l => { if (l) { try { m.removeLayer(l); } catch (e) {} } });
+            if (!m.getPane('hmAltPane')) { m.createPane('hmAltPane'); m.getPane('hmAltPane').style.zIndex = 425; }   // onder de actieve (430)
+            const ander = 1 - a.actief;
+            a.lijn = L.polyline(a.geos[ander].features[0].geometry.coordinates.map(c => [c[1], c[0]]),
+                { pane: 'hmAltPane', color: '#B040FF', weight: Math.max(5, trackLineWidth), opacity: 0.8, bubblingMouseEvents: false }).addTo(m);
+            a.lijn.on('click', () => altKies(ander));
+            const snelst = a.tijd[0] <= a.tijd[1] ? 0 : 1, verschil = Math.round(Math.abs(a.tijd[0] - a.tijd[1]) / 60);
+            a.knoppen = [0, 1].map(k => {
+                const actief = k === a.actief, kleur = actief ? '#00BCD4' : '#B040FF';
+                const tekst = (a.ca ? '≈ ' : '') + (verschil < 1 ? 'gelijk' : (k === snelst ? '−' : '+') + verschil + ' min');
+                const html = `<div class="alt-knop" data-route="${k + 1}" style="display:flex;flex-direction:column;align-items:center;gap:3px;">` +
+                    `<div style="width:56px;height:56px;border-radius:50%;background:${kleur};border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6);` +
+                    `color:#fff;font:900 32px/48px sans-serif;text-align:center;">${k + 1}</div>` +
+                    `<div style="background:rgba(0,0,0,.8);color:${k === snelst && verschil >= 1 ? '#7CFC00' : '#fff'};border-radius:10px;padding:2px 8px;` +
+                    `font:bold 14px sans-serif;white-space:nowrap;">${tekst}</div></div>`;
+                const mk = L.marker(a.plek[k], { pane: 'hmPointPane', icon: L.divIcon({ className: '', html, iconSize: [80, 84], iconAnchor: [40, 28] }),
+                    zIndexOffset: actief ? 1000 : 900 }).addTo(m);
+                mk.on('click', () => altKies(k));
+                return mk;
+            });
+        }
+        function altKies(k) {
+            const a = altRoutes;
+            if (!a || k === a.actief) return;
+            a.actief = k;
+            drawRoute(a.geos[k]);
+            processTurns(a.geos[k]);
+            altTeken();
+        }
+        async function tomtomAlternatief(seq, geo1, myGen) {
+            try {
+                if (!ttKey() || ttUit || Date.now() < ttRustTot) return;
+                if (selectedProfile !== 'car-fast' || planMode !== 'road') return;
+                if (typeof plannerLive !== 'undefined' && plannerLive && activeRoute) return;   // tijdens het rijden niet
+                const f1 = geo1 && geo1.features && geo1.features[0];
+                if (!f1 || f1.properties.bron !== 'valhalla') return;
+                const coords1 = f1.geometry.coordinates;
+                if (ttTeller() >= TT_DAG_MAX) { ttUit = true; ttMelding('TomTom: daglimiet bereikt — vandaag geen 2e route meer.'); return; }
+                await new Promise(r => setTimeout(r, 800));                      // eerst even rust: slepen = niet elke stap een vraag
+                if (myGen !== routeGen || ttBezig) return;
+                ttBezig = true;
+                let metSteun = true, r = await ttPost(ttVraag(seq, coords1, true));
+                if (r.status === 400) { metSteun = false; r = await ttPost(ttVraag(seq, coords1, false)); }   // terugval zonder nabouw
+                if (myGen !== routeGen) return;
+                if (r.status === 403 || r.status === 401) { ttUit = true; ttMelding('TomTom-sleutel werkt niet (' + r.status + ') — kijk in Admin.'); return; }
+                if (r.status === 429) { ttRustTot = Date.now() + 120000; return; }
+                if (r.status !== 200 || !r.data || !r.data.routes || !r.data.routes.length) { ttRustTot = Date.now() + 60000;
+                    console.warn('TomTom: geen 2e route', r.status, r.data); return; }
+                const rs = r.data.routes;
+                let g1 = geo1, t1, g2;
+                if (metSteun) {
+                    if (rs.length < 2) return;                                   // TomTom kent geen wezenlijk andere route
+                    t1 = +rs[0].summary.travelTimeInSeconds;                     // route 1, nagebouwd, MET verkeer
+                    g1 = JSON.parse(JSON.stringify(geo1));
+                    g1.features[0].properties['total-time'] = String(Math.round(t1));
+                    g1.features[0].properties.verkeer = true;
+                    g2 = tomtomNaarBrouter(rs[1]);
+                } else {
+                    t1 = +f1.properties['total-time'];                           // terugval: Valhalla-tijd (zonder verkeer) → "≈"
+                    g2 = tomtomNaarBrouter(rs[0]);
+                }
+                const c2 = g2.features[0].geometry.coordinates;
+                const p1 = ttAfwijking(coords1, c2), p2 = ttAfwijking(c2, coords1);
+                if (!p1 || !p2) return;                                          // in feite dezelfde route
+                ttAttr();
+                altWeg();
+                altRoutes = { geos: [g1, g2], tijd: [t1, +g2.features[0].properties['total-time']], actief: 0, ca: !metSteun,
+                              plek: [[p1[1], p1[0]], [p2[1], p2[0]]], lijn: null, knoppen: [] };
+                if (metSteun) drawRoute(g1);                                     // zelfde lijn, nu met verkeers-tijd
+                altTeken();
+            } catch (e) {
+                console.warn('TomTom 2e route mislukt', e);
+            } finally { ttBezig = false; }
         }
 
         // v67.7 (Sjoerd: "er kwam geen route, en ook geen duidelijke melding"): GEMETEN — de melding stond wél in de
@@ -5277,6 +5582,7 @@ assign initialcost =
             let seq = routeSequence();
             if (seq.length < 2) return;   // need at least start + dest
             const myGen = ++routeGen;     // deze aanroep claimt het nieuwste nummer
+            altWeg();                     // v69.0: oude 1/2-keuze weg zodra er opnieuw gerekend wordt
             // v66.4: een nog lopende (achterhaalde) berekening afbreken — scheelt de server werk en jou wachten
             if (brPlanCtrl) { try { brPlanCtrl.abort(); } catch (e) {} }
             const planCtrl = brPlanCtrl = new AbortController();
@@ -5356,6 +5662,8 @@ assign initialcost =
                 if (myGen === routeGen && typeof plannerLiveApply === 'function') plannerLiveApply();
                 // v63.64: veerboot of tolweg in deze route (en nog toegestaan)? → vragen
                 if (myGen === routeGen && typeof veerTolVraag === 'function') veerTolVraag(lastRouteGeo);
+                // v69.0: Quick → TomTom zoekt er een 2e route naast (met actueel verkeer); los, wacht hier niet op
+                if (myGen === routeGen) tomtomAlternatief(seq, lastRouteGeo, myGen);
             } catch (e) {
                 if (myGen !== routeGen || (e && e.soort === 'afgebroken')) return;   // oude keten → niet ingrijpen
                 console.error('route failed', e);
@@ -7937,6 +8245,7 @@ assign initialcost =
             nogoZones = [];
             [startMarker, destMarker, routeLine].forEach(l => { if (l) map.removeLayer(l); });
             startMarker = destMarker = routeLine = null;
+            altWeg();
             hasFitOnce = false;   // nieuwe route mag weer 1x inzoomen
             document.getElementById('infoBar').style.display = 'none';
             plTurnMarkers.forEach(m => map.removeLayer(m));
@@ -7967,7 +8276,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "68.9";
+        const APP_VERSION = "69.0";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -15291,6 +15600,7 @@ assign initialcost =
                     mapInstance.createPane('hmPointPane');
                     mapInstance.getPane('hmPointPane').style.zIndex = 500;
                 }
+                if (typeof verkeerToepassen === 'function') verkeerToepassen();   // v69.0: verkeerslaag (als aan + sleutel)
                 // POI mini-labels: zichtbaar vanaf zoom 17 (klein), groter vanaf zoom 19.
                 const POI_LABEL_ZOOM = 17;
                 const updatePoiLabels = () => {
@@ -16532,7 +16842,7 @@ assign initialcost =
         }
         function openOptionsMenu() { if (typeof trackRecToon === 'function') trackRecToon(); _showGroup('optionsModal'); }   // v68.4: Track control staat hier
         function closeOptionsMenu() { _hideGroup('optionsModal', true); }
-        function openConfigMenu() { _showGroup('configGroupModal'); }
+        function openConfigMenu() { if (typeof ttKeyToon === 'function') ttKeyToon(); _showGroup('configGroupModal'); }
         function closeConfigMenu() { _hideGroup('configGroupModal', true); }
         // ═══ v65.0 TIMER OP DE MENU'S ACHTER HET ZIJ-MENU (Sjoerd: "ook timers in het zij-menu, vierkante knop, en dan het menu
         // dieper in dat menu; geen timer op de handleidingen; 8 sec op GPX, Options, Config"; gekozen: het zij-menu zelf blijft
