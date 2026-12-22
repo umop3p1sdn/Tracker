@@ -1419,7 +1419,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v70.0 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v70.1 © Umop3p1sdn</div>
 
             </div>
 
@@ -1630,6 +1630,7 @@
             </div>
             <div id="configGroupModalInner" style="display: flex; flex-direction: column; gap: 12px;">
                 <button class="button-secondary" onclick="openConfigModal()" style="width: 100%;">Start up config</button>
+<div id="deelDiag" style="background:#1a2148; padding:8px 12px; border-radius:8px; font-size:0.9em; color:#cfeffd; line-height:1.45;"></div>
 <div id="ttKeyRow" style="display:flex; flex-direction:column; gap:6px; background:#1a2148; padding:8px 12px; border-radius:8px; font-size:0.9em;">
                     <span>TomTom-sleutel <span style="opacity:0.7;">(gratis, <a href="https://developer.tomtom.com" target="_blank" rel="noopener" style="color:#00BCD4;">developer.tomtom.com</a>) — verkeer + 2e route</span></span>
                     <div style="display:flex; gap:8px;">
@@ -1809,7 +1810,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">GO-knop &amp; snelheid</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Hide</strong> (onderaan) — verbergt alle knoppen, alleen de kaart blijft over: het <strong>rijscherm</strong>. Als Master start je hier meteen in. Tik je daar op de kaart, dan opent als Master meteen <strong>Plan</strong> (met de lijndikte, zonder Hide); het <strong>rode kruis</strong> of <strong>Play</strong> zet je weer in het rijscherm. Per ongeluk getikt? Raak je 8 tellen niets aan, dan gaat Plan vanzelf dicht (het balkje naast het kruis loopt af). Dat geldt ook als je in Plan iets dichtdoet (POI, Route, Mode, "Punt toevoegen als") en Plan weer kaal is — tot je weer iets aanraakt. De menu's in Plan — Route, Mode, POI, "Punt toevoegen als" en het menu bij een punt — gaan na 8 tellen niets vanzelf dicht (het balkje loopt af; elke tik in het menu maakt hem weer vol, typen en een vinger op het scherm houden hem open). Van Route, Mode en POI staat er altijd maar één open. Een tik die een vraag of pop-up wegtikt, opent geen Plan. Als volger start je ook meteen in het rijscherm (via code of link, na "Let's go!") en blijf je daar: een tik op de kaart doet niets, alles zit onder ⊞. Deelt de master (nog) geen positie, dan zegt de app dat na 15 tellen; weigert Firebase de positie van de master, dan ziet de master dat bovenin.</li>
+                <li><strong>Hide</strong> (onderaan) — verbergt alle knoppen, alleen de kaart blijft over: het <strong>rijscherm</strong>. Als Master start je hier meteen in. Tik je daar op de kaart, dan opent als Master meteen <strong>Plan</strong> (met de lijndikte, zonder Hide); het <strong>rode kruis</strong> of <strong>Play</strong> zet je weer in het rijscherm. Per ongeluk getikt? Raak je 8 tellen niets aan, dan gaat Plan vanzelf dicht (het balkje naast het kruis loopt af). Dat geldt ook als je in Plan iets dichtdoet (POI, Route, Mode, "Punt toevoegen als") en Plan weer kaal is — tot je weer iets aanraakt. De menu's in Plan — Route, Mode, POI, "Punt toevoegen als" en het menu bij een punt — gaan na 8 tellen niets vanzelf dicht (het balkje loopt af; elke tik in het menu maakt hem weer vol, typen en een vinger op het scherm houden hem open). Van Route, Mode en POI staat er altijd maar één open. Een tik die een vraag of pop-up wegtikt, opent geen Plan. Als volger start je ook meteen in het rijscherm (via code of link, na "Let's go!") en blijf je daar: een tik op de kaart doet niets, alles zit onder ⊞. Deelt de master (nog) geen positie, dan zegt de app dat na 15 tellen; weigert Firebase de positie van de master, dan ziet de master dat bovenin. In <strong>Admin</strong> staat bovenaan wat er echt gedeeld wordt: bij de master zijn eigen GPS en wanneer zijn positie het laatst naar Firebase ging (OK of geweigerd), bij de volger de plek van de master, hoe ver die van je is en of zijn vliegtuigje op de kaart staat.</li>
                 <li><strong>Snelheid (km/u)</strong> — tijdens GO onderaan in beeld (staand scherm).</li>
                 <li><strong>2 Route</strong> — rijd je met een route en raak je ervan af (stop, omweggetje), dan knippert bovenin de knop <strong>2 Route</strong>. Eén tik: de app berekent een route van waar je bent terug naar je route — de rest van je route blijft gewoon staan. Ben je weer op de route, dan verdwijnt de knop vanzelf. Rijd je een rondrit, dan voegt hij in waar je gebleven was — niet bij het eind van de rit, ook al ligt dat vlak bij huis. Direct eronder staat <strong>Reroute</strong> (zelfde uiterlijk): liever een helemaal nieuwe route naar je finish? Tik die twee keer (Zeker?). Jij bepaalt dus zelf wanneer je terug wilt. Dit geldt voor de Master; als volger rijd je achter de Master aan en krijg je deze knop niet.</li>
             </ul>
@@ -1987,7 +1988,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v70.0 © Umop3p1sdn
+                HO-ME v70.1 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2148,7 +2149,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">GO button &amp; speed</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Hide</strong> (at the bottom) — hides all buttons, only the map remains: the <strong>riding screen</strong>. As the Master you start right here. Tap the map there and, as the Master, <strong>Plan</strong> opens straight away (with the line width, without Hide); the <strong>red cross</strong> or <strong>Play</strong> takes you back to the riding screen. Tapped by accident? Touch nothing for 8 seconds and Plan closes by itself (the bar next to the cross runs down). The same happens when you close something in Plan (POI, Route, Mode, "Add point as") and Plan is bare again — until you touch something. The menus in Plan — Route, Mode, POI, "Add point as" and the menu of a point — close by themselves after 8 seconds of nothing (the bar runs down; every tap in the menu fills it again, typing and a finger on the screen keep it open). Of Route, Mode and POI only one is open at a time. A tap that dismisses a question or pop-up doesn't open Plan. As a follower you also start right in the riding screen (via code or link, after "Let's go!") and stay there: tapping the map does nothing, everything is under ⊞. If the master shares no position (yet), the app says so after 15 seconds; if Firebase refuses the master's position, the master sees it at the top.</li>
+                <li><strong>Hide</strong> (at the bottom) — hides all buttons, only the map remains: the <strong>riding screen</strong>. As the Master you start right here. Tap the map there and, as the Master, <strong>Plan</strong> opens straight away (with the line width, without Hide); the <strong>red cross</strong> or <strong>Play</strong> takes you back to the riding screen. Tapped by accident? Touch nothing for 8 seconds and Plan closes by itself (the bar next to the cross runs down). The same happens when you close something in Plan (POI, Route, Mode, "Add point as") and Plan is bare again — until you touch something. The menus in Plan — Route, Mode, POI, "Add point as" and the menu of a point — close by themselves after 8 seconds of nothing (the bar runs down; every tap in the menu fills it again, typing and a finger on the screen keep it open). Of Route, Mode and POI only one is open at a time. A tap that dismisses a question or pop-up doesn't open Plan. As a follower you also start right in the riding screen (via code or link, after "Let's go!") and stay there: tapping the map does nothing, everything is under ⊞. If the master shares no position (yet), the app says so after 15 seconds; if Firebase refuses the master's position, the master sees it at the top. At the top of <strong>Admin</strong> you see what is really shared: for the master his own GPS and when his position last went to Firebase (OK or refused), for a follower the master's position, how far away it is and whether his plane is on the map.</li>
                 <li><strong>Speed (km/h)</strong> — during GO shown at the bottom (portrait).</li>
                 <li><strong>2 Route</strong> — riding with a route and you get off it (stop, small detour)? Then the <strong>2 Route</strong> button flashes at the top. One tap: the app calculates a route from where you are back to your route — the rest of your route stays as it is. Once you're back on the route, the button disappears by itself. On a round trip it rejoins where you left off — not at the end of the trip, even when that is close to home. Right below it sits <strong>Reroute</strong> (same look): rather have a completely new route to your finish? Tap that one twice (Zeker? = sure?). So you decide when you want to go back. This is for the Master; as a follower you ride behind the Master and don't get this button.</li>
             </ul>
@@ -2326,7 +2327,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v70.0 © Umop3p1sdn
+                HO-ME v70.1 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -8548,7 +8549,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "70.0";
+        const APP_VERSION = "70.1";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -14651,7 +14652,11 @@ assign initialcost =
                         masterId: deviceId,
                         spoorGen: mSpoorGen, spoorN: mSpoorN,
                         breuken: masterBreuken.length ? masterBreuken.join(',') : null,   // v65.9: waar een nieuw stuk begint
-                        route: null, routeBreuken: null   // v68.1: oude vorm weg (was elke seconde het hele spoor)
+                        route: null, routeBreuken: null,   // v68.1: oude vorm weg (was elke seconde het hele spoor)
+                        // v70.1: dezelfde waarden in een klein eigen vakje — dat leest de volger (zie fetchMasterLocation)
+                        m: { latitude: lat, longitude: lng, heading: (typeof heading === 'number' ? heading : null), timestamp: Date.now(),
+                             spoorGen: mSpoorGen, spoorN: mSpoorN, breuken: masterBreuken.length ? masterBreuken.join(',') : null,
+                             tag: (typeof myTag === 'string' && myTag) ? myTag : null }
                     }),
                     signal: controller.signal
                 });
@@ -14674,12 +14679,23 @@ assign initialcost =
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 5000);
                 
-                // v68.1: 'shallow' = alleen de losse waarden van de master (niet zijn spoor-stukjes en de volgers eronder)
-                const url = `${firebaseConfig.databaseURL}/tracking/${code}.json?shallow=true`;
-                const response = await fetch(url, { signal: controller.signal });
+                // v70.1 (Sjoerd: "master-vliegtuigje niet zichtbaar", "meteen 10 min stil"): de v68.1-lezing met ?shallow=true
+                // was FOUT — Firebase zet bij shallow ÁLLE waarden op true, ook getallen (docs: /message.json?shallow=true →
+                // {"user": true, "body": true}). De volger kreeg latitude: true, timestamp: true … → geen vliegtuigje, en
+                // "10 min stil" (true = tijd 1, in 1970). Onze nep-Firebase in de tests gaf de echte waarden terug, daarom
+                // bleef het onzichtbaar. NU: de master schrijft zijn waarden ook in het kleine vakje tracking/{code}/m en de
+                // volger leest alleen dat (net zo zuinig). Master met een oudere app (geen m): de hele knoop, max 1× per 3 s.
+                const response = await fetch(`${firebaseConfig.databaseURL}/tracking/${code}/m.json`, { signal: controller.signal });
                 clearTimeout(timeoutId);
-                
-                const data = await response.json();
+                let data = await response.json();
+                if (!data && Date.now() - volgOudeKnoopTijd > 3000) {
+                    volgOudeKnoopTijd = Date.now();
+                    const r2 = await fetch(`${firebaseConfig.databaseURL}/tracking/${code}.json`);
+                    const d2 = await r2.json();
+                    volgOudeKnoop = d2 && typeof d2 === 'object' ? d2 : null;
+                    data = volgOudeKnoop;
+                } else if (!data) data = volgOudeKnoop;
+                if (data && typeof data.latitude !== 'number' && typeof data.longitude !== 'number' && !data.followers && !data.timestamp) data = null;
                 if (data) {
                     if (vSpoor.code !== code || (data.spoorGen && data.spoorGen !== vSpoor.gen)) vSpoor = { code, gen: data.spoorGen || null, n: 0, pts: [] };
                     let route = vSpoor.pts, breuken = [];
@@ -14693,9 +14709,8 @@ assign initialcost =
                         }
                         route = vSpoor.pts;
                         if (typeof data.breuken === 'string') breuken = data.breuken.split(',').map(Number).filter(x => !isNaN(x));
-                    } else if (data.route === true) {   // master met een oudere app (< v68.1): het hele spoor
-                        try { const r = await fetch(`${firebaseConfig.databaseURL}/tracking/${code}.json`); const d = await r.json();
-                              route = (d && d.route) || []; breuken = (d && Array.isArray(d.routeBreuken)) ? d.routeBreuken : []; } catch (e) { route = []; }
+                    } else if (Array.isArray(data.route)) {   // master met een oudere app (< v68.1): het hele spoor (hele knoop)
+                        route = data.route; breuken = Array.isArray(data.routeBreuken) ? data.routeBreuken : [];
                     } else route = [];
                     return { 
                         lat: data.latitude, 
@@ -16797,7 +16812,8 @@ assign initialcost =
         // v63.76 (keuze Sjoerd: "ook met code handmatig, crew altijd blauw — altijd ready to move!"): elke volger
         // krijgt na de landing één keer CREW blauw (link én zelf ingetypt; niet de meekijker). Per rit.
         let startCrewKlaar = false;
-        let volgStartTijd = 0, volgGpsFout = false, volgGeenMasterGemeld = false;   // v63.80: volger landt op eigen GPS; na 8 s of bij een GPS-fout op de master
+        let volgStartTijd = 0, volgGpsFout = false, volgGeenMasterGemeld = false;
+        let volgOudeKnoop = null, volgOudeKnoopTijd = 0;   // v70.1: master met een oudere app (geen tracking/{code}/m)   // v63.80: volger landt op eigen GPS; na 8 s of bij een GPS-fout op de master
         function joinViaLink() {
             let code = '';
             try { code = (new URLSearchParams(location.search).get('join') || '').trim().toUpperCase(); } catch (e) { return; }
@@ -17169,7 +17185,34 @@ assign initialcost =
         }
         function openOptionsMenu() { if (typeof trackRecToon === 'function') trackRecToon(); _showGroup('optionsModal'); }   // v68.4: Track control staat hier
         function closeOptionsMenu() { _hideGroup('optionsModal', true); }
-        function openConfigMenu() { if (typeof ttKeyToon === 'function') ttKeyToon(); _showGroup('configGroupModal'); }
+        function openConfigMenu() { if (typeof ttKeyToon === 'function') ttKeyToon(); deelDiagToon(); _showGroup('configGroupModal'); }
+        // v70.1 (Sjoerd: "Leest volger nu coördinaten master?"): vaste regel in Admin met wat er ECHT gedeeld/gelezen wordt —
+        // geen gok meer. Ververst elke seconde zolang Admin open is.
+        let deelDiagKlok = null;
+        function deelDiagToon() {
+            const el = document.getElementById('deelDiag');
+            if (!el) return;
+            const sec = t => t ? Math.max(0, Math.round((Date.now() - t) / 1000)) + ' s geleden' : '—';
+            let html = '';
+            if (currentMode === 'master') {
+                const m = masterSchrijf;
+                html = '<b>Delen (master)</b> · code ' + (currentCode || '—') + '<br>' +
+                    'Eigen GPS: ' + (masterPos ? masterPos.lat.toFixed(5) + ', ' + masterPos.lng.toFixed(5) : 'nog geen') + '<br>' +
+                    'Laatst naar Firebase: ' + (m ? sec(m.t) + ' · ' + (m.ok ? 'OK' : 'GEWEIGERD (' + m.status + ')') : 'nog niets');
+            } else if (currentMode === 'follower') {
+                const mp = masterPos, me = followerPos;
+                const af = (mp && me) ? Math.round(distMeters([mp.lat, mp.lng], [me.lat, me.lng])) + ' m van jou' : '';
+                html = '<b>Master (volger)</b> · code ' + (currentCode || '—') + '<br>' +
+                    'Master-plek: ' + (mp ? mp.lat.toFixed(5) + ', ' + mp.lng.toFixed(5) + (af ? ' · ' + af : '') : 'nog niet ontvangen') + '<br>' +
+                    'Master-tijd veranderd: ' + (masterStil && masterStil.sinds ? sec(masterStil.sinds) : '—') +
+                    ' · vliegtuigje: ' + (masterMarker && mapInstance && mapInstance.hasLayer(masterMarker) ? 'op de kaart' : 'niet op de kaart');
+            } else html = '<b>Delen</b> · nog geen rit';
+            el.innerHTML = html;
+            clearTimeout(deelDiagKlok);
+            const g = document.getElementById('configGroupModal');
+            if (g && !g.classList.contains('hidden') && g.style.display !== 'none') deelDiagKlok = setTimeout(deelDiagToon, 1000);
+            else deelDiagKlok = setTimeout(() => { const g2 = document.getElementById('configGroupModal'); if (g2 && !g2.classList.contains('hidden') && g2.style.display !== 'none') deelDiagToon(); }, 1000);
+        }
         function closeConfigMenu() { _hideGroup('configGroupModal', true); }
         // ═══ v65.0 TIMER OP DE MENU'S ACHTER HET ZIJ-MENU (Sjoerd: "ook timers in het zij-menu, vierkante knop, en dan het menu
         // dieper in dat menu; geen timer op de handleidingen; 8 sec op GPX, Options, Config"; gekozen: het zij-menu zelf blijft
