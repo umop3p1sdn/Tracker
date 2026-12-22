@@ -1419,7 +1419,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v69.6 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v69.7 © Umop3p1sdn</div>
 
             </div>
 
@@ -1987,7 +1987,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v69.6 © Umop3p1sdn
+                HO-ME v69.7 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2326,7 +2326,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v69.6 © Umop3p1sdn
+                HO-ME v69.7 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -8548,7 +8548,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "69.6";
+        const APP_VERSION = "69.7";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -8901,6 +8901,7 @@ assign initialcost =
         let followerTrackingPolyline = null;
         let watchId = null;
         let masterFollowersTimer = null;
+        let masterHartslagTimer = null;   // v69.7
         let followerHeartbeatTimer = null;
         let myFollowerIdx = null;      // this follower's assigned color index (read from Firebase)
         let myTag = (homeConfig.tag || '');   // v56.5: uit config — this follower's tag (max 6 chars)
@@ -15981,6 +15982,16 @@ assign initialcost =
                         (err) => showError(`GPS: ${err.message}`),
                         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
                     );
+
+                    // v69.7 (Sjoerd: "Volger krijgt direct melding: Master al 10 min stil"): de master deelde ALLEEN bij een
+                    // nieuwe GPS-meting. Ligt de telefoon stil (thuis, op tafel), dan komt die soms minutenlang niet → zijn
+                    // tijd in Firebase verouderde en een volger die erbij kwam zag meteen "10 min stil", terwijl de app gewoon
+                    // aan stond. Nu een hartslag zoals de volgers (die hebben 4 s): elke 20 s de laatste plek opnieuw
+                    // (shouldShareNow houdt het bij stilstand op max 1× per 45 s). Staat de app echt niet aan (achtergrond,
+                    // uit), dan lopen timers niet en komt de melding terecht.
+                    masterHartslagTimer = setInterval(() => {
+                        if (masterPos) sendToFirebase(code, masterPos.lat, masterPos.lng, zichtRichting());
+                    }, 20000);
 
                     // Master polls followers every 3s to show their positions
                     updateFollowerMarkers(code);
