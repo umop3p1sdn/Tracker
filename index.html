@@ -738,6 +738,9 @@
         #poiLandPaneel { display: none; flex-direction: column; }
         #poiFocusBar.lijsten #poiLandPaneel { display: flex; }
         #poiFocusBar.lijsten .poiCat { display: none !important; }
+        .leaflet-tooltip.master-offline-tip { background: rgba(30,30,30,0.88); color: #fff; border: 1px solid #888; border-radius: 8px;
+            font: bold 12px sans-serif; padding: 3px 8px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+        .leaflet-tooltip.master-offline-tip::before { border-bottom-color: rgba(30,30,30,0.88); }
         /* v69.6: liggend paste het POI-kaartje niet (Google-knop viel onder de rand) → breder, knoppen naast elkaar */
         @media (orientation: landscape) and (max-height: 520px) {
             #poiCardInner { max-width: 640px !important; padding: 12px 16px 14px !important; max-height: 92vh !important; }
@@ -1419,7 +1422,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v70.1 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v70.2 © Umop3p1sdn</div>
 
             </div>
 
@@ -1810,7 +1813,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">GO-knop &amp; snelheid</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Hide</strong> (onderaan) — verbergt alle knoppen, alleen de kaart blijft over: het <strong>rijscherm</strong>. Als Master start je hier meteen in. Tik je daar op de kaart, dan opent als Master meteen <strong>Plan</strong> (met de lijndikte, zonder Hide); het <strong>rode kruis</strong> of <strong>Play</strong> zet je weer in het rijscherm. Per ongeluk getikt? Raak je 8 tellen niets aan, dan gaat Plan vanzelf dicht (het balkje naast het kruis loopt af). Dat geldt ook als je in Plan iets dichtdoet (POI, Route, Mode, "Punt toevoegen als") en Plan weer kaal is — tot je weer iets aanraakt. De menu's in Plan — Route, Mode, POI, "Punt toevoegen als" en het menu bij een punt — gaan na 8 tellen niets vanzelf dicht (het balkje loopt af; elke tik in het menu maakt hem weer vol, typen en een vinger op het scherm houden hem open). Van Route, Mode en POI staat er altijd maar één open. Een tik die een vraag of pop-up wegtikt, opent geen Plan. Als volger start je ook meteen in het rijscherm (via code of link, na "Let's go!") en blijf je daar: een tik op de kaart doet niets, alles zit onder ⊞. Deelt de master (nog) geen positie, dan zegt de app dat na 15 tellen; weigert Firebase de positie van de master, dan ziet de master dat bovenin. In <strong>Admin</strong> staat bovenaan wat er echt gedeeld wordt: bij de master zijn eigen GPS en wanneer zijn positie het laatst naar Firebase ging (OK of geweigerd), bij de volger de plek van de master, hoe ver die van je is en of zijn vliegtuigje op de kaart staat.</li>
+                <li><strong>Hide</strong> (onderaan) — verbergt alle knoppen, alleen de kaart blijft over: het <strong>rijscherm</strong>. Als Master start je hier meteen in. Tik je daar op de kaart, dan opent als Master meteen <strong>Plan</strong> (met de lijndikte, zonder Hide); het <strong>rode kruis</strong> of <strong>Play</strong> zet je weer in het rijscherm. Per ongeluk getikt? Raak je 8 tellen niets aan, dan gaat Plan vanzelf dicht (het balkje naast het kruis loopt af). Dat geldt ook als je in Plan iets dichtdoet (POI, Route, Mode, "Punt toevoegen als") en Plan weer kaal is — tot je weer iets aanraakt. De menu's in Plan — Route, Mode, POI, "Punt toevoegen als" en het menu bij een punt — gaan na 8 tellen niets vanzelf dicht (het balkje loopt af; elke tik in het menu maakt hem weer vol, typen en een vinger op het scherm houden hem open). Van Route, Mode en POI staat er altijd maar één open. Een tik die een vraag of pop-up wegtikt, opent geen Plan. Als volger start je ook meteen in het rijscherm (via code of link, na "Let's go!") en blijf je daar: een tik op de kaart doet niets, alles zit onder ⊞. Is de master 2 minuten stil (app dicht, geen bereik), dan wordt zijn vliegtuigje grijs en half doorzichtig op zijn laatst bekende plek, met eronder "Mogelijk offline · laatst gezien 14:32 (12 min)"; bij een nieuw teken is hij meteen weer rood. Deelt de master (nog) geen positie, dan zegt de app dat na 15 tellen; weigert Firebase de positie van de master, dan ziet de master dat bovenin. In <strong>Admin</strong> staat bovenaan wat er echt gedeeld wordt: bij de master zijn eigen GPS en wanneer zijn positie het laatst naar Firebase ging (OK of geweigerd), bij de volger de plek van de master, hoe ver die van je is en of zijn vliegtuigje op de kaart staat.</li>
                 <li><strong>Snelheid (km/u)</strong> — tijdens GO onderaan in beeld (staand scherm).</li>
                 <li><strong>2 Route</strong> — rijd je met een route en raak je ervan af (stop, omweggetje), dan knippert bovenin de knop <strong>2 Route</strong>. Eén tik: de app berekent een route van waar je bent terug naar je route — de rest van je route blijft gewoon staan. Ben je weer op de route, dan verdwijnt de knop vanzelf. Rijd je een rondrit, dan voegt hij in waar je gebleven was — niet bij het eind van de rit, ook al ligt dat vlak bij huis. Direct eronder staat <strong>Reroute</strong> (zelfde uiterlijk): liever een helemaal nieuwe route naar je finish? Tik die twee keer (Zeker?). Jij bepaalt dus zelf wanneer je terug wilt. Dit geldt voor de Master; als volger rijd je achter de Master aan en krijg je deze knop niet.</li>
             </ul>
@@ -1988,7 +1991,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v70.1 © Umop3p1sdn
+                HO-ME v70.2 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2149,7 +2152,7 @@
 
             <h3 style="color: #00BCD4; margin-top: 25px;">GO button &amp; speed</h3>
             <ul style="margin: 10px 0; padding-left: 20px;">
-                <li><strong>Hide</strong> (at the bottom) — hides all buttons, only the map remains: the <strong>riding screen</strong>. As the Master you start right here. Tap the map there and, as the Master, <strong>Plan</strong> opens straight away (with the line width, without Hide); the <strong>red cross</strong> or <strong>Play</strong> takes you back to the riding screen. Tapped by accident? Touch nothing for 8 seconds and Plan closes by itself (the bar next to the cross runs down). The same happens when you close something in Plan (POI, Route, Mode, "Add point as") and Plan is bare again — until you touch something. The menus in Plan — Route, Mode, POI, "Add point as" and the menu of a point — close by themselves after 8 seconds of nothing (the bar runs down; every tap in the menu fills it again, typing and a finger on the screen keep it open). Of Route, Mode and POI only one is open at a time. A tap that dismisses a question or pop-up doesn't open Plan. As a follower you also start right in the riding screen (via code or link, after "Let's go!") and stay there: tapping the map does nothing, everything is under ⊞. If the master shares no position (yet), the app says so after 15 seconds; if Firebase refuses the master's position, the master sees it at the top. At the top of <strong>Admin</strong> you see what is really shared: for the master his own GPS and when his position last went to Firebase (OK or refused), for a follower the master's position, how far away it is and whether his plane is on the map.</li>
+                <li><strong>Hide</strong> (at the bottom) — hides all buttons, only the map remains: the <strong>riding screen</strong>. As the Master you start right here. Tap the map there and, as the Master, <strong>Plan</strong> opens straight away (with the line width, without Hide); the <strong>red cross</strong> or <strong>Play</strong> takes you back to the riding screen. Tapped by accident? Touch nothing for 8 seconds and Plan closes by itself (the bar next to the cross runs down). The same happens when you close something in Plan (POI, Route, Mode, "Add point as") and Plan is bare again — until you touch something. The menus in Plan — Route, Mode, POI, "Add point as" and the menu of a point — close by themselves after 8 seconds of nothing (the bar runs down; every tap in the menu fills it again, typing and a finger on the screen keep it open). Of Route, Mode and POI only one is open at a time. A tap that dismisses a question or pop-up doesn't open Plan. As a follower you also start right in the riding screen (via code or link, after "Let's go!") and stay there: tapping the map does nothing, everything is under ⊞. If the master is silent for 2 minutes (app closed, no signal), his plane turns grey and half transparent at his last known position, with "Mogelijk offline · laatst gezien 14:32 (12 min)" underneath; with a new sign he is red again right away. If the master shares no position (yet), the app says so after 15 seconds; if Firebase refuses the master's position, the master sees it at the top. At the top of <strong>Admin</strong> you see what is really shared: for the master his own GPS and when his position last went to Firebase (OK or refused), for a follower the master's position, how far away it is and whether his plane is on the map.</li>
                 <li><strong>Speed (km/h)</strong> — during GO shown at the bottom (portrait).</li>
                 <li><strong>2 Route</strong> — riding with a route and you get off it (stop, small detour)? Then the <strong>2 Route</strong> button flashes at the top. One tap: the app calculates a route from where you are back to your route — the rest of your route stays as it is. Once you're back on the route, the button disappears by itself. On a round trip it rejoins where you left off — not at the end of the trip, even when that is close to home. Right below it sits <strong>Reroute</strong> (same look): rather have a completely new route to your finish? Tap that one twice (Zeker? = sure?). So you decide when you want to go back. This is for the Master; as a follower you ride behind the Master and don't get this button.</li>
             </ul>
@@ -2327,7 +2330,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v70.1 © Umop3p1sdn
+                HO-ME v70.2 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -8549,7 +8552,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "70.1";
+        const APP_VERSION = "70.2";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -8904,7 +8907,7 @@ assign initialcost =
         let masterFollowersTimer = null;
         let masterHartslagTimer = null;   // v69.7
         let masterSchrijf = null, masterSchrijfMeld = 0;   // v69.9: laatste antwoord van Firebase op je positie (master)
-        let masterStil = { ts: null, sinds: 0, code: null };   // v69.8: volger meet zelf hoe lang de master niets verandert
+        let masterStil = { ts: null, sinds: 0, code: null, leeft: false };   // v69.8: volger meet zelf hoe lang de master niets verandert
         let followerHeartbeatTimer = null;
         let myFollowerIdx = null;      // this follower's assigned color index (read from Firebase)
         let myTag = (homeConfig.tag || '');   // v56.5: uit config — this follower's tag (max 6 chars)
@@ -14674,6 +14677,29 @@ assign initialcost =
             }
         }
 
+        // v70.2 (Sjoerd: "Ik zie master zelfs na lange tijd offline nog op de kaart … mss moet er dan in beeld iets van
+        // 'mogelijk is master offline, dit is laatst bekende coördinaat'" → voorstel → "Yes"): na 2 min geen teken (de master
+        // geeft er minstens elke minuut één) wordt zijn vliegtuigje grijs en half doorzichtig, met eronder
+        // "Mogelijk offline · laatst gezien 14:32 (12 min)". Nieuw teken → meteen weer rood, label weg. De balk bovenin is weg.
+        const MASTER_OFFLINE_MS = 120000;
+        function masterOfflineTekst(laatst) {
+            const min = Math.floor((Date.now() - laatst) / 60000);
+            const d = new Date(laatst), uur = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+            const duur = min < 60 ? min + ' min' : Math.floor(min / 60) + ' u ' + String(min % 60).padStart(2, '0');
+            return 'Mogelijk offline · laatst gezien ' + uur + ' (' + duur + ')';
+        }
+        function masterOfflineToon(laatst) {
+            if (!masterMarker) return;
+            const off = !!laatst && Date.now() - laatst >= MASTER_OFFLINE_MS;
+            const el = masterMarker.getElement();
+            if (el) { el.style.opacity = off ? '0.45' : ''; el.style.filter = off ? 'grayscale(1)' : ''; }
+            if (off) {
+                const t = masterOfflineTekst(laatst);
+                if (!masterMarker.getTooltip()) masterMarker.bindTooltip(t, { permanent: true, direction: 'bottom', offset: [0, 16], className: 'master-offline-tip', opacity: 1 }).openTooltip();
+                else if (masterMarker.getTooltip().getContent() !== t) masterMarker.setTooltipContent(t);
+            } else if (masterMarker.getTooltip()) masterMarker.unbindTooltip();
+        }
+
         async function fetchMasterLocation(code) {
             try {
                 const controller = new AbortController();
@@ -16145,18 +16171,20 @@ assign initialcost =
                         // NIET meer de klok van de master-telefoon tegen de mijne (een master zonder hartslag — oudere app —
                         // of een andere klok gaf dan meteen bij het openen de melding). Nu meet de volger ZELF, met zijn
                         // eigen klok, hoe lang de tijd van de master al niet verandert, vanaf het moment dat hij meekijkt.
+                        let masterLaatst = 0;
                         if (location && location.timestamp) {
-                            if (location.timestamp !== masterStil.ts || masterStil.code !== code) masterStil = { ts: location.timestamp, sinds: Date.now(), code };
-                            const age = Date.now() - masterStil.sinds;
-                            const warnEl = document.getElementById('masterStaleWarn');
-                            if (age > 600000) {
-                                if (warnEl) { warnEl.textContent = 'Master al 10 min stil'; warnEl.style.display = 'block'; }
-                            } else if (age > 300000) {
-                                if (warnEl) { warnEl.textContent = 'Mogelijk is master niet actief'; warnEl.style.display = 'block'; }
-                            } else {
-                                if (warnEl) warnEl.style.display = 'none';
-                            }
+                            if (location.timestamp !== masterStil.ts || masterStil.code !== code)
+                                masterStil = { ts: location.timestamp, sinds: Date.now(), code, leeft: masterStil.code === code && masterStil.ts !== null };
+                            // v70.2: "laatst gezien" = het vroegste van: wanneer ik de tijd zag veranderen, en de tijd van de master
+                            // zelf als die geloofwaardig is (niet in de toekomst, niet ouder dan een week) — zo zie je ook bij het
+                            // meekijken meteen dat hij al een uur weg is. Een rare master-klok valt terug op mijn eigen meting.
+                            const nu = Date.now(), ts = +location.timestamp;
+                            // Alleen als die duidelijk oud is (> 5 min): een klok die een paar minuten afwijkt geeft zo nooit onterecht "offline".
+                            // Heb ik zijn tijd al eens zien veranderen, dan leeft hij en telt alleen mijn eigen meting (ook bij een
+                            // master-klok die veel achterloopt).
+                            masterLaatst = (!masterStil.leeft && ts > nu - 7 * 864e5 && ts < nu - 5 * 60000) ? Math.min(masterStil.sinds, ts) : masterStil.sinds;
                         }
+                        { const warnEl = document.getElementById('masterStaleWarn'); if (warnEl) warnEl.style.display = 'none'; }   // v70.2: label op de kaart i.p.v. de balk
                         // v63.77: alleen een master MÉT positie telt als master. Zonder (vriendenmodus: in de rit staan
                         // alleen volgers) maakte dit blok een master-vliegtuigje op (undefined, undefined) — GEMETEN: elke
                         // 500 ms "Invalid LatLng", en alles daarna in het blok kwam nooit aan bod.
@@ -16204,6 +16232,7 @@ assign initialcost =
                                 setMarkerHeading(masterMarker, heading);
                             }
                             if (typeof applyPlaneZOrder === 'function') applyPlaneZOrder();   // jij/master juiste stapel
+                            masterOfflineToon(masterLaatst);
 
                             // createDirectionMarker(location.lat, location.lng, location.heading, false);
                             
