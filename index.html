@@ -1422,7 +1422,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v70.2 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v70.3 © Umop3p1sdn</div>
 
             </div>
 
@@ -1693,7 +1693,7 @@
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li>Klik op <strong>START TRACKING</strong> — je krijgt een 4-cijferige code.</li>
                 <li>Deel de code met je vrienden; jouw locatie wordt in real-time gedeeld. Tik je op de code in het menu, dan verstuur je een berichtje met een <strong>link waar de code al in zit</strong>: opent je vriend die link, dan rijdt hij meteen mee zonder iets in te tikken en ziet hij eerst 4 seconden de hele groep in beeld, daarna CREW blauw. Op een iPhone tikt hij eerst op <strong>Let's go!</strong> — die tik geeft het kompas en het geluid vrij. Op Android opent zo'n link vaak direct in de geïnstalleerde app; op een iPhone opent hij in de browser — daarom staat de code ook als tekst in het bericht, zodat hij hem altijd zelf kan intikken.</li>
-                <li>Je gereden lijn (rood spoor) en je route worden met de volgers gedeeld.</li>
+                <li>Je gereden lijn (rood spoor) en je route worden met de volgers gedeeld. In het spoor komen alleen <strong>strakke GPS-punten</strong> (foutmarge ≤ 50 m): valt je GPS even weg (tunnel, viaduct, hoge gebouwen), dan negeert de app de grove schattingen en trekt het spoor een rechte lijn naar het volgende goede punt — geen spikes en geen extra km. Je vliegtuigje laat wel altijd je laatst gemeten plek zien.</li>
             </ul>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Je volgers zien</h3>
@@ -1991,7 +1991,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v70.2 © Umop3p1sdn
+                HO-ME v70.3 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2032,7 +2032,7 @@
             <ul style="margin: 10px 0; padding-left: 20px;">
                 <li>Tap <strong>START TRACKING</strong> — you get a 4-digit code.</li>
                 <li>Share the code with your friends; your location is shared in real time. Tap the code in the menu and you send a message containing a <strong>link with the code already in it</strong>: when your friend opens that link they join straight away without typing anything, first see the whole group in view for 4 seconds, then CREW blue. On an iPhone they first tap <strong>Let's go!</strong> — that tap unlocks the compass and the sound. On Android such a link often opens directly in the installed app; on an iPhone it opens in the browser — which is why the code is also in the message as text, so they can always type it themselves.</li>
-                <li>Your ridden line (red track) and your route are shared with the followers.</li>
+                <li>Your ridden line (red track) and your route are shared with the followers. Only <strong>sharp GPS points</strong> (error margin ≤ 50 m) go into the track: if your GPS drops out (tunnel, overpass, tall buildings), the app ignores the rough estimates and draws a straight line to the next good point — no spikes and no extra km. Your plane always shows your latest measured position.</li>
             </ul>
 
             <h3 style="color: #00BCD4; margin-top: 25px;">Seeing your followers</h3>
@@ -2330,7 +2330,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v70.2 © Umop3p1sdn
+                HO-ME v70.3 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -8552,7 +8552,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "70.2";
+        const APP_VERSION = "70.3";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de
@@ -16009,6 +16009,31 @@ assign initialcost =
                 updateZoomIcons();
                 initScreenLock();
 
+                // v70.3 (Sjoerd: "bij afwezig GPS-signaal krijg ik een nieuw punt ver van mijn locatie — een spike … eigen GPS
+                // is nooit langer recht dan een paar meter … pakken we alleen strakke GPS en trekken daar een lijn tussen"):
+                // GEMETEN: elke meting ging het spoor in, ook de schatting via wifi/zendmasten (tunnel: ± honderden meters tot
+                // km's) → heen-en-terug-spike en een km extra op de teller. Nu komt een punt alleen in het spoor (rood spoor,
+                // gedeeld spoor, REROUTE-geschiedenis, volger-lijnen) als de telefoon zelf ≤ 50 m foutmarge opgeeft, én als
+                // het geen onmogelijke sprong is (> 250 km/u vanaf het vorige goede punt, en > 200 m). Tussen twee goede
+                // punten loopt het spoor gewoon recht door — ook door een lange tunnel. Vangnet: na 5 'onmogelijke' goede
+                // punten op rij is het vorige goede punt de uitzondering → opnieuw beginnen vanaf de nieuwe plek.
+                // Het vliegtuigje, de snelheid en het delen van je plek blijven alle metingen gebruiken.
+                const SPOOR_MAX_ACC = 50, SPOOR_MAX_KMU = 250, SPOOR_MIN_SPRONG = 200;
+                let spoorGoed = null, spoorAfgewezen = 0;
+                const spoorPuntGoed = (position) => {
+                    const c = position.coords, acc = c.accuracy;
+                    if (typeof acc === 'number' && isFinite(acc) && acc > SPOOR_MAX_ACC) return false;
+                    const t = position.timestamp || Date.now();
+                    if (spoorGoed) {
+                        const dt = (t - spoorGoed.t) / 1000, d = distMeters([spoorGoed.lat, spoorGoed.lng], [c.latitude, c.longitude]);
+                        if (d > SPOOR_MIN_SPRONG && (dt <= 0 || d / dt * 3.6 > SPOOR_MAX_KMU) && ++spoorAfgewezen < 5) return false;
+                    }
+                    spoorAfgewezen = 0;
+                    spoorGoed = { lat: c.latitude, lng: c.longitude, t };
+                    return true;
+                };
+                window.__spoorPuntGoed = spoorPuntGoed;   // (tests)
+
                 if (isMaster) {
                     watchId = navigator.geolocation.watchPosition(
                         (position) => {
@@ -16038,8 +16063,9 @@ assign initialcost =
                             }
 
                             // createDirectionMarker(latitude, longitude, deviceHeading, false);
-                            masterGereden.push([latitude, longitude]);   // v65.9: REROUTE weet altijd waar je reed
-                            if (trackRec) {                              // v65.9: Track control — alleen met REC in het spoor
+                            const goedPunt = spoorPuntGoed(position);    // v70.3: alleen strakke GPS in het spoor
+                            if (goedPunt) masterGereden.push([latitude, longitude]);   // v65.9: REROUTE weet altijd waar je reed
+                            if (trackRec && goedPunt) {                  // v65.9: Track control — alleen met REC in het spoor
                                 if (spoorNieuwStuk) { if (masterLocations.length) masterBreuken.push(masterLocations.length); spoorNieuwStuk = false; }
                                 masterLocations.push([latitude, longitude]);
                                 updateTrackLength();   // v63.40: spoorlengte bijwerken
@@ -16100,11 +16126,13 @@ assign initialcost =
                                 updateSelfMarkerRotation();
                             }
                             
-                            // Add to follower's track
-                            followerLocations.push([latitude, longitude]);
+                            // Add to follower's track — v70.3: alleen strakke GPS (geen tunnel-spikes)
+                            const goedPunt = spoorPuntGoed(position);
+                            if (goedPunt) followerLocations.push([latitude, longitude]);
 
                             // Lijn-spoor voor de master: 1 punt per ~35m (vloeiende lijn, weinig data).
-                            if (folLineTrack.length === 0) {
+                            if (!goedPunt) { /* v70.3: slechte meting niet in de lijn */ }
+                            else if (folLineTrack.length === 0) {
                                 folLineTrack.push([latitude, longitude]);
                             } else {
                                 const last = folLineTrack[folLineTrack.length - 1];
