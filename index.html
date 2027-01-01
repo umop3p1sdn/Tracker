@@ -1056,6 +1056,8 @@
     
         /* ════════ EINDE PLANNER CSS ════════ */
     </style>
+    <!-- v70.4: More programs — knop in Menu + anoniem tellen (nu open / per dag), zie github.com/umop3p1sdn/More-programs -->
+    <script src="https://umop3p1sdn.github.io/More-programs/more.js" data-app="tracker" defer></script>
 </head>
 <body>
     <!-- Turn arrows: left-top and right-top, below the +/- bar -->
@@ -1422,7 +1424,7 @@
                     <span onclick="toggleHandleidingEN()" style="color: #00BCD4; font-size: 0.85em; cursor: pointer; text-decoration: underline; opacity: 0.85;" ontouchstart="">English manual</span>
                 </div>
 
-                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v70.3 © Umop3p1sdn</div>
+                <div style="margin-top: 26px; text-align: center; font-size: 0.7em; opacity: 0.4;">Users: <span id="userCount">0</span> &nbsp;·&nbsp; v70.4 © Umop3p1sdn</div>
 
             </div>
 
@@ -1587,6 +1589,8 @@
                 <button class="button-secondary" onclick="openConfigMenu()" style="width: 100%; border-color:#00838F;">Admin</button>
                 <button class="button-secondary" onclick="toggleAppMenu(); toggleHandleiding();" style="width: 100%;">Handleiding</button>
                 <button class="button-secondary" onclick="toggleAppMenu(); toggleHandleidingEN();" style="width: 100%;">Manual (English)</button>
+                <!-- v70.4 (Sjoerd: "in al mijn programma's een link naar al mijn andere programma's — More programs") -->
+                <button class="button-secondary" onclick="toggleAppMenu(); (window.MorePrograms ? MorePrograms.open() : window.open('https://umop3p1sdn.github.io/More-programs/?from=tracker', '_blank'));" id="moreProgramsBtn" style="width: 100%; border-color:#22d3ee; color:#22d3ee;">More programs ↗</button>
             </div>
         </div>
     </div>
@@ -1885,6 +1889,7 @@
                 <li>Wat je op het scherm ziet (rondkijken, inzoomen, rijden) wordt bewaard.</li>
                 <li>Geen verbinding? Kaart die je eerder bekeek blijft zichtbaar.</li>
                 <li>Verbruik bekijken: zie de data-teller in <strong>Menu → Admin</strong> (sessie + totaal).</li>
+                <li><strong>Menu → More programs</strong> opent de pagina met al mijn andere games en apps. De app telt anoniem hoeveel mensen hem gebruiken (nu open en per dag — geen namen, geen plek).</li>
                 <li><strong>Sinds v67.5 laadt de app géén kaart meer vooruit</strong> (vroeger: een strook langs de route of een paar tegels in je rijrichting, de knop OMB). De gratis kaartserver van OpenStreetMap verbiedt dat vooraf ophalen en blokkeert apps die het doen — en een blokkade wil je niet. Je route, pijlen en stem werken ook zonder kaart gewoon door.</li>
             </ul>
 
@@ -1991,7 +1996,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v70.3 © Umop3p1sdn
+                HO-ME v70.4 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -2224,6 +2229,7 @@
                 <li>What you see on screen (looking around, zooming in, riding) is saved.</li>
                 <li>No connection? Map you viewed before stays visible.</li>
                 <li>Check usage: see the data counter in <strong>Menu → Admin</strong> (session + total).</li>
+                <li><strong>Menu → More programs</strong> opens the page with all my other games and apps. The app counts anonymously how many people use it (open now and per day — no names, no location).</li>
                 <li><strong>Since v67.5 the app no longer loads map ahead</strong> (before: a strip along the route or a few tiles in your riding direction, the OMB button). OpenStreetMap's free map server forbids that pre-fetching and blocks apps that do it — and you don't want a block. Your route, arrows and voice keep working without a map.</li>
             </ul>
 
@@ -2330,7 +2336,7 @@
 
 
             <p style="margin-top: 30px; text-align: center; color: #666; font-size: 0.9em;">
-                HO-ME v70.3 © Umop3p1sdn
+                HO-ME v70.4 © Umop3p1sdn
             </p>
         </div>
     </div>
@@ -8552,7 +8558,7 @@ assign initialcost =
     </script>
 
     <script>
-        const APP_VERSION = "70.3";
+        const APP_VERSION = "70.4";
 
         // ── HOME-CONFIG (v56.5): één config-object op de telefoon met zo veel mogelijk settings.
         // Wordt bij het opstarten gelezen (variabelen starten ermee) en bij elke wijziging in de

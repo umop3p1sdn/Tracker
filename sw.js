@@ -149,7 +149,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || 
       url.includes('firebase') || 
       url.includes('googleapis') ||
-      url.includes('api.tomtom.com')) {   // v69.0: verkeerstegels + routes altijd vers, nooit in onze cache (sleutel in de url)
+      url.includes('api.tomtom.com') ||
+      url.includes('/More-programs/')) {   // v70.4: tel-script altijd vers van de site (nooit uit onze cache)   // v69.0: verkeerstegels + routes altijd vers, nooit in onze cache (sleutel in de url)
     return;
   }
 
